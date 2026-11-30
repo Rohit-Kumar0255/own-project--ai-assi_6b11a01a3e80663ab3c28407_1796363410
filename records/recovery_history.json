@@ -1,0 +1,60 @@
+{
+  "CASE-12F83CB3": {
+    "case_id": "CASE-12F83CB3",
+    "farmer_id": "FARMER_UP_8841",
+    "crop_name": "Tomato",
+    "initial_disease_prediction": "Tomato Early Blight",
+    "diagnosis_date": "2026-11-19 23:14:21",
+    "treatment_protocol_followed": "Neem oil extract (Azadirachtin 0.15% EC @ 3ml/L) + Trichoderma viride",
+    "initial_image_path": "C:/Users/Rakshit Chauhan/OneDrive/Desktop/AnnaDataAi/dataset/cleaned/Tomato___bacterial_spot/plantdoc_%2320+Bacterial+Spot+and+Speck_b6099291.jpg",
+    "initial_severity_percentage": 31.45,
+    "initial_severity_category": "High",
+    "initial_reliability_score": 0.4,
+    "initial_overlay_path": "C:\\Users\\Rakshit Chauhan\\OneDrive\\Desktop\\AnnaDataAi\\dataset\\visualizations\\severity_overlays\\severity_plantdoc_%2320+Bacterial+Spot+and+Speck_b6099291.png",
+    "follow_ups": [
+      {
+        "checkpoint_id": 1,
+        "observation_date": "2026-11-19 23:14:22",
+        "days_since_initial": 7,
+        "image_path": "C:/Users/Rakshit Chauhan/OneDrive/Desktop/AnnaDataAi/dataset/cleaned/Tomato___bacterial_spot/plantdoc_05-069f12_95a9c6ab.jpg",
+        "severity_percentage": 19.31,
+        "severity_category": "Moderate",
+        "severity_delta_percentage": -12.14,
+        "observation_status": "Apparent Lesion Reduction (Foliar Symptom Regression)",
+        "reliability_score": 0.9,
+        "overlay_visualization_path": "C:\\Users\\Rakshit Chauhan\\OneDrive\\Desktop\\AnnaDataAi\\dataset\\visualizations\\severity_overlays\\severity_plantdoc_05-069f12_95a9c6ab.png",
+        "farmer_notes": "Sprayed neem oil twice at 4-day intervals. Less yellowing visible on upper leaves.",
+        "agronomic_caveat": "Notice: Visual leaf lesion comparison reflects surface symptom progression. Variations in ambient sunlight, camera exposure, tilt angle, and the choice of sampled leaf can affect area estimation. Visual improvement does not guarantee systemic eradication of internal mycelia or bacteria."
+      }
+    ]
+  },
+  "CASE-74CF8889": {
+    "case_id": "CASE-74CF8889",
+    "farmer_id": "TEST_FARMER_001",
+    "crop_name": "Tomato",
+    "initial_disease_prediction": "Tomato Late Blight",
+    "diagnosis_date": "2026-11-19 23:15:17",
+    "treatment_protocol_followed": "Copper Oxychloride 50 WP @ 2.5g/L",
+    "initial_image_path": "C:/Users/Rakshit Chauhan/OneDrive/Desktop/AnnaDataAi/dataset/cleaned/Tomato___bacterial_spot/plantdoc_%2320+Bacterial+Spot+and+Speck_b6099291.jpg",
+    "initial_severity_percentage": 31.45,
+    "initial_severity_category": "High",
+    "initial_reliability_score": 0.4,
+    "initial_overlay_path": "C:\\Users\\Rakshit Chauhan\\OneDrive\\Desktop\\AnnaDataAi\\dataset\\visualizations\\severity_overlays\\severity_plantdoc_%2320+Bacterial+Spot+and+Speck_b6099291.png",
+    "follow_ups": [
+      {
+        "checkpoint_id": 1,
+        "observation_date": "2026-11-19 23:15:17",
+        "days_since_initial": 7,
+        "image_path": "C:/Users/Rakshit Chauhan/OneDrive/Desktop/AnnaDataAi/dataset/cleaned/Tomato___bacterial_spot/plantdoc_05-069f12_95a9c6ab.jpg",
+        "severity_percentage": 19.31,
+        "severity_category": "Moderate",
+        "severity_delta_percentage": -12.14,
+        "observation_status": "Apparent Lesion Reduction (Foliar Symptom Regression)",
+        "reliability_score": 0.9,
+        "overlay_visualization_path": "C:\\Users\\Rakshit Chauhan\\OneDrive\\Desktop\\AnnaDataAi\\dataset\\visualizations\\severity_overlays\\severity_plantdoc_05-069f12_95a9c6ab.png",
+        "farmer_notes": "Sprayed fungicide on day 1. Checked for leaf curling.",
+        "agronomic_caveat": "Notice: Visual leaf lesion comparison reflects surface symptom progression. Variations in ambient sunlight, camera exposure, tilt angle, and the choice of sampled leaf can affect area estimation. Visual improvement does not guarantee systemic eradication of internal mycelia or bacteria."
+      }
+    ]
+  }
+}

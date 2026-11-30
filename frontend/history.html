@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnosis History | जांच इतिहास — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <span>AnnadataAI</span>
+          <span class="brand-subtitle">जांच इतिहास • Historical Diagnoses</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
+        <li><a href="upload.html" class="nav-link">Scan Crop / नया स्कैन</a></li>
+        <li><a href="history.html" class="nav-link active">History / इतिहास</a></li>
+        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
+        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+      </ul>
+
+      <div id="nav-auth-section"></div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+    <!-- Top Filter Bar -->
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h1 style="font-size: 1.85rem; color: var(--primary-dark); font-weight: 800;">
+            Crop Diagnosis History
+          </h1>
+          <p style="font-size: 0.95rem; color: var(--text-muted);">
+            खेत और फसल के अनुसार पूर्व जांच रिपोर्ट देखें
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <select id="filter-plot" class="form-control" style="width: auto; min-width: 200px;" onchange="applyFilters()">
+            <option value="all">All Plots / सभी खेत</option>
+          </select>
+          <a href="upload.html" class="btn btn-primary" style="min-height: 42px;">
+            + New Scan / नई जांच 📷
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Cards Stream -->
+    <div id="history-container">
+      <div style="text-align: center; padding: 3rem 0;">
+        <div class="spinner spinner-primary" style="margin: 0 auto 1rem;"></div>
+        <p style="color: var(--text-muted);">Loading diagnosis history...</p>
+      </div>
+    </div>
+  </main>
+
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
+    <a href="history.html" class="bottom-nav-item active"><span class="icon">📜</span><span>History</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+  </nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <script>
+    if (!auth.requireAuth()) {}
+
+    let allDiagnoses = [];
+
+    async function loadHistory() {
+      try {
+        // Load Plots for filter
+        const cropsRes = await api.get('/api/crops');
+        const plotSelect = document.getElementById('filter-plot');
+        (cropsRes.crops || []).forEach(c => {
+          plotSelect.innerHTML += `<option value="${c._id}">${c.plotName}</option>`;
+        });
+
+        // Load History
+        const res = await api.get('/api/diagnosis/history?limit=50');
+        allDiagnoses = res.diagnoses || [];
+        renderHistoryList(allDiagnoses);
+      } catch (err) {
+        ui.showToast('Failed to load history: ' + err.message, 'error');
+      }
+    }
+
+    function renderHistoryList(list) {
+      const container = document.getElementById('history-container');
+      if (!list || list.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align: center; padding: 3rem 1rem;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">📜</div>
+            <h3 style="color: var(--text-main); font-weight: 700; margin-bottom: 0.5rem;">No Diagnosis Records Found</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">You haven't scanned any leaves for this filter yet.</p>
+            <a href="upload.html" class="btn btn-primary">Scan First Leaf Photo</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          ${list.map(d => {
+            const diseaseTitle = d.diseaseName.replace('Tomato___', '').replace(/_/g, ' ');
+            const plotName = d.cropRecordId ? d.cropRecordId.plotName : 'General Field';
+
+            let imgUrl = d.imagePath;
+            if (imgUrl.includes('uploads')) {
+              const filename = imgUrl.split(/uploads[\\\/]/).pop();
+              imgUrl = `/uploads/${filename}`;
+            }
+
+            return `
+              <div class="card" style="padding: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1.25rem;">
+                  <img src="${imgUrl}" alt="Leaf" style="width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                  <div>
+                    <h3 style="font-size: 1.2rem; color: var(--primary-dark); font-weight: 700;">${diseaseTitle}</h3>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">
+                      Plot: <strong>${plotName}</strong> • Scanned on ${ui.formatDate(d.createdAt)}
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.4rem;">
+                      ${ui.renderConfidenceBadge(d.confidenceTier, d.confidenceScore)}
+                      ${ui.renderSeverityBadge(d.severityAssessment.severityCategory, d.severityAssessment.severityPercentage)}
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 0.6rem;">
+                  <a href="diagnosis.html?id=${d._id}" class="btn btn-primary" style="min-height: 38px; padding: 0.4rem 0.85rem; font-size: 0.85rem;">
+                    View Report ↗
+                  </a>
+                  <a href="recovery.html?diagnosisId=${d._id}" class="btn btn-secondary" style="min-height: 38px; padding: 0.4rem 0.85rem; font-size: 0.85rem;">
+                    Recovery 📈
+                  </a>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function applyFilters() {
+      const selectedPlotId = document.getElementById('filter-plot').value;
+      if (selectedPlotId === 'all') {
+        renderHistoryList(allDiagnoses);
+      } else {
+        const filtered = allDiagnoses.filter(d => d.cropRecordId && d.cropRecordId._id === selectedPlotId);
+        renderHistoryList(filtered);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadHistory);
+  </script>
+</body>
+</html>

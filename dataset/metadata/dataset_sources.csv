@@ -1,0 +1,6 @@
+source_id,dataset_name,source_url,license,access_method,requires_auth,total_images,suitability_rating,notes
+src_01,PlantVillage,https://github.com/spMohanty/PlantVillage-Dataset,CC BY-SA 4.0,Direct / Git / Zenodo,No,54303,Moderate (Lab only),"Controlled lab conditions, uniform background. Primary benchmark for morphology."
+src_02,PlantDoc,https://github.com/pratikkayal/PlantDoc-Dataset,MIT / Academic Open Source,Direct / Git,No,2598,High (Field conditions),"Real-world farm conditions with natural light, soil background, occlusions."
+src_03,New Plant Diseases Dataset (Kaggle),https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset,CC0: Public Domain,Kaggle API / Web Download,Yes (Kaggle API Key),87000,Low-Moderate (Augmented Lab),"Offline augmented PlantVillage. Inherits lab background bias."
+src_04,Plant Disease Detection (Hugging Face),https://huggingface.co/datasets/keremberke/plant-disease-detection,CC BY-NC 4.0,Hugging Face Hub API,Optional Token,3000+,High (Bounding Box/Field),"YOLO-annotated agricultural crops in field conditions."
+src_05,PlantVillage Backgrounds (Negative Set),https://github.com/spMohanty/PlantVillage-Dataset/tree/master/raw/color/background,CC BY-SA 4.0,Direct / Git,No,1143,High (Rejection Gate),"Non-leaf background images for negative class filtering."

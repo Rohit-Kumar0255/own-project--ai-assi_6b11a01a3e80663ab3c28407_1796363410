@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | किसान लॉगिन — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body style="background: var(--bg-page);">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <span>AnnadataAI</span>
+          <span class="brand-subtitle">अन्नदाता एआई • Portal Login</span>
+        </div>
+      </a>
+      <div>
+        <a href="register.html" class="btn btn-outline" style="min-height: 40px; padding: 0.5rem 1rem;">New User? Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Main -->
+  <main style="padding: 3.5rem 0;">
+    <div class="container" style="max-width: 480px;">
+      <div class="card" style="padding: 2.25rem; border-top: 5px solid var(--primary);">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;">🌾</div>
+          <h1 style="font-size: 1.85rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.25rem;">
+            Welcome Back
+          </h1>
+          <p style="color: var(--text-muted); font-size: 1rem;">
+            किसान एवं विशेषज्ञ लॉगिन • Access your crop records
+          </p>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="login-email">
+              Email Address / ईमेल पता <span style="color: var(--danger);">*</span>
+            </label>
+            <input type="email" id="login-email" class="form-control" placeholder="kisan@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">
+              Password / पासवर्ड <span style="color: var(--danger);">*</span>
+            </label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 1.25rem;">
+            <span>🔓</span>
+            <span>Sign In / लॉगिन करें</span>
+          </button>
+        </form>
+
+        <!-- Quick Demo Credentials Selector for Convenience -->
+        <div style="margin-top: 1.75rem; padding: 1rem; background: var(--bg-subtle); border-radius: var(--radius-md); font-size: 0.85rem;">
+          <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; text-align: center;">
+            🧪 Quick Login Pre-sets (Demo)
+          </div>
+          <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+            <button onclick="fillLogin('ramesh.farmer@example.com', 'FarmerSecurePassword123!')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.75rem;">
+              Farmer / किसान
+            </button>
+            <button onclick="fillLogin('dr.sunita@icar.org.in', 'ExpertPassword2026!')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.75rem;">
+              Expert / विशेषज्ञ
+            </button>
+            <button onclick="fillLogin('admin@annadata.ai', 'AdminPassword2026!')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.75rem;">
+              Admin / व्यवस्थापक
+            </button>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-muted);">
+          Don't have an account? <a href="register.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Register here / नया खाता बनाएं</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <script>
+    function fillLogin(email, pass) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = pass;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('login-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner"></span> Verifying... कृपया प्रतीक्षा करें...';
+
+      try {
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        const res = await api.post('/api/auth/login', { email, password });
+
+        if (res.success && res.token) {
+          api.setToken(res.token);
+          api.setUser(res.user);
+          ui.showToast(`Namaste ${res.user.name}! Login successful.`, 'success');
+
+          // Check redirect URL parameter
+          const urlParams = new URLSearchParams(window.location.search);
+          const redirect = urlParams.get('redirect');
+
+          setTimeout(() => {
+            if (redirect && !redirect.includes('login.html')) {
+              window.location.href = redirect;
+            } else {
+              auth.redirectDashboard(res.user.role);
+            }
+          }, 600);
+        }
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>🔓</span><span>Sign In / लॉगिन करें</span>';
+      }
+    }
+  </script>
+</body>
+</html>

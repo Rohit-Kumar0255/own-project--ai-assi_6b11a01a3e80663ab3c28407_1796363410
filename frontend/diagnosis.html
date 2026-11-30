@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnosis Report | रोग निदान रिपोर्ट — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <span>AnnadataAI</span>
+          <span class="brand-subtitle">रोग निदान रिपोर्ट • Diagnostic Report</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
+        <li><a href="upload.html" class="nav-link">Scan Again / नया स्कैन</a></li>
+        <li><a href="history.html" class="nav-link">History / इतिहास</a></li>
+        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
+        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+      </ul>
+
+      <div id="nav-auth-section"></div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Report Content -->
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+    <!-- Loading placeholder -->
+    <div id="loading-state" style="text-align: center; padding: 4rem 0;">
+      <div class="spinner spinner-primary" style="width: 52px; height: 52px; margin: 0 auto 1rem;"></div>
+      <h2 style="color: var(--primary-dark);">Loading AI Diagnostic Report...</h2>
+      <p style="color: var(--text-muted);">कृपया प्रतीक्षा करें, रिपोर्ट लोड हो रही है...</p>
+    </div>
+
+    <!-- Main Diagnostic Report Container -->
+    <div id="report-content" style="display: none;">
+
+      <!-- Top Header Card -->
+      <div class="card" style="margin-bottom: 1.5rem; border-top: 6px solid var(--primary); background: linear-gradient(180deg, var(--bg-surface) 0%, var(--primary-surface) 100%);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem;">
+              <span id="badge-confidence"></span>
+              <span id="badge-severity"></span>
+              <span id="badge-status" class="badge badge-info"></span>
+            </div>
+            <h1 id="disease-title" style="font-size: 2.25rem; color: var(--primary-dark); font-weight: 800; line-height: 1.2;">
+              Disease Name
+            </h1>
+            <h2 id="disease-subtitle" style="font-size: 1.2rem; color: var(--primary); font-weight: 600; margin-top: 0.25rem;">
+              रोग का स्थानीय नाम
+            </h2>
+            <div id="plot-meta" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">
+              Field Plot • Sowing Date • Scan Timestamp
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a id="recovery-btn" href="#" class="btn btn-primary">
+              <span>📈</span>
+              <span>Track Recovery / सुधार ट्रैक करें</span>
+            </a>
+            <button id="expert-review-btn" onclick="requestHumanReview()" class="btn btn-secondary">
+              <span>👨‍🌾</span>
+              <span>Request Expert Agronomist Review</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expert Review & Escalation Dossier Card -->
+      <div id="expert-escalation-card" style="display: none; margin-bottom: 1.5rem;">
+        <!-- Populated dynamically based on expert review status -->
+      </div>
+
+      <!-- Two-Column Image & Severity Analysis Grid -->
+      <div class="grid grid-2" style="margin-bottom: 1.5rem;">
+
+        <!-- Leaf Photo View -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📷 Scanned Leaf Photograph</h3>
+            <span id="scan-date" style="font-size: 0.85rem; color: var(--text-muted);"></span>
+          </div>
+
+          <div style="border-radius: var(--radius-md); overflow: hidden; background: #000; text-align: center; max-height: 360px;">
+            <img id="leaf-image" src="" alt="Diagnosed Leaf" style="max-width: 100%; max-height: 360px; object-fit: contain;">
+          </div>
+
+          <div style="margin-top: 1rem; padding: 0.75rem; background: var(--bg-subtle); border-radius: var(--radius-md); font-size: 0.85rem; color: var(--text-muted);">
+            <strong>Farmer Note:</strong> <span id="farmer-notes-text">None provided.</span>
+          </div>
+        </div>
+
+        <!-- Severity & Confidence Breakdown -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📊 Severity & Confidence Analysis</h3>
+            <span class="badge badge-success">Computer Vision Module</span>
+          </div>
+
+          <!-- Affected Leaf Area Meter -->
+          <div style="margin-bottom: 1.5rem; padding: 1.25rem; background: var(--primary-surface); border-radius: var(--radius-md);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 0.5rem;">
+              <span style="font-weight: 700; color: var(--primary-dark);">Infected Leaf Area (रोगग्रस्त क्षेत्रफल)</span>
+              <span id="severity-pct" style="font-size: 1.75rem; font-weight: 800; color: var(--danger);">0%</span>
+            </div>
+            <div style="width: 100%; height: 12px; background: rgba(0,0,0,0.1); border-radius: var(--radius-full); overflow: hidden;">
+              <div id="severity-bar" style="width: 0%; height: 100%; background: var(--danger); transition: width 0.5s ease;"></div>
+            </div>
+            <div id="severity-desc" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+              Calculated via Excess Green (ExG) and Lab color-space necrosis segmentation.
+            </div>
+          </div>
+
+          <!-- Confidence Breakdown -->
+          <div style="margin-bottom: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.95rem;">
+              <span style="font-weight: 600;">Neural Prediction Confidence:</span>
+              <strong id="confidence-pct">0%</strong>
+            </div>
+            <div style="width: 100%; height: 8px; background: var(--bg-subtle); border-radius: var(--radius-full); overflow: hidden;">
+              <div id="confidence-bar" style="width: 0%; height: 100%; background: var(--primary); transition: width 0.5s ease;"></div>
+            </div>
+          </div>
+
+          <!-- Class Probabilities Table -->
+          <div>
+            <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;">
+              Candidate Pathogen Probabilities
+            </h4>
+            <div id="probabilities-list" style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified ICAR Agronomic Guidance Card -->
+      <div class="card" style="border-left: 6px solid var(--primary); margin-bottom: 1.5rem;">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" style="color: var(--primary-dark);">
+              🌿 Verified ICAR Treatment Protocols / प्रमाणित उपचार विधि
+            </h3>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">
+              Scientific Integrated Pest & Disease Management (IPM) guidelines
+            </div>
+          </div>
+          <span class="badge badge-success">ICAR-IIHR Bulletin</span>
+        </div>
+
+        <div class="grid grid-2" style="gap: 1.5rem; margin-top: 1rem;">
+          <!-- Organic / Bio-Fungicide Treatment -->
+          <div style="padding: 1.25rem; background: var(--primary-surface); border-radius: var(--radius-md); border: 1px solid var(--primary-lighter);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">🍃</span>
+              <h4 style="color: var(--primary-dark); font-weight: 700;">Organic & Biological Control (जैविक उपचार)</h4>
+            </div>
+            <div style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+              <strong>Formulation:</strong> <span id="organic-formulation">Loading...</span>
+            </div>
+            <div style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+              <strong>Dosage (मात्रा):</strong> <span id="organic-dosage">Loading...</span>
+            </div>
+            <div style="font-size: 0.9rem; color: var(--text-muted);">
+              <strong>Application:</strong> <span id="organic-method">Foliar spray in early morning</span>
+            </div>
+          </div>
+
+          <!-- Chemical Control -->
+          <div style="padding: 1.25rem; background: var(--bg-subtle); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span style="font-size: 1.5rem;">🧪</span>
+              <h4 style="color: var(--text-main); font-weight: 700;">Chemical Control (रासायनिक उपचार)</h4>
+            </div>
+            <div style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+              <strong>Chemical Name:</strong> <span id="chemical-name" style="color: var(--primary-dark); font-weight: 600;">Loading...</span>
+            </div>
+            <div style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+              <strong>Dosage (मात्रा):</strong> <span id="chemical-dosage">Loading...</span>
+            </div>
+            <div style="font-size: 0.9rem; color: var(--text-muted);">
+              <strong>Brands:</strong> <span id="chemical-brands">Standard commercial brands</span> • Spray Interval: <span id="spray-interval">10 days</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Safety Precautions & Harvest Interval -->
+        <div style="margin-top: 1.25rem; padding: 1rem; background: var(--warning-surface); border-radius: var(--radius-md); border: 1px solid #fcd34d;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; color: #92400e; font-weight: 700;">
+              <span>⏳</span>
+              <span>Pre-Harvest Waiting Interval (PHI): <strong id="withdrawal-days">7</strong> Days</span>
+            </div>
+            <div style="font-size: 0.85rem; color: #78350f;">
+              Do not harvest tomato fruit for market until withdrawal period expires.
+            </div>
+          </div>
+          <div id="safety-notes" style="font-size: 0.85rem; color: #92400e; margin-top: 0.5rem;">
+            • Wear mask and rubber gloves during spray application. Avoid spraying against wind direction.
+          </div>
+        </div>
+      </div>
+
+      <!-- Cultural Practices & Symptoms Details Card -->
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom: 1rem;">
+          🌾 Cultural Practices & Disease Prevention / बचाव के उपाय
+        </h3>
+        <ul id="cultural-practices-list" style="padding-left: 1.25rem; font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-main);">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
+    <a href="history.html" class="bottom-nav-item"><span class="icon">📜</span><span>History</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+  </nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <script>
+    if (!auth.requireAuth()) {}
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const diagnosisId = urlParams.get('id');
+
+    if (!diagnosisId) {
+      alert('No diagnosis ID provided.');
+      window.location.href = 'dashboard.html';
+    }
+
+    let currentDiagnosis = null;
+
+    async function loadDiagnosisReport() {
+      try {
+        const res = await api.get(`/api/diagnosis/${diagnosisId}`);
+        currentDiagnosis = res.diagnosis;
+        const treatment = res.treatment;
+
+        document.getElementById('loading-state').style.display = 'none';
+        document.getElementById('report-content').style.display = 'block';
+
+        // Title and vernacular
+        const diseaseRaw = currentDiagnosis.diseaseName;
+        const friendlyName = diseaseRaw.replace('Tomato___', '').replace(/_/g, ' ');
+        document.getElementById('disease-title').textContent = friendlyName;
+
+        let localName = 'टमाटर फसल रोग';
+        if (diseaseRaw.includes('bacterial_spot')) localName = 'Bacterial Spot / जीवाणु धब्बा रोग';
+        if (diseaseRaw.includes('early_blight')) localName = 'Early Blight / अगेती झुलसा रोग';
+        if (diseaseRaw.includes('late_blight')) localName = 'Late Blight / पछेती झुलसा रोग';
+        if (diseaseRaw.includes('healthy')) localName = 'Healthy Crop / स्वस्थ फसल (कोई रोग नहीं)';
+        document.getElementById('disease-subtitle').textContent = localName;
+
+        // Meta
+        const plotName = currentDiagnosis.cropRecordId ? currentDiagnosis.cropRecordId.plotName : 'General Plot';
+        document.getElementById('plot-meta').textContent = `Plot: ${plotName} • Scanned: ${ui.formatDate(currentDiagnosis.createdAt)}`;
+        document.getElementById('scan-date').textContent = ui.formatDate(currentDiagnosis.createdAt);
+
+        // Badges
+        document.getElementById('badge-confidence').innerHTML = ui.renderConfidenceBadge(currentDiagnosis.confidenceTier, currentDiagnosis.confidenceScore);
+        document.getElementById('badge-severity').innerHTML = ui.renderSeverityBadge(currentDiagnosis.severityAssessment.severityCategory, currentDiagnosis.severityAssessment.severityPercentage);
+        document.getElementById('badge-status').textContent = currentDiagnosis.diagnosticStatus;
+
+        // Image URL: normalize relative server upload path
+        let imgUrl = currentDiagnosis.imagePath;
+        if (imgUrl.includes('uploads')) {
+          const filename = imgUrl.split(/uploads[\\\/]/).pop();
+          imgUrl = `/uploads/${filename}`;
+        }
+        document.getElementById('leaf-image').src = imgUrl;
+        document.getElementById('farmer-notes-text').textContent = currentDiagnosis.farmerNotes || 'No farmer notes added.';
+
+        // Severity
+        const sevPct = currentDiagnosis.severityAssessment.severityPercentage || 0;
+        document.getElementById('severity-pct').textContent = `${sevPct.toFixed(1)}%`;
+        document.getElementById('severity-bar').style.width = `${Math.min(100, Math.max(0, sevPct))}%`;
+        document.getElementById('severity-desc').textContent = currentDiagnosis.severityAssessment.severityTierDescription || `Severity Tier: ${currentDiagnosis.severityAssessment.severityCategory}`;
+
+        // Confidence
+        const confPct = ((currentDiagnosis.confidenceScore || 0) * 100).toFixed(1);
+        document.getElementById('confidence-pct').textContent = `${confPct}%`;
+        document.getElementById('confidence-bar').style.width = `${confPct}%`;
+
+        // Class probabilities
+        const probContainer = document.getElementById('probabilities-list');
+        if (currentDiagnosis.classProbabilities) {
+          const probs = currentDiagnosis.classProbabilities;
+          probContainer.innerHTML = Object.entries(probs).map(([cls, val]) => `
+            <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px dashed var(--border-color);">
+              <span>${cls.replace('Tomato___', '').replace(/_/g, ' ')}</span>
+              <strong>${(val * 100).toFixed(1)}%</strong>
+            </div>
+          `).join('');
+        }
+
+        // Treatment details
+        if (treatment) {
+          document.getElementById('organic-formulation').textContent = treatment.organicRemedy.formulation || 'Bio-protectant';
+          document.getElementById('organic-dosage').textContent = treatment.organicRemedy.dosage || '5g/L';
+          document.getElementById('organic-method').textContent = treatment.organicRemedy.applicationMethod || 'Foliar spray';
+
+          document.getElementById('chemical-name').textContent = treatment.chemicalRemedy.chemicalName || 'Standard contact fungicide';
+          document.getElementById('chemical-dosage').textContent = treatment.chemicalRemedy.dosage || '2.5g/L';
+          document.getElementById('chemical-brands').textContent = (treatment.chemicalRemedy.brandNames || []).join(', ') || 'Blitox, Dithane';
+          document.getElementById('spray-interval').textContent = `${treatment.chemicalRemedy.sprayIntervalDays || 10} days`;
+
+          document.getElementById('withdrawal-days').textContent = treatment.withdrawalDays || 7;
+
+          // Cultural practices
+          const cpList = document.getElementById('cultural-practices-list');
+          cpList.innerHTML = (treatment.culturalPractices || []).map(p => `<li>${p}</li>`).join('') || '<li>Avoid overhead sprinkler irrigation; maintain clean cultivation.</li>';
+        }
+
+        // Link recovery button
+        document.getElementById('recovery-btn').href = `recovery.html?diagnosisId=${currentDiagnosis._id}`;
+
+        // Render Expert Escalation Status & Actions
+        const expCard = document.getElementById('expert-escalation-card');
+        const expReview = currentDiagnosis.expertReviewId;
+        if (currentDiagnosis.expertReviewRequested && expReview) {
+          expCard.style.display = 'block';
+          const status = expReview.status || 'pending';
+          const expertName = expReview.assignedExpertId ? expReview.assignedExpertId.name : 'Senior Agronomist';
+
+          if (status === 'info_requested') {
+            expCard.innerHTML = `
+              <div class="card" style="border-left: 6px solid var(--warning); background: #fffbeb; padding: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+                  <div>
+                    <span class="badge badge-warning">Action Required / जानकारी आवश्यक</span>
+                    <h3 style="color: #92400e; font-size: 1.25rem; font-weight: 800; margin-top: 0.25rem;">
+                      👨‍🔬 Agronomist Requested More Information & Photographs
+                    </h3>
+                  </div>
+                  <span style="font-size: 0.8rem; color: #78350f;">Requested: ${ui.formatDate(expReview.infoRequestedAt || expReview.updatedAt)}</span>
+                </div>
+
+                <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid #fde68a; padding: 0.85rem 1rem; border-radius: var(--radius-md); color: #78350f; font-size: 0.95rem; margin-bottom: 1rem;">
+                  <strong>Agronomist Note (${expertName}):</strong>
+                  <p style="margin-top: 0.25rem; white-space: pre-wrap;">${expReview.infoRequestedNotes || 'Please upload a clearer photograph or answer field inquiries.'}</p>
+                </div>
+
+                <!-- Farmer Response Form -->
+                <form id="farmer-response-form" onsubmit="submitFarmerResponse(event, '${expReview._id}')">
+                  <div class="form-group">
+                    <label class="form-label" style="color: #78350f; font-weight: 700;">
+                      Your Clarification / आपका उत्तर *
+                    </label>
+                    <textarea id="farmer-response-text" class="form-control" rows="3" placeholder="Describe symptoms, recent sprays, or field observations..." required></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" style="color: #78350f; font-weight: 700;">
+                      Attach Follow-Up Leaf/Field Photograph (वैकल्पिक फोटो)
+                    </label>
+                    <input type="file" id="farmer-response-file" class="form-control" accept="image/jpeg,image/png,image/webp">
+                  </div>
+
+                  <button type="submit" id="farmer-response-btn" class="btn btn-warning btn-lg" style="margin-top: 0.5rem;">
+                    Submit Response to Agronomist 📨
+                  </button>
+                </form>
+              </div>
+            `;
+          } else if (status === 'completed') {
+            const cleanDiag = expReview.expertDiagnosis ? expReview.expertDiagnosis.replace('Tomato___', '').replace(/_/g, ' ') : 'Confirmed Pathogen';
+            expCard.innerHTML = `
+              <div class="card" style="border-left: 6px solid var(--primary); background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); padding: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+                  <div>
+                    <span class="badge badge-success">Agronomist Clinical Review / विशेषज्ञ परामर्श</span>
+                    <h3 style="color: var(--primary-dark); font-size: 1.35rem; font-weight: 800; margin-top: 0.25rem;">
+                      ✅ Official Clinical Diagnosis: ${cleanDiag}
+                    </h3>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">
+                      Reviewed by: <strong>${expertName}</strong> • Completed: ${ui.formatDate(expReview.reviewedAt)}
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 0.5rem;">
+                    <span class="badge badge-info">Confidence: ${expReview.expertConfidence || 'High'}</span>
+                    <span class="badge badge-warning">Severity: ${expReview.severityCategory || 'Moderate'}</span>
+                  </div>
+                </div>
+
+                <div style="background: white; border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 0.75rem;">
+                  <strong style="color: var(--primary-dark);">Clinical Notes / वैज्ञानिक टिप्पणी:</strong>
+                  <p style="margin-top: 0.25rem; font-size: 0.95rem; color: var(--text-main); white-space: pre-wrap;">${expReview.expertNotes || 'Verified diagnosis based on foliar symptom morphology.'}</p>
+                </div>
+
+                ${expReview.recommendedTreatment ? `
+                  <div style="background: var(--primary-surface); border: 1px solid var(--primary-lighter); padding: 1rem; border-radius: var(--radius-md);">
+                    <strong style="color: var(--primary-dark);">Prescribed Remediation & Tank Mix / अनुशंसित उपचार:</strong>
+                    <p style="margin-top: 0.25rem; font-size: 0.95rem; color: var(--text-main); white-space: pre-wrap;">${expReview.recommendedTreatment}</p>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          } else {
+            // Pending, Assigned, or In Review
+            let statusText = 'Pending Agronomist Triage';
+            let desc = 'Your leaf photograph is in the expert evaluation queue. An agronomist will review symptoms shortly.';
+            let badgeClass = 'badge-warning';
+
+            if (status === 'assigned') {
+              statusText = `Assigned to ${expertName}`;
+              desc = `Case has been picked up by ${expertName} for detailed clinical assessment.`;
+              badgeClass = 'badge-info';
+            } else if (status === 'in_review') {
+              statusText = 'Information Submitted — In Review';
+              desc = 'Your follow-up details and photos have been received. Agronomist is analyzing the updated dossier.';
+              badgeClass = 'badge-info';
+            }
+
+            expCard.innerHTML = `
+              <div class="card" style="border-left: 6px solid var(--info); background: #f8fafc; padding: 1rem 1.25rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span style="font-size: 2rem;">👨‍🌾</span>
+                  <div>
+                    <span class="badge ${badgeClass}">${statusText}</span>
+                    <h4 style="color: var(--text-main); font-weight: 700; margin: 0.25rem 0 0.15rem;">
+                      Agricultural Expert Verification in Progress
+                    </h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">${desc}</p>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        // Expert review button status
+        if (currentDiagnosis.expertReviewRequested) {
+          const expertBtn = document.getElementById('expert-review-btn');
+          expertBtn.disabled = true;
+          expertBtn.classList.remove('btn-secondary');
+          expertBtn.classList.add('btn-outline');
+          expertBtn.innerHTML = '✔ Expert Review Queued';
+        }
+      } catch (err) {
+        ui.showToast('Failed to load diagnosis report: ' + err.message, 'error');
+      }
+    }
+
+    async function submitFarmerResponse(e, reviewCaseId) {
+      e.preventDefault();
+      const btn = document.getElementById('farmer-response-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Sending response...';
+
+      try {
+        const text = document.getElementById('farmer-response-text').value.trim();
+        const fileInput = document.getElementById('farmer-response-file');
+
+        const formData = new FormData();
+        formData.append('responseNotes', text);
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          formData.append('image', fileInput.files[0]);
+        }
+
+        const res = await api.putFormData(`/api/diagnosis/cases/${reviewCaseId}/respond`, formData);
+        if (res.success) {
+          ui.showToast('Response successfully delivered to the agronomist!', 'success');
+          setTimeout(() => {
+            loadDiagnosisReport();
+          }, 800);
+        }
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+        btn.disabled = false;
+        btn.innerHTML = 'Submit Response to Agronomist 📨';
+      }
+    }
+
+    async function requestHumanReview() {
+      const btn = document.getElementById('expert-review-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Submitting...';
+
+      try {
+        const res = await api.post(`/api/diagnosis/${diagnosisId}/request-expert-review`, {
+          notes: 'Farmer requested agronomist review from diagnosis report page.'
+        });
+
+        if (res.success) {
+          ui.showToast('Your case has been queued for agronomic evaluation!', 'success');
+          btn.innerHTML = '✔ Expert Review Queued';
+        }
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<span>👨‍🌾</span><span>Request Expert Agronomist Review</span>';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadDiagnosisReport);
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+disease_class,class_id,train_count,val_count,test_count,total_count,train_pct
+Tomato___bacterial_spot,0,1565,335,337,2237,70.0%
+Tomato___early_blight,1,760,163,164,1087,69.9%
+Tomato___healthy,2,1150,246,247,1643,70.0%
+Tomato___late_blight,3,1405,301,302,2008,70.0%

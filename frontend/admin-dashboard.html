@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | व्यवस्थापक नियंत्रण कक्ष — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">⚙️</div>
+        <div>
+          <span>AnnadataAI Admin</span>
+          <span class="brand-subtitle">व्यवस्थापक डैशबोर्ड • System Governance</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="admin-dashboard.html" class="nav-link active">Admin Console</a></li>
+        <li><a href="expert-dashboard.html" class="nav-link">Expert Queue</a></li>
+        <li><a href="treatment.html" class="nav-link">Agri Hub</a></li>
+        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+      </ul>
+
+      <div id="nav-auth-section"></div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+    <!-- Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800;">
+          System Administration & Analytics
+        </h1>
+        <p style="color: var(--text-muted); font-size: 1rem;">
+          Platform-wide user management, AI telemetry and agrometeorological advisory controls
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem;">
+        <button onclick="openWeatherModal()" class="btn btn-secondary">
+          <span>🌦</span>
+          <span>Publish Weather Alert</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Analytics Stats Grid -->
+    <div class="grid grid-4" style="margin-bottom: 2rem;">
+      <div class="card" style="border-left: 5px solid var(--primary);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Farmers</div>
+        <div id="adm-farmers" style="font-size: 2.25rem; font-weight: 800; color: var(--primary-dark); margin: 0.35rem 0;">...</div>
+        <div style="font-size: 0.8rem; color: var(--primary);">Registered producers</div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--info);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total AI Diagnoses</div>
+        <div id="adm-scans" style="font-size: 2.25rem; font-weight: 800; color: var(--info); margin: 0.35rem 0;">...</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Neural inference calls</div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--warning);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Pending Reviews</div>
+        <div id="adm-pending-reviews" style="font-size: 2.25rem; font-weight: 800; color: var(--warning); margin: 0.35rem 0;">...</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Awaiting agronomist review</div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--accent-gold);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Verified Treatments</div>
+        <div id="adm-treatments" style="font-size: 2.25rem; font-weight: 800; color: var(--text-main); margin: 0.35rem 0;">...</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">ICAR knowledge base</div>
+      </div>
+    </div>
+
+    <!-- User Management Table Card -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <div class="card-header">
+        <h3 class="card-title">👥 User Management & Role Control</h3>
+        <div style="display: flex; gap: 0.5rem;">
+          <button onclick="filterUsers('all')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">All</button>
+          <button onclick="filterUsers('farmer')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">Farmers</button>
+          <button onclick="filterUsers('expert')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">Experts</button>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+          <thead>
+            <tr style="background: var(--bg-subtle); text-align: left; border-bottom: 2px solid var(--border-color);">
+              <th style="padding: 0.75rem 1rem;">Name</th>
+              <th style="padding: 0.75rem 1rem;">Email</th>
+              <th style="padding: 0.75rem 1rem;">Role</th>
+              <th style="padding: 0.75rem 1rem;">District</th>
+              <th style="padding: 0.75rem 1rem;">Joined</th>
+              <th style="padding: 0.75rem 1rem; text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="users-table-body">
+            <tr><td colspan="6" style="text-align: center; padding: 2rem;">Loading user directory...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Publish Weather Alert Modal -->
+  <div id="weather-modal" class="loading-overlay" style="display: none; background: rgba(0,0,0,0.65);">
+    <div class="card" style="width: 100%; max-width: 540px; margin: 1rem; position: relative;">
+      <div class="card-header">
+        <h3 class="card-title">🌦 Issue Regional Agrometeorological Alert</h3>
+        <button onclick="closeWeatherModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+      </div>
+
+      <form id="weather-form" onsubmit="handleWeatherSubmit(event)">
+        <div class="grid grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="w-district">District / ज़िला *</label>
+            <input type="text" id="w-district" class="form-control" value="Nashik" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="w-temp">Temperature (°C) *</label>
+            <input type="number" id="w-temp" class="form-control" value="23.5" step="0.5" required>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="w-humidity">Relative Humidity (%) *</label>
+            <input type="number" id="w-humidity" class="form-control" value="88" min="0" max="100" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="w-risk">Fungal Risk Level *</label>
+            <select id="w-risk" class="form-control" required>
+              <option value="High" selected>High (उच्च जोखिम)</option>
+              <option value="Moderate">Moderate (मध्यम)</option>
+              <option value="Low">Low (कम)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="w-msg">Alert Advisory Message *</label>
+          <input type="text" id="w-msg" class="form-control" value="Heavy overnight dew and high humidity forecast over Niphad and Dindori blocks." required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="w-advice">Actionable Agronomic Advice *</label>
+          <textarea id="w-advice" class="form-control" rows="2" required>Apply preventive Mancozeb (2.5g/L) foliar spray. Ensure ditch drainage.</textarea>
+        </div>
+
+        <button type="submit" id="w-submit-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
+          Publish Alert to Farmers
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <script>
+    if (!auth.requireAuth(['admin'])) {}
+
+    let allUsers = [];
+
+    async function loadAdminData() {
+      try {
+        // Load System Stats
+        const statsRes = await api.get('/api/admin/stats');
+        const s = statsRes.stats;
+        document.getElementById('adm-farmers').textContent = s.users.farmers;
+        document.getElementById('adm-scans').textContent = s.diagnostics.totalAiDiagnoses;
+        document.getElementById('adm-pending-reviews').textContent = s.diagnostics.pendingExpertReviews;
+        document.getElementById('adm-treatments').textContent = s.knowledgeBase.verifiedTreatmentsCount;
+
+        // Load Users
+        const usersRes = await api.get('/api/admin/users?limit=100');
+        allUsers = usersRes.users || [];
+        renderUsers(allUsers);
+      } catch (err) {
+        ui.showToast('Failed to load admin console: ' + err.message, 'error');
+      }
+    }
+
+    function renderUsers(list) {
+      const tbody = document.getElementById('users-table-body');
+      if (!list || list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem;">No users found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(u => `
+        <tr style="border-bottom: 1px solid var(--border-color);">
+          <td style="padding: 0.75rem 1rem; font-weight: 600;">${u.name}</td>
+          <td style="padding: 0.75rem 1rem; color: var(--text-muted);">${u.email}</td>
+          <td style="padding: 0.75rem 1rem;">
+            <span class="badge ${u.role === 'admin' ? 'badge-danger' : (u.role === 'expert' ? 'badge-info' : 'badge-success')}">
+              ${u.role}
+            </span>
+          </td>
+          <td style="padding: 0.75rem 1rem;">${u.district || 'Nashik'}</td>
+          <td style="padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--text-muted);">${ui.formatDate(u.createdAt)}</td>
+          <td style="padding: 0.75rem 1rem; text-align: right;">
+            <button onclick="toggleUserRole('${u._id}', '${u.role === 'farmer' ? 'expert' : 'farmer'}')" class="btn btn-outline" style="min-height: 28px; padding: 0.2rem 0.5rem; font-size: 0.75rem;">
+              Make ${u.role === 'farmer' ? 'Expert' : 'Farmer'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterUsers(role) {
+      if (role === 'all') {
+        renderUsers(allUsers);
+      } else {
+        renderUsers(allUsers.filter(u => u.role === role));
+      }
+    }
+
+    async function toggleUserRole(userId, newRole) {
+      try {
+        const res = await api.put(`/api/admin/users/${userId}/role`, { role: newRole });
+        if (res.success) {
+          ui.showToast(`User role updated to ${newRole}!`, 'success');
+          loadAdminData();
+        }
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+      }
+    }
+
+    function openWeatherModal() {
+      document.getElementById('weather-modal').style.display = 'flex';
+    }
+
+    function closeWeatherModal() {
+      document.getElementById('weather-modal').style.display = 'none';
+    }
+
+    async function handleWeatherSubmit(e) {
+      e.preventDefault();
+      try {
+        const payload = {
+          district: document.getElementById('w-district').value.trim(),
+          temperature: Number(document.getElementById('w-temp').value),
+          humidity: Number(document.getElementById('w-humidity').value),
+          fungalRiskLevel: document.getElementById('w-risk').value,
+          alertMessage: document.getElementById('w-msg').value.trim(),
+          actionableAdvice: document.getElementById('w-advice').value.trim()
+        };
+
+        const res = await api.post('/api/admin/weather-alerts', payload);
+        if (res.success) {
+          ui.showToast('Weather alert broadcast successfully!', 'success');
+          closeWeatherModal();
+        }
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadAdminData);
+  </script>
+</body>
+</html>

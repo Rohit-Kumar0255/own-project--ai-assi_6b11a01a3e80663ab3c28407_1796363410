@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annadata Kisan Sahayak | किसान सहायक — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .chatbot-page-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem auto;
+      align-items: stretch;
+    }
+
+    .chat-sidebar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .topic-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .topic-btn:hover {
+      background: var(--primary-surface);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      transform: translateX(3px);
+    }
+
+    .chat-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 140px);
+      min-height: 540px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .chat-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.35rem;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .context-pill-banner {
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .chat-stream {
+      flex: 1;
+      padding: 1.35rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      background: #f8fbf9;
+    }
+
+    .msg-group {
+      display: flex;
+      flex-direction: column;
+      max-width: 84%;
+    }
+
+    .msg-group.user-group {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-group.bot-group {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .bubble {
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .user-bubble {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
+    }
+
+    .bot-bubble {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .voice-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      padding: 0.2rem 0.65rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .voice-btn:hover {
+      background: var(--primary-surface);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .mic-button {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--primary);
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .mic-button.mic-active {
+      background: #dc2626 !important;
+      color: white !important;
+      border-color: #b91c1c !important;
+      animation: pulseMic 1.2s infinite;
+    }
+
+    @keyframes pulseMic {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .chips-bar {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.65rem 1.25rem;
+      background: var(--primary-surface);
+      border-top: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .chip {
+      background: white;
+      border: 1px solid rgba(21, 128, 61, 0.3);
+      color: var(--primary-dark);
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .chip:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .chat-bottom-input {
+      display: flex;
+      align-items: center;
+      padding: 0.85rem 1.25rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 960px) {
+      .chatbot-page-grid {
+        grid-template-columns: 1fr;
+      }
+      .chat-sidebar-panel {
+        display: none;
+      }
+      .chat-wrapper {
+        height: calc(100vh - 170px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <span>AnnadataAI</span>
+          <span class="brand-subtitle">किसान सहायक • AI Voice & Chat Assistant</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home / होम</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
+        <li><a href="upload.html" class="nav-link">Scan Leaf / नया स्कैन</a></li>
+        <li><a href="treatment.html" class="nav-link">Treatments / उपचार</a></li>
+        <li><a href="disease-details.html" class="nav-link">Disease Atlas</a></li>
+        <li><a href="chatbot.html" class="nav-link active">Kisan Sahayak</a></li>
+      </ul>
+
+      <div id="nav-auth-section"></div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+  <!-- Main Chatbot Container -->
+  <main class="container">
+    <div class="chatbot-page-grid">
+
+      <!-- Left Agronomy Topic Explorer & Context Sidebar -->
+      <aside class="chat-sidebar-panel">
+        <div class="card" style="padding: 1.25rem; border-top: 4px solid var(--primary);">
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
+            <span style="font-size: 1.5rem;">🌾</span>
+            <div>
+              <strong style="color: var(--primary-dark); font-size: 1rem;">Agronomy Topics</strong>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">Tap any topic to ask AI</div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <button type="button" class="topic-btn" onclick="window.sendQuickPrompt('अगेती झुलसा से बचाव कैसे करें?')">🛡️ Early Blight Prevention</button>
+            <button type="button" class="topic-btn" onclick="window.sendQuickPrompt('पछेती झुलसा (Late Blight) की दवा और मात्रा बताएं')">🌧️ Late Blight Emergency</button>
+            <button type="button" class="topic-btn" onclick="window.sendQuickPrompt('सफेद मक्खी और लीफ कर्ल वायरस का इलाज क्या है?')">🐛 Whitefly & Leaf Curl</button>
+            <button type="button" class="topic-btn" onclick="window.sendQuickPrompt('टमाटर फल छेदक इल्ली का नियंत्रण कैसे करें?')">🪱 Tomato Fruit Borer</button>
+            <button type="button" class="topic-btn" onclick="window.sendQuickPrompt('टमाटर के लिए NPK खाद शेड्यूल बताएं')">🌿 NPK Fertigation Schedule</button>
+            <button type="button" class="topic-btn" onclick="window.sendQuickPrompt('फल के नीचे काला धब्बा (Calcium Blossom End Rot) क्यों होता है?')">🍅 Calcium / Blossom-End Rot</button>
+            <button type="button" class="topic-btn" onclick="window.sendQuickPrompt('टमाटर की सबसे अच्छी रोग प्रतिरोधी किस्म कौन सी है?')">🌱 Best Hybrid Varieties</button>
+            <button type="button" class="topic-btn" onclick="window.sendQuickPrompt('पीएम किसान और फसल बीमा योजना की जानकारी दें')">🏛️ Govt Schemes & Helpline</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 1.15rem; background: linear-gradient(135deg, var(--primary-surface), #f0fdf4);">
+          <div style="font-weight: 700; color: var(--primary-dark); font-size: 0.92rem; margin-bottom: 0.35rem;">
+            📞 24x7 Kisan Call Centre
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-secondary);">
+            Toll-free agricultural support in 22 regional languages: <strong>1800-180-1551</strong>
+          </p>
+          <a href="upload.html" class="btn btn-primary btn-sm btn-block" style="margin-top: 0.75rem;">
+            📷 Scan Diseased Leaf
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Chat Window -->
+      <div class="chat-wrapper">
+
+        <!-- Chat Header Bar -->
+        <div class="chat-header-bar">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div style="width: 42px; height: 42px; background: rgba(255,255,255,0.18); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
+              🤖
+            </div>
+            <div>
+              <strong style="font-size: 1.1rem; display: block;">Annadata Kisan Sahayak (अन्नदाता सहायक)</strong>
+              <div style="font-size: 0.78rem; opacity: 0.9;">ICAR Agronomy AI • Hindi, English & Marathi Voice Enabled</div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+            <div style="display: flex; gap: 0.25rem; background: rgba(255,255,255,0.15); padding: 0.25rem; border-radius: var(--radius-md);">
+              <button type="button" id="lang-btn-hi" onclick="voiceAssistant.setLanguage('hi')" class="btn btn-primary btn-sm">हिंदी</button>
+              <button type="button" id="lang-btn-en" onclick="voiceAssistant.setLanguage('en')" class="btn btn-outline btn-sm">English</button>
+              <button type="button" id="lang-btn-mr" onclick="voiceAssistant.setLanguage('mr')" class="btn btn-outline btn-sm">मराठी</button>
+            </div>
+
+            <button type="button" id="auto-speak-btn" onclick="voiceAssistant.toggleAutoSpeak()" class="btn btn-outline btn-sm" style="background: rgba(255,255,255,0.92);">
+              🔇 Auto-Speak: OFF
+            </button>
+
+            <button type="button" onclick="confirmClearHistory()" class="btn btn-outline btn-sm" style="background: rgba(255,255,255,0.92);" title="Clear Chat History (Privacy)">
+              🗑 Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Telemetry Context Banner -->
+        <div id="context-banner" class="context-pill-banner" style="display: none;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span>📌</span>
+            <span id="context-text">Loading agricultural context...</span>
+          </div>
+          <span id="context-weather-tag" class="badge badge-warning" style="font-size: 0.74rem;">Moderate Risk</span>
+        </div>
+
+        <!-- Live Speech Recognition Feedback -->
+        <div id="mic-status" style="display: none; background: #fee2e2; color: #b91c1c; padding: 0.45rem 1.25rem; font-size: 0.85rem; font-weight: 600; text-align: center;">
+          बोलिए, मैं सुन रहा हूँ... (Listening)
+        </div>
+
+        <!-- Message History Stream -->
+        <div id="chat-stream" class="chat-stream">
+          <div class="msg-group bot-group">
+            <div class="bubble bot-bubble">
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
+                <span style="font-size: 1.15rem;">🌱</span>
+                <strong style="color: var(--primary-dark);">Kisan Sahayak (किसान सहायक)</strong>
+              </div>
+              <div id="welcome-msg-text">
+                नमस्ते किसान भाई! 🙏 मैं आपका <strong>अन्नदाता एआई सहायक</strong> हूँ।<br><br>
+                आप मुझसे टमाटर की बीमारी के लक्षण, <strong>अगेती/पछेती झुलसा से बचाव</strong>, <strong>सफेद मक्खी व इल्ली नियंत्रण</strong>, <strong>NPK खाद शेड्यूल</strong>, उन्नत किस्में या <strong>सरकारी योजनाओं</strong> के बारे में बोलकर या लिखकर पूछ सकते हैं।
+              </div>
+            </div>
+            <div class="msg-footer">
+              <button type="button" class="voice-btn" onclick="speakTextFromElement('welcome-msg-text')">
+                <span>🔊</span>
+                <span>Listen / सुनें</span>
+              </button>
+              <button type="button" class="voice-btn tts-stop-btn" onclick="voiceAssistant.stopSpeaking()" style="display: none; color: #b91c1c;">
+                <span>⏹</span>
+                <span>Stop / रोकें</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tappable Quick Question Chips -->
+        <div id="quick-chips-container" class="chips-bar"></div>
+
+        <!-- Chat & Voice Input Controls -->
+        <form id="chat-form" class="chat-bottom-input" onsubmit="window.handleChatSubmit(event)">
+          <button type="button" id="mic-btn" class="mic-button" onclick="voiceAssistant.toggleListening()" title="Speak your question / बोलकर पूछें">
+            🎤
+          </button>
+
+          <input type="text" id="chat-input" class="form-control" placeholder="बीमारी, दवा की मात्रा, खाद (NPK), कीट या सरकारी योजना पूछें... (बोलें या लिखें)" required style="flex: 1; border-radius: var(--radius-full); padding: 0.75rem 1.25rem;">
+
+          <button type="submit" id="send-btn" class="btn btn-primary" style="min-width: 96px; border-radius: var(--radius-full); min-height: 48px;">
+            <span>Send</span>
+            <span>➤</span>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
+    <a href="treatment.html" class="bottom-nav-item"><span class="icon">💊</span><span>Treatment</span></a>
+    <a href="chatbot.html" class="bottom-nav-item active"><span class="icon">🤖</span><span>Sahayak</span></a>
+  </nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    const user = auth.getUser();
+    let currentDistrict = user ? (user.district || 'Nashik') : 'Nashik';
+
+    async function loadFarmerContext() {
+      try {
+        const res = await api.get('/api/chatbot/context');
+        const ctx = res.context;
+        const banner = document.getElementById('context-banner');
+        const text = document.getElementById('context-text');
+        const weatherTag = document.getElementById('context-weather-tag');
+
+        if (ctx && ctx.hasDiagnosis && ctx.latestDiagnosis) {
+          const diag = ctx.latestDiagnosis;
+          const diseaseName = diag.diseaseName.replace('Tomato___', '').replace(/_/g, ' ');
+          const sev = diag.severityAssessment ? `${diag.severityAssessment.severityPercentage.toFixed(1)}%` : '';
+          const plot = diag.cropRecordId ? diag.cropRecordId.plotName : 'Active Plot';
+
+          text.innerHTML = `<strong>Context Active:</strong> ${ui.escapeHtml(plot)} • Latest Diagnosis: <strong>${ui.escapeHtml(diseaseName)} (${sev})</strong> • District: ${ui.escapeHtml(res.district)}`;
+          banner.style.display = 'flex';
+
+          if (res.weatherAlert) {
+            weatherTag.textContent = `${res.weatherAlert.fungalRiskLevel} Fungal Risk`;
+          }
+        } else if (res.weatherAlert) {
+          text.innerHTML = `<strong>Regional Advisory:</strong> ${ui.escapeHtml(res.weatherAlert.alertMessage)}`;
+          weatherTag.textContent = `${res.weatherAlert.fungalRiskLevel} Risk`;
+          banner.style.display = 'flex';
+        }
+      } catch (e) {
+        console.warn('Context loading note:', e.message);
+      }
+    }
+
+    async function loadChatHistory() {
+      if (!auth.check()) return;
+      try {
+        const res = await api.get('/api/chatbot/history?limit=30');
+        if (res.messages && res.messages.length > 0) {
+          const stream = document.getElementById('chat-stream');
+          stream.innerHTML = '';
+
+          res.messages.forEach(m => {
+            appendMessageToStream(m.message, m.sender === 'user', m.sender === 'assistant' ? m.message : null);
+          });
+        }
+      } catch (e) {
+        console.warn('History loading note:', e.message);
+      }
+    }
+
+    function appendMessageToStream(text, isUser = false, speakable = null) {
+      const stream = document.getElementById('chat-stream');
+      const group = document.createElement('div');
+      group.className = `msg-group ${isUser ? 'user-group' : 'bot-group'}`;
+
+      const msgId = 'msg-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
+
+      if (isUser) {
+        group.innerHTML = `
+          <div class="bubble user-bubble">${ui.escapeHtml(text)}</div>
+          <div class="msg-footer"><span>You (आप)</span> • Just now</div>
+        `;
+      } else {
+        const speakId = 'spk-' + msgId;
+        group.innerHTML = `
+          <div class="bubble bot-bubble" id="${msgId}">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+              <span style="font-size: 1.15rem;">🌱</span>
+              <strong style="color: var(--primary-dark);">Kisan Sahayak</strong>
+            </div>
+            <div>${ui.formatChatMarkdown(text)}</div>
+          </div>
+          <div class="msg-footer">
+            <button type="button" class="voice-btn" id="${speakId}">
+              <span>🔊</span>
+              <span>Listen / सुनें</span>
+            </button>
+            <button type="button" class="voice-btn tts-stop-btn" onclick="voiceAssistant.stopSpeaking()" style="display: none; color: #b91c1c;">
+              <span>⏹</span>
+              <span>Stop / रोकें</span>
+            </button>
+          </div>
+        `;
+        setTimeout(() => {
+          const btn = document.getElementById(speakId);
+          if (btn) btn.addEventListener('click', () => voiceAssistant.speak(speakable || text));
+        }, 0);
+      }
+
+      stream.appendChild(group);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function speakTextFromElement(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        voiceAssistant.speak(el.innerText || el.textContent);
+      }
+    }
+
+    async function handleChatSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      appendMessageToStream(text, true);
+
+      const sendBtn = document.getElementById('send-btn');
+      sendBtn.disabled = true;
+
+      const stream = document.getElementById('chat-stream');
+      const typingNode = document.createElement('div');
+      typingNode.className = 'msg-group bot-group';
+      typingNode.innerHTML = `<div class="cw-typing"><span></span><span></span><span></span></div>`;
+      stream.appendChild(typingNode);
+      stream.scrollTop = stream.scrollHeight;
+
+      try {
+        const res = await api.post('/api/chatbot/message', {
+          message: text,
+          language: voiceAssistant.currentLanguage,
+          district: currentDistrict
+        });
+        typingNode.remove();
+
+        if (res.success && res.reply) {
+          appendMessageToStream(res.reply, false, res.speakableText);
+          if (voiceAssistant.autoSpeak) {
+            voiceAssistant.speak(res.speakableText || res.reply);
+          }
+        }
+      } catch (err) {
+        typingNode.remove();
+        appendMessageToStream('क्षमा करें / Sorry, I encountered an error: ' + err.message, false);
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+    window.handleChatSubmit = handleChatSubmit;
+
+    function sendQuickPrompt(promptText) {
+      document.getElementById('chat-input').value = promptText;
+      handleChatSubmit(new Event('submit'));
+    }
+    window.sendQuickPrompt = sendQuickPrompt;
+
+    async function confirmClearHistory() {
+      if (!confirm('Are you sure you want to clear your conversation history? / क्या आप अपनी बातचीत का इतिहास हटाना चाहते हैं?')) {
+        return;
+      }
+
+      try {
+        await api.delete('/api/chatbot/history');
+        ui.showToast('Chat history cleared with privacy consent.', 'success');
+        document.getElementById('chat-stream').innerHTML = `
+          <div class="msg-group bot-group">
+            <div class="bubble bot-bubble">
+              <div>इतिहास साफ कर दिया गया है। आप नया सवाल पूछ सकते हैं। / History cleared. You can ask a new question.</div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        ui.showToast('Failed to clear history: ' + err.message, 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFarmerContext();
+      loadChatHistory();
+      voiceAssistant.updateLanguageUI();
+    });
+  </script>
+</body>
+</html>

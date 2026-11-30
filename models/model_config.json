@@ -1,0 +1,54 @@
+{
+  "model_name": "AnnadataAI_CropDiseaseClassifier",
+  "architecture": "MobileNetV2",
+  "pretrained_weights": "imagenet",
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "num_classes": 4,
+  "class_names": [
+    "Tomato___bacterial_spot",
+    "Tomato___early_blight",
+    "Tomato___healthy",
+    "Tomato___late_blight"
+  ],
+  "class_mapping": {
+    "Tomato___bacterial_spot": 0,
+    "Tomato___early_blight": 1,
+    "Tomato___healthy": 2,
+    "Tomato___late_blight": 3
+  },
+  "id_to_class": {
+    "0": "Tomato___bacterial_spot",
+    "1": "Tomato___early_blight",
+    "2": "Tomato___healthy",
+    "3": "Tomato___late_blight"
+  },
+  "normalization": {
+    "method": "mobilenet_v2",
+    "formula": "(x / 127.5) - 1.0",
+    "pixel_range": [
+      -1.0,
+      1.0
+    ]
+  },
+  "training_parameters": {
+    "optimizer": "Adam",
+    "stage1_lr": 0.001,
+    "stage2_lr": 0.0001,
+    "batch_size": 32,
+    "random_seed": 42,
+    "class_weights": {
+      "0": 0.7795527156549521,
+      "1": 1.605263157894737,
+      "2": 1.0608695652173914,
+      "3": 0.8683274021352313
+    }
+  },
+  "performance": {
+    "validation_loss": 0.3032805323600769,
+    "validation_accuracy": 0.9291865825653076
+  }
+}

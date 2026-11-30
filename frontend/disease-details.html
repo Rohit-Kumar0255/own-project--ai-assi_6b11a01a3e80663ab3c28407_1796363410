@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disease Profile | पादप रोग विवरण — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <span>AnnadataAI</span>
+          <span class="brand-subtitle">रोग विवरण • Botanical Disease Atlas</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home / होम</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
+        <li><a href="upload.html" class="nav-link">Scan Crop / जांच करें</a></li>
+        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
+        <li><a href="disease-details.html" class="nav-link active">Disease Atlas</a></li>
+        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+      </ul>
+
+      <div id="nav-auth-section"></div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <!-- Selector Bar -->
+    <div class="card" style="margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--bg-surface), var(--primary-surface));">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="badge badge-success" style="margin-bottom: 0.4rem;">ICAR Botanical Atlas</span>
+          <h1 style="font-size: 1.75rem; color: var(--primary-dark); font-weight: 800;">
+            Solanaceous Disease Knowledge Atlas
+          </h1>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            Scientific pathology, symptoms, favorable microclimates & ICAR control protocols
+          </p>
+        </div>
+
+        <div style="min-width: 300px;">
+          <select id="disease-selector" class="form-control" onchange="switchDisease(this.value)">
+            <optgroup label="AI-Trained Tomato Classes">
+              <option value="Tomato___bacterial_spot">Bacterial Leaf Spot (जीवाणु धब्बा)</option>
+              <option value="Tomato___early_blight">Early Blight (अगेती झुलसा)</option>
+              <option value="Tomato___late_blight">Late Blight (पछेती झुलसा)</option>
+              <option value="Tomato___healthy">Healthy Tomato (स्वस्थ फसल)</option>
+            </optgroup>
+            <optgroup label="Extended Solanaceous Conditions">
+              <option value="tomato_leaf_curl">Tomato Leaf Curl Virus (पत्ती मरोड़िया)</option>
+              <option value="tomato_septoria_spot">Septoria Leaf Spot (सेप्टोरिया धब्बा)</option>
+              <option value="tomato_fusarium_wilt">Fusarium & Bacterial Wilt (उकठा रोग)</option>
+              <option value="tomato_blossom_end_rot">Blossom-End Rot (फल सड़न)</option>
+              <option value="potato_late_blight">Potato Late Blight (आलू पछेती झुलसा)</option>
+              <option value="chilli_anthracnose">Chilli Anthracnose (मिर्च फल सड़न)</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details View Container -->
+    <div id="disease-view" class="card" style="border-top: 6px solid var(--primary); padding: 2rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span id="atlas-badge" class="badge badge-success" style="margin-bottom: 0.5rem;">Pathology Profile</span>
+          <h2 id="atlas-common-name" style="font-size: 2rem; color: var(--primary-dark); font-weight: 800;">
+            Disease Name
+          </h2>
+          <div id="atlas-pathogen" style="font-style: italic; color: var(--primary); font-size: 1.05rem; font-weight: 600;">
+            Pathogen Scientific Name
+          </div>
+        </div>
+
+        <a href="treatment.html" class="btn btn-secondary">
+          <span>💊</span>
+          <span>View Full Agri Hub →</span>
+        </a>
+      </div>
+
+      <!-- Symptoms & Favorable Weather Grid -->
+      <div class="grid grid-2" style="margin-bottom: 1.5rem;">
+        <div style="padding: 1.25rem; background: var(--bg-subtle); border-radius: var(--radius-md);">
+          <h3 style="font-size: 1.12rem; color: var(--text-main); font-weight: 700; margin-bottom: 0.75rem;">
+            🔍 Visual Foliar Symptoms (लक्षण)
+          </h3>
+          <ul id="atlas-symptoms-list" style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.94rem;"></ul>
+        </div>
+
+        <div style="padding: 1.25rem; background: var(--primary-surface); border-radius: var(--radius-md);">
+          <h3 style="font-size: 1.12rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 0.75rem;">
+            🌦 Favorable Weather & Disease Triangle
+          </h3>
+          <p id="atlas-weather-desc" style="font-size: 0.94rem; color: var(--text-main); margin-bottom: 0.75rem;">
+            Loading weather conditions...
+          </p>
+          <div id="atlas-control-preview" style="font-size: 0.88rem; color: var(--text-secondary);"></div>
+        </div>
+      </div>
+
+      <!-- Agronomic Summary Box -->
+      <div style="padding: 1.25rem; background: var(--bg-page); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+        <h3 style="font-size: 1.08rem; font-weight: 700; margin-bottom: 0.45rem;">ICAR Standard Reference</h3>
+        <p id="atlas-icar-ref" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+          ICAR-IIHR Integrated Pest Management Protocols.
+        </p>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="upload.html" class="btn btn-primary btn-sm">Scan My Crop For This Disease 📷</a>
+          <a href="chatbot.html" class="btn btn-secondary btn-sm">Ask Kisan Sahayak 🤖</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
+    <a href="treatment.html" class="bottom-nav-item"><span class="icon">💊</span><span>Agri Hub</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+  </nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialDisease = urlParams.get('disease') || 'Tomato___bacterial_spot';
+    let extendedList = [];
+
+    const PUBLIC_CORE_FALLBACK = {
+      'Tomato___bacterial_spot': {
+        commonName: 'Bacterial Leaf Spot / जीवाणु धब्बा रोग',
+        pathogen: 'Xanthomonas campestris pv. vesicatoria / Xanthomonas perforans',
+        symptoms: [
+          'Small (1–3 mm), dark brown to black circular water-soaked spots on leaves.',
+          'Spots frequently exhibit a translucent or chlorotic yellow halo.',
+          'Raised, blister-like scabby spots on green and ripening fruits.'
+        ],
+        environmentalConditions: 'Warm temperatures (25–32°C) with high RH (>= 80%) and driving rain splash.',
+        icarReference: 'ICAR-IIHR Extension Bulletin No. 44'
+      },
+      'Tomato___early_blight': {
+        commonName: 'Early Blight / अगेती झुलसा रोग',
+        pathogen: 'Alternaria solani',
+        symptoms: [
+          'Target-board concentric dark brown rings on older lower leaves.',
+          'Expanding necrotic spots surrounded by a chlorotic yellow halo.'
+        ],
+        environmentalConditions: 'Warm diurnal temperatures (24–30°C) with morning dew or intermittent showers.',
+        icarReference: 'ICAR-IIHR Vegetable Crop Protection Compendium'
+      },
+      'Tomato___late_blight': {
+        commonName: 'Late Blight / पछेती झुलसा रोग',
+        pathogen: 'Phytophthora infestans (Oomycete)',
+        symptoms: [
+          'Large irregular water-soaked greenish-black lesions expanding rapidly.',
+          'White cottony sporulation on leaf undersides during humid mornings.'
+        ],
+        environmentalConditions: 'Cool temperatures (12–22°C), RH >= 85%, fog, and persistent cloud cover.',
+        icarReference: 'ICAR-CPRI & ICAR-IIHR Late Blight Management Guidelines'
+      },
+      'Tomato___healthy': {
+        commonName: 'Healthy Crop Care / स्वस्थ टमाटर फसल प्रबंधन',
+        pathogen: 'None (Healthy vegetative and reproductive tissue)',
+        symptoms: [
+          'Vibrant green, turgid foliage with normal pinnate venation.',
+          'Firm fruit development free from spots or blossom-end rot.'
+        ],
+        environmentalConditions: 'Optimal 21–28°C daytime, RH 50–70%, well-drained loamy soil (pH 6.0–7.0).',
+        icarReference: 'ICAR-IIHR Good Agricultural Practices (GAP)'
+      }
+    };
+
+    async function loadDiseaseDetails(diseaseKey) {
+      document.getElementById('disease-selector').value = diseaseKey;
+
+      // Check extended diseases from public /api/agri-data/diseases
+      if (extendedList.length === 0) {
+        try {
+          const extRes = await api.get('/api/agri-data/diseases');
+          extendedList = extRes.diseases || [];
+        } catch (e) {}
+      }
+
+      const extMatch = extendedList.find(d => d.id === diseaseKey);
+      if (extMatch) {
+        document.getElementById('atlas-badge').textContent = `${extMatch.crop} • Extended Reference`;
+        document.getElementById('atlas-common-name').textContent = `${extMatch.name} / ${extMatch.nameHi}`;
+        document.getElementById('atlas-pathogen').textContent = extMatch.pathogen;
+        document.getElementById('atlas-symptoms-list').innerHTML = extMatch.symptoms.map(s => `<li>${ui.escapeHtml(s)}</li>`).join('');
+        document.getElementById('atlas-weather-desc').textContent = extMatch.favorableWeather;
+        document.getElementById('atlas-control-preview').innerHTML = `
+          <div><strong>🍃 Organic:</strong> ${ui.escapeHtml(extMatch.organicControl)}</div>
+          <div style="margin-top: 0.4rem;"><strong>🧪 Chemical:</strong> ${ui.escapeHtml(extMatch.chemicalControl)}</div>
+        `;
+        document.getElementById('atlas-icar-ref').textContent = extMatch.icarSource;
+        return;
+      }
+
+      // Core 4 AI classes: use /api/treatments/:diseaseName when logged in, else fallback
+      let t = null;
+      if (api.getToken()) {
+        try {
+          const res = await api.get(`/api/treatments/${diseaseKey}`);
+          t = res.treatment;
+        } catch (e) {}
+      }
+      if (!t) t = PUBLIC_CORE_FALLBACK[diseaseKey] || PUBLIC_CORE_FALLBACK['Tomato___bacterial_spot'];
+
+      document.getElementById('atlas-badge').textContent = 'AI-Trained Pathology Profile';
+      document.getElementById('atlas-common-name').textContent = t.commonName;
+      document.getElementById('atlas-pathogen').textContent = t.pathogen || 'Solanaceae plant pathogen';
+      document.getElementById('atlas-icar-ref').textContent = t.icarReference || 'ICAR Technical Bulletin';
+      document.getElementById('atlas-symptoms-list').innerHTML = (t.symptoms || []).map(s => `<li>${ui.escapeHtml(s)}</li>`).join('');
+      document.getElementById('atlas-weather-desc').textContent = t.environmentalConditions || 'High humidity > 80% with free leaf moisture.';
+      document.getElementById('atlas-control-preview').innerHTML = t.organicRemedy
+        ? `<div><strong>🍃 Organic:</strong> ${ui.escapeHtml(t.organicRemedy.dosage)}</div><div style="margin-top:0.4rem;"><strong>🧪 Chemical:</strong> ${ui.escapeHtml(t.chemicalRemedy.chemicalName)} (${ui.escapeHtml(t.chemicalRemedy.dosage)})</div>`
+        : '• <strong>High Sporulation Window:</strong> Relative Humidity > 80% with sustained free leaf moisture.';
+    }
+
+    function switchDisease(diseaseName) {
+      loadDiseaseDetails(diseaseName);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDiseaseDetails(initialDisease);
+    });
+  </script>
+</body>
+</html>

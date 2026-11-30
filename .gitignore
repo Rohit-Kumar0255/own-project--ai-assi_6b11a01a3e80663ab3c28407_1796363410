@@ -1,0 +1,19 @@
+# Environment & Secrets
+.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example
+
+# Dependencies & Compiled Artifacts
+node_modules/
+__pycache__/
+*.pyc
+
+# Runtime logs & uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+dataset/raw/plantvillage/.git/
+
+dataset/raw/plantvillage/

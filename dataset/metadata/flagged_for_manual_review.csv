@@ -1,0 +1,18 @@
+file_path,flag_reason,metric,recommendation
+dataset/raw/plantdoc/test/Tomato leaf late blight/IMG_5808.jpg,SEVERE_BLUR,Laplacian Var: 26.52 (Threshold: 35.0),Review in-field blur acceptability
+dataset/raw/plantdoc/train/Tomato Early blight leaf/august-11-early-leaf-blight-single-leaf.jpg,SEVERE_BLUR,Laplacian Var: 17.20 (Threshold: 35.0),Review in-field blur acceptability
+dataset/raw/plantdoc/train/Tomato Early blight leaf/tomatoblight.jpg,PERCEPTUAL_NEAR_DUPLICATE,dHash: 96964fc6eece8426,Near-match with dataset/raw/plantdoc/train/Tomato Early blight leaf/EBTomato.jpg
+dataset/raw/plantdoc/train/Tomato leaf/2013-08-20-03.jpg,SEVERE_BLUR,Laplacian Var: 31.88 (Threshold: 35.0),Review in-field blur acceptability
+dataset/raw/plantdoc/train/Tomato leaf/curling-issues.jpg,SEVERE_BLUR,Laplacian Var: 13.53 (Threshold: 35.0),Review in-field blur acceptability
+dataset/raw/plantdoc/train/Tomato leaf/flies.jpg,SEVERE_BLUR,Laplacian Var: 29.33 (Threshold: 35.0),Review in-field blur acceptability
+dataset/raw/plantdoc/train/Tomato leaf/img_1028.jpg,SEVERE_BLUR,Laplacian Var: 20.10 (Threshold: 35.0),Review in-field blur acceptability
+dataset/raw/plantdoc/train/Tomato leaf/tomato-leaf-close-up.jpg,SEVERE_BLUR,Laplacian Var: 33.71 (Threshold: 35.0),Review in-field blur acceptability
+dataset/raw/plantdoc/train/Tomato leaf bacterial spot/bacterial-canker3x2400-2ia1kgd.jpg,PERCEPTUAL_NEAR_DUPLICATE,dHash: 2f2acc999994b4ad,Near-match with dataset/raw/plantdoc/test/Tomato leaf bacterial spot/07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg
+dataset/raw/plantdoc/train/Tomato leaf late blight/IMG_2254.JPG.jpg,SEVERE_BLUR,Laplacian Var: 30.82 (Threshold: 35.0),Review in-field blur acceptability
+dataset/raw/plantdoc/train/Tomato leaf late blight/IMG_5360.jpg,PERCEPTUAL_NEAR_DUPLICATE,dHash: 1e81933323373747,Near-match with dataset/raw/plantdoc/train/Tomato leaf late blight/20150619d.jpg
+dataset/raw/plantdoc/train/Tomato leaf late blight/LateBlight-Leaflet-Large-Spot_9005-ROTATED-sbzntn.jpg,SEVERE_BLUR,Laplacian Var: 28.37 (Threshold: 35.0),Review in-field blur acceptability
+dataset/raw/plantdoc/train/Tomato leaf late blight/LateBlightLeaf.jpg,PERCEPTUAL_NEAR_DUPLICATE,dHash: 6ae8dcc767ecce1f,Near-match with dataset/raw/plantdoc/train/Tomato leaf late blight/924977LateBlightLeaf.jpg
+dataset/raw/plantdoc/train/Tomato leaf late blight/late_blight1.jpg,PERCEPTUAL_NEAR_DUPLICATE,dHash: 7c3e2f1e8d4e2733,Near-match with dataset/raw/plantdoc/test/Tomato leaf late blight/18c.jpg
+dataset/raw/plantdoc/train/Tomato leaf late blight/TomatoLateBlight-3-Underside-2ebj05b-300x225.jpg,PERCEPTUAL_NEAR_DUPLICATE,dHash: 4766ee8d4e898d8c,Near-match with dataset/raw/plantdoc/train/Tomato leaf late blight/symptoms_of_late_blight.jpg2__0.jpg
+dataset/raw/plantdoc/train/Tomato leaf late blight/tomato_late-blight_04_zoom.jpg,PERCEPTUAL_NEAR_DUPLICATE,dHash: 8823232543c9b93b,Near-match with dataset/raw/plantdoc/train/Tomato Early blight leaf/p1020084s.jpg
+dataset/raw/PlantDoc-Dataset-master/test/Tomato leaf late blight/IMG_5808.jpg,SEVERE_BLUR,Laplacian Var: 26.52 (Threshold: 35.0),Review in-field blur acceptability

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Recovery Monitoring | फसल सुधार ट्रैकर — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <span>AnnadataAI</span>
+          <span class="brand-subtitle">फसल सुधार ट्रैकर • Recovery Tracker</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
+        <li><a href="upload.html" class="nav-link">Scan Crop / नया स्कैन</a></li>
+        <li><a href="history.html" class="nav-link">History / इतिहास</a></li>
+        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
+        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+      </ul>
+
+      <div id="nav-auth-section"></div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+    <!-- Top Header Banner -->
+    <div class="card" style="margin-bottom: 2rem; border-top: 6px solid var(--primary); background: linear-gradient(135deg, var(--bg-surface), var(--primary-surface));">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="badge badge-success" style="margin-bottom: 0.5rem;">Longitudinal Recovery Engine</span>
+          <h1 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800;">
+            Crop Recovery Progression Tracker
+          </h1>
+          <p style="color: var(--text-muted); font-size: 1rem;">
+            उपचार के बाद फसल स्वास्थ्य और रोग में कमी की निगरानी • Objective $\Delta S$ Delta Verification
+          </p>
+        </div>
+
+        <button onclick="openFollowUpModal()" class="btn btn-primary btn-lg">
+          <span>📷</span>
+          <span>Upload Follow-Up Leaf / नया फोटो जोड़ें</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Baseline vs Latest Status Cards -->
+    <div class="grid grid-3" style="margin-bottom: 2rem;">
+      <div class="card" style="border-left: 5px solid var(--danger);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+          Baseline Severity (प्रारंभिक रोग)
+        </div>
+        <div id="baseline-severity" style="font-size: 2.25rem; font-weight: 800; color: var(--danger); margin: 0.4rem 0;">
+          ...
+        </div>
+        <div id="baseline-date" style="font-size: 0.85rem; color: var(--text-muted);">Initial Diagnosis</div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--primary);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+          Latest Checkpoint (वर्तमान स्थिति)
+        </div>
+        <div id="latest-severity" style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin: 0.4rem 0;">
+          ...
+        </div>
+        <div id="latest-status-badge"></div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--info);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+          Total Severity Delta ($\Delta S$)
+        </div>
+        <div id="total-delta" style="font-size: 2.25rem; font-weight: 800; color: var(--info); margin: 0.4rem 0;">
+          0%
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">Negative $\Delta$ indicates healing</div>
+      </div>
+    </div>
+
+    <!-- Timeline Progression Section -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <div class="card-header">
+        <h3 class="card-title">📅 Checkpoint Timeline & Observation History</h3>
+        <span id="checkpoint-count" class="badge badge-info">0 Checkpoints</span>
+      </div>
+
+      <div id="timeline-container">
+        <div style="text-align: center; padding: 3rem 0;">
+          <div class="spinner spinner-primary" style="margin: 0 auto 1rem;"></div>
+          <p style="color: var(--text-muted);">Loading recovery telemetry...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Upload Follow-Up Checkpoint Modal -->
+  <div id="followup-modal" class="loading-overlay" style="display: none; background: rgba(0,0,0,0.65);">
+    <div class="card" style="width: 100%; max-width: 540px; margin: 1rem; position: relative;">
+      <div class="card-header">
+        <h3 class="card-title">📷 Log Recovery Checkpoint</h3>
+        <button onclick="closeFollowUpModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+      </div>
+
+      <form id="followup-form" onsubmit="handleFollowUpSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">
+            Follow-Up Leaf Photo / उपचार के बाद का पत्ता <span style="color: var(--danger);">*</span>
+          </label>
+          <input type="file" id="followup-file" class="form-control" accept="image/jpeg,image/png,image/webp" required onchange="previewFollowUp(this.files)">
+          <div id="followup-preview-box" style="display: none; margin-top: 0.75rem; text-align: center;">
+            <img id="followup-img" style="max-height: 180px; border-radius: var(--radius-md);" alt="Preview">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="applied-treatments">
+            Treatments Applied / आपने क्या स्प्रे किया?
+          </label>
+          <input type="text" id="applied-treatments" class="form-control" placeholder="e.g. Copper Oxychloride @ 2.5g/L on Day 2">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="followup-farmer-notes">
+            Visual Observations / सुधार की स्थिति
+          </label>
+          <textarea id="followup-farmer-notes" class="form-control" placeholder="e.g. Lesions appear dried; no new spots on upper young leaves."></textarea>
+        </div>
+
+        <button type="submit" id="save-checkpoint-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
+          Submit Follow-Up & Calculate Delta
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
+    <a href="history.html" class="bottom-nav-item"><span class="icon">📜</span><span>History</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+  </nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <script>
+    if (!auth.requireAuth()) {}
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const diagnosisId = urlParams.get('diagnosisId');
+
+    if (!diagnosisId) {
+      alert('No diagnosis ID specified for recovery monitoring.');
+      window.location.href = 'dashboard.html';
+    }
+
+    async function loadRecoveryHistory() {
+      try {
+        const res = await api.get(`/api/recovery/${diagnosisId}`);
+        const baseline = res.baseline;
+        const checkpoints = res.checkpoints || [];
+
+        // Baseline stats
+        document.getElementById('baseline-severity').textContent = `${baseline.severityPercentage.toFixed(1)}%`;
+        document.getElementById('baseline-date').textContent = `Diagnosed on ${ui.formatDate(baseline.date)}`;
+
+        // Latest
+        let latestSev = baseline.severityPercentage;
+        let latestStatus = 'Baseline';
+        if (checkpoints.length > 0) {
+          const last = checkpoints[checkpoints.length - 1];
+          latestSev = last.severityPercentage;
+          latestStatus = last.observationStatus;
+        }
+
+        document.getElementById('latest-severity').textContent = `${latestSev.toFixed(1)}%`;
+
+        let statusClass = 'badge-info';
+        if (latestStatus === 'improving') statusClass = 'badge-success';
+        if (latestStatus === 'deteriorating') statusClass = 'badge-danger';
+        if (latestStatus === 'stagnant') statusClass = 'badge-warning';
+
+        document.getElementById('latest-status-badge').innerHTML = `
+          <span class="badge ${statusClass}" style="font-size: 0.85rem;">Status: ${latestStatus.toUpperCase()}</span>
+        `;
+
+        // Total delta
+        const totalDelta = (latestSev - baseline.severityPercentage).toFixed(1);
+        const deltaElem = document.getElementById('total-delta');
+        deltaElem.textContent = `${totalDelta > 0 ? '+' : ''}${totalDelta}%`;
+        deltaElem.style.color = totalDelta <= 0 ? 'var(--primary)' : 'var(--danger)';
+
+        document.getElementById('checkpoint-count').textContent = `${checkpoints.length} Checkpoints`;
+
+        // Render Timeline
+        renderTimeline(baseline, checkpoints);
+      } catch (err) {
+        ui.showToast('Failed to load recovery records: ' + err.message, 'error');
+      }
+    }
+
+    function renderTimeline(baseline, checkpoints) {
+      const container = document.getElementById('timeline-container');
+
+      let html = `
+        <div style="border-left: 3px solid var(--primary); padding-left: 1.5rem; margin-left: 0.75rem; display: flex; flex-direction: column; gap: 2rem;">
+          <!-- Baseline Item -->
+          <div style="position: relative;">
+            <div style="position: absolute; left: -1.95rem; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--danger); border: 3px solid white; box-shadow: 0 0 0 2px var(--danger);"></div>
+            <div class="card" style="padding: 1rem; border-left: 4px solid var(--danger);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                <strong style="color: var(--danger);">Checkpoint #0 (Initial Diagnosis)</strong>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">${ui.formatDate(baseline.date)}</span>
+              </div>
+              <p style="font-size: 0.95rem;">Severity: <strong>${baseline.severityPercentage.toFixed(1)}%</strong> (${baseline.severityCategory})</p>
+            </div>
+          </div>
+      `;
+
+      checkpoints.forEach(cp => {
+        let badge = '<span class="badge badge-success">Improving (सुधार)</span>';
+        if (cp.observationStatus === 'stagnant') badge = '<span class="badge badge-warning">Stagnant (स्थिर)</span>';
+        if (cp.observationStatus === 'deteriorating') badge = '<span class="badge badge-danger">Deteriorating (बढ़ रहा है)</span>';
+
+        html += `
+          <div style="position: relative;">
+            <div style="position: absolute; left: -1.95rem; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--primary); border: 3px solid white; box-shadow: 0 0 0 2px var(--primary);"></div>
+            <div class="card" style="padding: 1.25rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                  <strong style="font-size: 1.1rem; color: var(--primary-dark);">Checkpoint #${cp.checkpointNumber} (Day ${cp.daysSinceDiagnosis})</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-muted);">${ui.formatDate(cp.createdAt)}</div>
+                </div>
+                ${badge}
+              </div>
+
+              <div style="display: flex; gap: 1.5rem; margin: 0.75rem 0; flex-wrap: wrap;">
+                <div>Measured Severity: <strong style="color: var(--primary); font-size: 1.1rem;">${cp.severityPercentage.toFixed(1)}%</strong></div>
+                <div>Severity Delta: <strong style="color: ${cp.severityDelta <= 0 ? 'var(--primary)' : 'var(--danger)'}; font-size: 1.1rem;">${cp.severityDelta > 0 ? '+' : ''}${cp.severityDelta}%</strong></div>
+              </div>
+
+              ${cp.appliedTreatmentNotes ? `<div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.35rem;"><strong>Applied:</strong> ${cp.appliedTreatmentNotes}</div>` : ''}
+              ${cp.farmerNotes ? `<div style="font-size: 0.9rem; color: var(--text-muted);"><strong>Notes:</strong> ${cp.farmerNotes}</div>` : ''}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function openFollowUpModal() {
+      document.getElementById('followup-modal').style.display = 'flex';
+    }
+
+    function closeFollowUpModal() {
+      document.getElementById('followup-modal').style.display = 'none';
+    }
+
+    function previewFollowUp(files) {
+      if (!files || files.length === 0) return;
+      const file = files[0];
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('followup-img').src = e.target.result;
+        document.getElementById('followup-preview-box').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleFollowUpSubmit(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('followup-file');
+      if (!fileInput.files || fileInput.files.length === 0) {
+        ui.showToast('Please select a leaf photograph.', 'warning');
+        return;
+      }
+
+      const saveBtn = document.getElementById('save-checkpoint-btn');
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="spinner"></span> Analyzing severity...';
+
+      try {
+        const formData = new FormData();
+        formData.append('image', fileInput.files[0]);
+        formData.append('appliedTreatmentNotes', document.getElementById('applied-treatments').value.trim());
+        formData.append('farmerNotes', document.getElementById('followup-farmer-notes').value.trim());
+
+        const res = await api.upload(`/api/recovery/${diagnosisId}/checkpoint`, formData);
+
+        if (res.success) {
+          ui.showToast(`Checkpoint #${res.checkpoint.checkpointNumber} recorded! Status: ${res.checkpoint.observationStatus}`, 'success');
+          closeFollowUpModal();
+          loadRecoveryHistory();
+        }
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = 'Submit Follow-Up & Calculate Delta';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadRecoveryHistory);
+  </script>
+</body>
+</html>

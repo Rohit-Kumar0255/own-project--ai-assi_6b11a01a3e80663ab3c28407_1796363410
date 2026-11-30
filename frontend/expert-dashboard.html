@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agronomist Dashboard | विशेषज्ञ डैशबोर्ड — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🔬</div>
+        <div>
+          <span>AnnadataAI Agronomist</span>
+          <span class="brand-subtitle">विशेषज्ञ डैशबोर्ड • Clinical Triage Queue</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="expert-dashboard.html" class="nav-link active">Case Queue / समीक्षा सूची</a></li>
+        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
+        <li><a href="disease-details.html" class="nav-link">Disease Atlas</a></li>
+        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+      </ul>
+
+      <div id="nav-auth-section"></div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+    <!-- Welcome Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800;">
+          Agronomy Case Review Queue
+        </h1>
+        <p style="color: var(--text-muted); font-size: 1rem;">
+          Triage uncertain AI crop scans & provide scientific prescriptions to farmers
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button onclick="filterCases('pending')" id="tab-pending" class="btn btn-primary" style="min-height: 40px; padding: 0.4rem 1rem;">
+          Pending Triage (समीक्षा बाकी)
+        </button>
+        <button onclick="filterCases('info_requested')" id="tab-info_requested" class="btn btn-outline" style="min-height: 40px; padding: 0.4rem 1rem;">
+          Awaiting Farmer Info (जानकारी प्रतीक्षारत)
+        </button>
+        <button onclick="filterCases('completed')" id="tab-completed" class="btn btn-outline" style="min-height: 40px; padding: 0.4rem 1rem;">
+          Completed Reviews (पूर्ण)
+        </button>
+        <button onclick="filterCases('all')" id="tab-all" class="btn btn-outline" style="min-height: 40px; padding: 0.4rem 1rem;">
+          All Cases
+        </button>
+      </div>
+    </div>
+
+    <!-- Metrics Row -->
+    <div class="grid grid-4" style="margin-bottom: 2rem;">
+      <div class="card" style="border-left: 5px solid var(--warning);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Pending Triage</div>
+        <div id="stat-pending-count" style="font-size: 2.25rem; font-weight: 800; color: var(--warning); margin: 0.35rem 0;">...</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Uncertain AI confidence (&lt;85%)</div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--info);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Awaiting Farmer Info</div>
+        <div id="stat-info-count" style="font-size: 2.25rem; font-weight: 800; color: var(--info); margin: 0.35rem 0;">...</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">More photos requested</div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--primary);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Completed Reviews</div>
+        <div id="stat-completed-count" style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin: 0.35rem 0;">...</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Prescriptions delivered</div>
+      </div>
+
+      <div class="card" style="border-left: 5px solid var(--secondary);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Dossiers</div>
+        <div id="stat-total-count" style="font-size: 2.25rem; font-weight: 800; color: var(--text-main); margin: 0.35rem 0;">...</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">In consultation system</div>
+      </div>
+    </div>
+
+    <!-- Case List Container -->
+    <div id="cases-container">
+      <div style="text-align: center; padding: 3rem 0;">
+        <div class="spinner spinner-primary" style="margin: 0 auto 1rem;"></div>
+        <p style="color: var(--text-muted);">Loading case dossiers...</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <script>
+    if (!auth.requireAuth(['expert', 'admin'])) {}
+
+    let allCases = [];
+
+    async function loadCases() {
+      try {
+        const res = await api.get('/api/experts/cases?status=all');
+        allCases = res.cases || [];
+
+        // Count metrics
+        const pending = allCases.filter(c => c.status === 'pending' || c.status === 'assigned' || c.status === 'in_review').length;
+        const infoCount = allCases.filter(c => c.status === 'info_requested').length;
+        const completed = allCases.filter(c => c.status === 'completed').length;
+
+        document.getElementById('stat-pending-count').textContent = pending;
+        document.getElementById('stat-info-count').textContent = infoCount;
+        document.getElementById('stat-completed-count').textContent = completed;
+        document.getElementById('stat-total-count').textContent = allCases.length;
+
+        // Default to pending
+        filterCases('pending');
+      } catch (err) {
+        ui.showToast('Failed to load expert cases: ' + err.message, 'error');
+      }
+    }
+
+    function renderCasesList(list) {
+      const container = document.getElementById('cases-container');
+      if (!list || list.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align: center; padding: 3rem 1rem;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎉</div>
+            <h3 style="color: var(--text-main); font-weight: 700; margin-bottom: 0.5rem;">No Cases in this Queue</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">All incoming farmer scans in this category have been evaluated.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          ${list.map(c => {
+            const farmer = c.farmerId || {};
+            const diag = c.diagnosisId || {};
+            const diseaseName = diag.diseaseName ? diag.diseaseName.replace('Tomato___', '').replace(/_/g, ' ') : 'Unspecified';
+
+            let imgUrl = diag.imagePath || '';
+            if (imgUrl.includes('uploads')) {
+              const fn = imgUrl.split(/uploads[\\\/]/).pop();
+              imgUrl = `/uploads/${fn}`;
+            }
+
+            let statusClass = 'badge-warning';
+            let statusLabel = c.status.toUpperCase();
+            let borderBorder = 'var(--warning)';
+
+            if (c.status === 'info_requested') {
+              statusClass = 'badge-danger';
+              statusLabel = 'AWAITING FARMER INFO';
+              borderBorder = 'var(--danger)';
+            } else if (c.status === 'in_review') {
+              statusClass = 'badge-info';
+              statusLabel = 'FARMER RESPONDED / IN REVIEW';
+              borderBorder = 'var(--info)';
+            } else if (c.status === 'completed') {
+              statusClass = 'badge-success';
+              statusLabel = 'COMPLETED';
+              borderBorder = 'var(--primary)';
+            }
+
+            let reasonBadge = '<span class="badge badge-info">Farmer Request</span>';
+            if (c.escalationReason === 'low_confidence') {
+              reasonBadge = '<span class="badge badge-danger">Low AI Confidence (&lt;60%)</span>';
+            } else if (c.escalationReason === 'medium_confidence') {
+              reasonBadge = '<span class="badge badge-warning">Medium Confidence (60-84%)</span>';
+            }
+
+            return `
+              <div class="card" style="padding: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-left: 5px solid ${borderBorder};">
+                <div style="display: flex; align-items: center; gap: 1.25rem;">
+                  <img src="${imgUrl}" alt="Leaf" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
+                      <h3 style="font-size: 1.2rem; color: var(--primary-dark); font-weight: 700; margin: 0;">${diseaseName}</h3>
+                      <span class="badge ${statusClass}">${statusLabel}</span>
+                      ${reasonBadge}
+                    </div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">
+                      Farmer: <strong>${farmer.name || 'Ramesh Patil'}</strong> (${farmer.district || 'Nashik'}, ${farmer.phone || 'N/A'}) • Submitted: ${ui.formatDate(c.createdAt)}
+                    </div>
+                    <div style="font-size: 0.85rem; color: var(--text-main); margin-top: 0.35rem;">
+                      Query/Triage: "${c.farmerQuery || 'Automated triage routing'}"
+                    </div>
+                    ${c.infoRequestedNotes ? `
+                      <div style="font-size: 0.8rem; color: #92400e; background: #fef3c7; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); margin-top: 0.35rem;">
+                        <strong>Requested from farmer:</strong> "${c.infoRequestedNotes}"
+                      </div>
+                    ` : ''}
+                    ${c.farmerFollowUpResponse ? `
+                      <div style="font-size: 0.8rem; color: #065f46; background: #d1fae5; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); margin-top: 0.35rem;">
+                        <strong>Farmer follow-up:</strong> "${c.farmerFollowUpResponse}"
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+
+                <a href="expert-review.html?id=${c._id}" class="btn ${c.status === 'completed' ? 'btn-secondary' : 'btn-primary'}" style="min-height: 40px; padding: 0.4rem 1.1rem;">
+                  ${c.status === 'completed' ? 'View Prescription ↗' : 'Evaluate Case 📝'}
+                </a>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function filterCases(status) {
+      document.querySelectorAll('#tab-pending, #tab-info_requested, #tab-completed, #tab-all').forEach(b => {
+        b.className = 'btn btn-outline';
+      });
+      const tabBtn = document.getElementById(`tab-${status}`);
+      if (tabBtn) tabBtn.className = 'btn btn-primary';
+
+      if (status === 'all') {
+        renderCasesList(allCases);
+      } else if (status === 'pending') {
+        renderCasesList(allCases.filter(c => c.status === 'pending' || c.status === 'assigned' || c.status === 'in_review'));
+      } else {
+        renderCasesList(allCases.filter(c => c.status === status));
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadCases);
+  </script>
+</body>
+</html>

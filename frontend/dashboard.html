@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard | किसान डैशबोर्ड — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <span>AnnadataAI</span>
+          <span class="brand-subtitle">किसान डैशबोर्ड • Farmer Dashboard</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li><a href="upload.html" class="nav-link">Scan Leaf / फोटो जांचें</a></li>
+        <li><a href="history.html" class="nav-link">History / इतिहास</a></li>
+        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
+        <li><a href="disease-details.html" class="nav-link">Disease Atlas</a></li>
+        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+      </ul>
+
+      <div id="nav-auth-section"></div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+
+    <!-- Action Required Banner (Expert Info Requests) -->
+    <div id="farmer-alerts-banner" style="display: none; margin-bottom: 1.5rem;"></div>
+
+    <!-- Regional Weather Alert Banner -->
+    <div id="weather-banner-container" style="margin-bottom: 1.75rem;"></div>
+
+    <!-- Farmer Greeting & CTA -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800; letter-spacing: -0.02em;">
+          Welcome, <span id="farmer-name">Kisan Bhai</span> 🙏
+        </h1>
+        <p style="color: var(--text-muted); font-size: 1rem;">
+          <span id="farmer-location">Nashik, Maharashtra</span> • Real-Time Crop Health & Plot Telemetry
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button onclick="openNewCropModal()" class="btn btn-secondary">
+          <span>➕</span>
+          <span>Add Crop Plot / नया खेत</span>
+        </button>
+        <a href="upload.html" class="btn btn-primary btn-lg">
+          <span>📷</span>
+          <span>Scan New Leaf / फोटो जांचें</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Summary Metrics Cards -->
+    <div class="grid grid-4" style="margin-bottom: 2rem;">
+      <div class="card stat-card" style="border-left: 5px solid var(--primary);">
+        <div class="stat-card-label">Registered Plots / खेत</div>
+        <div id="stat-plots" class="stat-card-value" style="color: var(--primary-dark);">...</div>
+        <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">Active cultivation blocks</div>
+      </div>
+
+      <div class="card stat-card" style="border-left: 5px solid var(--info);">
+        <div class="stat-card-label">Total AI Scans / कुल जांच</div>
+        <div id="stat-scans" class="stat-card-value" style="color: var(--info);">...</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Historical diagnoses</div>
+      </div>
+
+      <div class="card stat-card" style="border-left: 5px solid var(--warning);">
+        <div class="stat-card-label">Expert Triage / विशेषज्ञ समीक्षा</div>
+        <div id="stat-reviews" class="stat-card-value" style="color: var(--warning);">0</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Cases in agronomist queue</div>
+      </div>
+
+      <div class="card stat-card" style="border-left: 5px solid var(--accent-gold);">
+        <div class="stat-card-label">Fungal Spore Risk / फफूंद जोखिम</div>
+        <div id="stat-fungal" class="stat-card-value" style="font-size: 1.65rem; color: var(--text-main);">...</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Based on RH & Temperature</div>
+      </div>
+    </div>
+
+    <!-- Active Plots & Recent Diagnoses Two Column Layout -->
+    <div class="grid grid-2" style="margin-bottom: 2rem;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span>🌾</span><span>My Crop Plots / मेरे खेत</span></div>
+          <button onclick="openNewCropModal()" class="btn btn-outline btn-sm">+ Add Plot</button>
+        </div>
+
+        <div id="plots-list-container">
+          <div style="text-align: center; padding: 2rem 0; color: var(--text-muted);">
+            <div class="spinner spinner-primary" style="margin: 0 auto 0.75rem;"></div>
+            Loading crop records...
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span>🔬</span><span>Recent AI Diagnoses / हाल की जांचें</span></div>
+          <a href="history.html" class="btn btn-outline btn-sm">View All History →</a>
+        </div>
+
+        <div id="recent-scans-container">
+          <div style="text-align: center; padding: 2rem 0; color: var(--text-muted);">
+            <div class="spinner spinner-primary" style="margin: 0 auto 0.75rem;"></div>
+            Loading diagnosis records...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expanded Agronomy Quick Cards: Fertigation & Schemes -->
+    <div class="grid grid-2" style="margin-bottom: 2rem;">
+      <div class="card" style="background: linear-gradient(135deg, var(--primary-surface), #f0fdf4); border: 1.5px solid rgba(34, 197, 94, 0.3);">
+        <div style="display: flex; gap: 1.1rem; align-items: flex-start;">
+          <div style="font-size: 2.5rem;">🌿</div>
+          <div style="flex: 1;">
+            <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.3rem;">
+              ICAR Seasonal & NPK Fertigation Tip
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 0.75rem;">
+              Use silver-black mulch and early-morning drip irrigation. During flowering, apply <strong>NPK 12:61:00</strong> + <strong>Boron (1g/L)</strong>; during fruit sizing, switch to <strong>13:00:45 + Calcium Nitrate</strong> separately.
+            </p>
+            <a href="treatment.html?tab=fertilizers" class="btn btn-primary btn-sm">View Full NPK Schedule →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="background: linear-gradient(135deg, #eff6ff, #f8fafc); border: 1.5px solid #bfdbfe;">
+        <div style="display: flex; gap: 1.1rem; align-items: flex-start;">
+          <div style="font-size: 2.5rem;">🏛️</div>
+          <div style="flex: 1;">
+            <h3 style="color: #1e3a8a; font-weight: 700; margin-bottom: 0.3rem;">
+              Govt Schemes & 24x7 Kisan Helpline
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 0.75rem;">
+              Access PM-KISAN, PMFBY Crop Insurance, 45–55% Drip Subsidy (PMKSY), and toll-free Kisan Call Centre at <strong>1800-180-1551</strong>.
+            </p>
+            <a href="treatment.html?tab=schemes" class="btn btn-secondary btn-sm">Explore Schemes & Varieties →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add New Crop Modal -->
+  <div id="new-crop-modal" class="loading-overlay" style="display: none; background: rgba(15, 23, 42, 0.6);">
+    <div class="card" style="width: 100%; max-width: 520px; margin: 1rem; position: relative;">
+      <div class="card-header">
+        <h3 class="card-title">🌱 Register New Crop Plot / नया खेत जोड़ें</h3>
+        <button onclick="closeNewCropModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+      </div>
+
+      <form id="new-crop-form" onsubmit="handleCreateCrop(event)">
+        <div class="form-group">
+          <label class="form-label" for="crop-plot-name">Plot Identifier / खेत का नाम *</label>
+          <input type="text" id="crop-plot-name" class="form-control" placeholder="e.g. North Field - Plot #2" required>
+        </div>
+
+        <div class="grid grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="crop-type">Crop Type / फसल *</label>
+            <input type="text" id="crop-type" class="form-control" value="Tomato" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="crop-variety">Variety / किस्म</label>
+            <input type="text" id="crop-variety" class="form-control" placeholder="e.g. Arka Rakshak / Abhinav" value="Arka Rakshak">
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="crop-area">Area (Acres) / क्षेत्रफल *</label>
+            <input type="number" step="0.1" id="crop-area" class="form-control" placeholder="1.5" value="1.0" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="crop-irrigation">Irrigation / सिंचाई</label>
+            <select id="crop-irrigation" class="form-control">
+              <option value="Drip" selected>Drip (टपक सिंचाई)</option>
+              <option value="Sprinkler">Sprinkler (फव्वारा)</option>
+              <option value="Flood">Flood (खुली सिंचाई)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="save-crop-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
+          Save Plot / खेत सुरक्षित करें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item active"><span class="icon">📊</span><span>Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
+    <a href="history.html" class="bottom-nav-item"><span class="icon">📜</span><span>History</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+  </nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <script>
+    if (!auth.requireAuth(['farmer', 'admin'])) {}
+
+    const user = auth.getUser();
+    if (user) {
+      document.getElementById('farmer-name').textContent = user.name;
+      document.getElementById('farmer-location').textContent = `${user.district || 'Nashik'}, ${user.state || 'Maharashtra'}`;
+    }
+
+    const ALL_DISTRICTS = [
+      'Nashik', 'Pune', 'Ahmednagar', 'Solapur', 'Satara', 'Nagpur', 'Jalgaon', 'Aurangabad', 'Kolhapur', 'Sangli',
+      'Kolar', 'Belagavi', 'Bengaluru', 'Mandya', 'Chittoor', 'Anantapur', 'Madanapalle', 'Guntur',
+      'Karnal', 'Varanasi', 'Agra', 'Lucknow', 'Jaipur', 'Sikar', 'Indore', 'Bhopal', 'Patna', 'Ranchi', 'Raipur',
+      'Coimbatore', 'Salem', 'Surat', 'Ludhiana'
+    ];
+
+    async function loadDashboardData() {
+      try {
+        loadWeather();
+
+        const cropRes = await api.get('/api/crops');
+        renderCrops(cropRes.crops || []);
+
+        const diagRes = await api.get('/api/diagnosis/history?limit=10');
+        const diagnoses = diagRes.diagnoses || [];
+        renderRecentScans(diagnoses);
+
+        document.getElementById('stat-plots').textContent = cropRes.count || 0;
+        document.getElementById('stat-scans').textContent = diagRes.total || 0;
+
+        const pendingCount = diagnoses.filter(d => d.expertReviewRequested && (!d.expertReviewId || d.expertReviewId.status === 'pending' || d.expertReviewId.status === 'assigned')).length;
+        document.getElementById('stat-reviews').textContent = pendingCount;
+
+        const infoReq = diagnoses.find(d => d.expertReviewId && d.expertReviewId.status === 'info_requested');
+        const alertBanner = document.getElementById('farmer-alerts-banner');
+        if (infoReq && alertBanner) {
+          alertBanner.style.display = 'block';
+          alertBanner.innerHTML = `
+            <div class="card" style="border-left: 6px solid var(--warning); background: #fffbeb; padding: 1rem 1.25rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                <div style="display: flex; gap: 0.75rem; align-items: center;">
+                  <span style="font-size: 1.75rem;">⚠️</span>
+                  <div>
+                    <strong style="color: #92400e; font-size: 1rem;">Action Required: Agronomist Requested More Information!</strong>
+                    <div style="color: #78350f; font-size: 0.85rem; margin-top: 0.2rem;">
+                      "${ui.escapeHtml(infoReq.expertReviewId.infoRequestedNotes || 'Please upload a clearer photograph or answer field inquiries.')}"
+                    </div>
+                  </div>
+                </div>
+                <a href="diagnosis.html?id=${infoReq._id}" class="btn btn-warning btn-sm">
+                  Respond & Upload Photo 📷
+                </a>
+              </div>
+            </div>
+          `;
+        }
+      } catch (err) {
+        ui.showToast('Failed to load dashboard telemetry: ' + err.message, 'error');
+      }
+    }
+
+    let currentWeatherDistrict = user ? (user.district || 'Nashik') : 'Nashik';
+
+    async function detectLocation() {
+      if (!navigator.geolocation) {
+        ui.showToast('Geolocation is not supported by your browser', 'warning');
+        return;
+      }
+      ui.showLoading('Detecting field coordinates via GPS...');
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          ui.hideLoading();
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          ui.showToast(`GPS Location acquired (${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E)`, 'success');
+          await loadWeather(null, lat, lon);
+        },
+        (error) => {
+          ui.hideLoading();
+          ui.showToast('Unable to retrieve GPS coordinates: ' + error.message, 'warning');
+        },
+        { timeout: 8000 }
+      );
+    }
+
+    async function loadWeather(overrideDistrict = null, lat = null, lon = null) {
+      try {
+        const district = overrideDistrict || currentWeatherDistrict;
+        currentWeatherDistrict = district;
+
+        let queryUrl = `/api/weather/intelligence?district=${encodeURIComponent(district)}`;
+        if (lat && lon) {
+          queryUrl += `&lat=${lat}&lon=${lon}`;
+        }
+
+        const res = await api.get(queryUrl);
+        const intel = res.data;
+        if (!intel) return;
+
+        const curr = intel.currentWeather;
+        const f24 = intel.forecast24h || {};
+        const risks = intel.riskAssessment.diseaseRisks;
+        const overall = intel.riskAssessment.overallRiskLevel;
+
+        document.getElementById('stat-fungal').textContent = `${overall} Risk`;
+
+        const bannerContainer = document.getElementById('weather-banner-container');
+        bannerContainer.innerHTML = `
+          <div class="card weather-banner" style="border: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 1rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 2.1rem;">🌦</span>
+                <div>
+                  <h3 style="font-size: 1.25rem; font-weight: 700; color: #f8fafc; margin: 0;">
+                    Microclimate Disease Risk Intelligence
+                  </h3>
+                  <div style="font-size: 0.85rem; color: #94a3b8;">
+                    ${intel.location.district}, ${intel.location.state} • ${intel.location.coordinates.lat.toFixed(2)}°N, ${intel.location.coordinates.lon.toFixed(2)}°E (${curr.dataSource})
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: center;">
+                <select id="district-picker" onchange="loadWeather(this.value)" style="background: #334155; color: #fff; border: 1px solid #475569; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
+                  ${ALL_DISTRICTS.map(d => `
+                    <option value="${d}" ${d.toLowerCase() === intel.location.district.toLowerCase() ? 'selected' : ''}>${d}</option>
+                  `).join('')}
+                </select>
+
+                <button onclick="detectLocation()" class="btn btn-outline btn-sm" style="background: rgba(255,255,255,0.08); border-color: #64748b; color: #f8fafc;">
+                  📍 Detect GPS
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-4" style="gap: 1rem; margin-bottom: 1.25rem;">
+              <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid #38bdf8;">
+                <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Field Atmosphere</div>
+                <div style="font-size: 1.85rem; font-weight: 800; color: #f8fafc; margin: 0.2rem 0;">${curr.temperature}°C</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;">RH: <strong>${curr.humidity}%</strong> • Rain: <strong>${curr.rainMm} mm</strong></div>
+                <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem;">24h Max RH: ${f24.maxHumidity || curr.humidity}%</div>
+              </div>
+
+              <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid ${risks.lateBlight.riskLevel === 'High' ? '#ef4444' : (risks.lateBlight.riskLevel === 'Moderate' ? '#f59e0b' : '#22c55e')};">
+                <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Late Blight (Phytophthora)</div>
+                <div style="font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin: 0.25rem 0;">${risks.lateBlight.riskLevel.toUpperCase()} RISK</div>
+                <div style="font-size: 0.78rem; color: #cbd5e1;">Wallin Blight Units: ${curr.humidity >= 85 ? 'Elevated' : 'Sub-critical'}</div>
+              </div>
+
+              <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid ${risks.earlyBlight.riskLevel === 'High' ? '#ef4444' : (risks.earlyBlight.riskLevel === 'Moderate' ? '#f59e0b' : '#22c55e')};">
+                <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Early Blight (Alternaria)</div>
+                <div style="font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin: 0.25rem 0;">${risks.earlyBlight.riskLevel.toUpperCase()} RISK</div>
+                <div style="font-size: 0.78rem; color: #cbd5e1;">Foliar dew & warmth window</div>
+              </div>
+
+              <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid ${risks.bacterialSpot.riskLevel === 'High' ? '#ef4444' : (risks.bacterialSpot.riskLevel === 'Moderate' ? '#f59e0b' : '#22c55e')};">
+                <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Bacterial Leaf Spot</div>
+                <div style="font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin: 0.25rem 0;">${risks.bacterialSpot.riskLevel.toUpperCase()} RISK</div>
+                <div style="font-size: 0.78rem; color: #cbd5e1;">Rain splash transmission risk</div>
+              </div>
+            </div>
+
+            <div style="background: rgba(0,0,0,0.28); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 0.75rem;">
+              <div style="font-size: 0.9rem; margin-bottom: 0.35rem;">
+                <strong style="color: #38bdf8;">Epidemiological Rationale:</strong>
+                ${risks.lateBlight.riskLevel !== 'Low' ? risks.lateBlight.biologicalReasoning : (risks.earlyBlight.riskLevel !== 'Low' ? risks.earlyBlight.biologicalReasoning : risks.bacterialSpot.biologicalReasoning)}
+              </div>
+              <div style="font-size: 0.85rem; color: #e2e8f0;">
+                <strong style="color: #4ade80;">Preventive Scouting Advisory:</strong>
+                ${risks.lateBlight.riskLevel !== 'Low' ? risks.lateBlight.actionableAdvice : (risks.earlyBlight.riskLevel !== 'Low' ? risks.earlyBlight.actionableAdvice : risks.bacterialSpot.actionableAdvice)}
+              </div>
+            </div>
+
+            <div style="font-size: 0.75rem; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
+              <span>⚠️</span>
+              <span>${intel.riskAssessment.guardrailDisclaimer}</span>
+            </div>
+          </div>
+        `;
+      } catch (e) {
+        console.warn('Weather intelligence fetch error:', e);
+      }
+    }
+
+    function renderCrops(crops) {
+      const container = document.getElementById('plots-list-container');
+      if (!crops || crops.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌱</div>
+            <div style="font-weight: 600; margin-bottom: 0.5rem;">No crop plots registered yet</div>
+            <p style="font-size: 0.85rem; margin-bottom: 1rem;">Register your tomato field to enable AI scans and recovery tracking.</p>
+            <button onclick="openNewCropModal()" class="btn btn-primary btn-sm">+ Register First Plot</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          ${crops.map(c => `
+            <div style="padding: 1rem; border-radius: var(--radius-md); background: var(--bg-page); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <div>
+                <strong style="color: var(--primary-dark); font-size: 1.02rem;">${ui.escapeHtml(c.plotName)}</strong>
+                <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.2rem;">
+                  ${ui.escapeHtml(c.cropType)} (${ui.escapeHtml(c.variety)}) • ${c.areaAcres} Acres • Irrigation: ${ui.escapeHtml(c.irrigationType)}
+                </div>
+              </div>
+              <a href="upload.html?cropId=${c._id}" class="btn btn-outline btn-sm">Scan Plot 📷</a>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderRecentScans(scans) {
+      const container = document.getElementById('recent-scans-container');
+      if (!scans || scans.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔬</div>
+            <div style="font-weight: 600; margin-bottom: 0.5rem;">No leaf diagnoses recorded yet</div>
+            <p style="font-size: 0.85rem; margin-bottom: 1rem;">Photograph an affected leaf to receive instant diagnosis & treatments.</p>
+            <a href="upload.html" class="btn btn-primary btn-sm">Scan Leaf Now</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          ${scans.map(s => {
+            const plotName = s.cropRecordId ? s.cropRecordId.plotName : 'General Field';
+            return `
+              <div style="padding: 0.85rem 1rem; border-radius: var(--radius-md); background: var(--bg-page); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                <div>
+                  <strong style="color: var(--text-main);">${ui.escapeHtml(s.diseaseName.replace('Tomato___', '').replace(/_/g, ' '))}</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
+                    ${ui.escapeHtml(plotName)} • ${ui.formatDate(s.createdAt)}
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                  ${ui.renderConfidenceBadge(s.confidenceTier, s.confidenceScore)}
+                  <a href="diagnosis.html?id=${s._id}" class="btn btn-secondary btn-sm">Report ↗</a>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openNewCropModal() {
+      document.getElementById('new-crop-modal').style.display = 'flex';
+    }
+
+    function closeNewCropModal() {
+      document.getElementById('new-crop-modal').style.display = 'none';
+    }
+
+    async function handleCreateCrop(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('save-crop-btn');
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="spinner"></span> Saving...';
+
+      try {
+        const payload = {
+          plotName: document.getElementById('crop-plot-name').value.trim(),
+          cropType: 'Tomato',
+          variety: document.getElementById('crop-variety').value.trim() || 'Arka Rakshak',
+          areaAcres: Number(document.getElementById('crop-area').value),
+          irrigationType: document.getElementById('crop-irrigation').value
+        };
+
+        const res = await api.post('/api/crops', payload);
+        if (res.success) {
+          ui.showToast(`Plot '${payload.plotName}' successfully created!`, 'success');
+          closeNewCropModal();
+          loadDashboardData();
+        }
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = 'Save Plot / खेत सुरक्षित करें';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadDashboardData);
+  </script>
+</body>
+</html>

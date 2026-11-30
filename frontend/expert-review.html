@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agronomist Case Review | विशेषज्ञ समीक्षा — AnnadataAI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">🔬</div>
+        <div>
+          <span>AnnadataAI</span>
+          <span class="brand-subtitle">विशेषज्ञ समीक्षा • Agronomist Review Portal</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="expert-dashboard.html" class="nav-link">Case Queue / समीक्षा सूची</a></li>
+        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
+        <li><a href="disease-details.html" class="nav-link">Disease Atlas</a></li>
+        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+      </ul>
+
+      <div id="nav-auth-section"></div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+    <div id="loading-state" style="text-align: center; padding: 4rem 0;">
+      <div class="spinner spinner-primary" style="margin: 0 auto 1rem;"></div>
+      <p style="color: var(--text-muted);">Loading review case dossier...</p>
+    </div>
+
+    <div id="case-content" style="display: none;">
+      <!-- Header -->
+      <div class="card" style="margin-bottom: 1.5rem; border-top: 5px solid var(--primary);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <span id="case-status-badge" class="badge badge-warning" style="margin-bottom: 0.35rem;">Pending Agronomist Triage</span>
+            <h1 style="font-size: 1.85rem; color: var(--primary-dark); font-weight: 800;">
+              Agronomic Case Evaluation Dossier
+            </h1>
+            <div id="case-farmer-info" style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.25rem;">
+              Farmer: ... • District: ...
+            </div>
+          </div>
+
+          <a href="expert-dashboard.html" class="btn btn-outline">
+            ← Back to Triage Queue
+          </a>
+        </div>
+      </div>
+
+      <!-- Two Column Layout: Evidence vs Prescription Form -->
+      <div class="grid grid-2" style="gap: 1.5rem;">
+
+        <!-- Left: Uploaded Leaf & AI Triage Evidence -->
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom: 1rem;">📷 Diagnostic Evidence</h3>
+
+          <div style="background: #000; text-align: center; border-radius: var(--radius-md); overflow: hidden; max-height: 380px; margin-bottom: 1rem;">
+            <img id="review-leaf-img" style="max-width: 100%; max-height: 380px; object-fit: contain;" alt="Leaf Photo">
+          </div>
+
+          <div style="background: var(--primary-surface); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+            <h4 style="color: var(--primary-dark); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;">
+              AI Preliminary Prediction
+            </h4>
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+              <span>Predicted Class: <strong id="ai-pred-class">...</strong></span>
+              <span id="ai-pred-conf">...</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+              Severity: <strong id="ai-pred-sev">...</strong>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-md); font-size: 0.9rem; margin-bottom: 1rem;">
+            <strong>Farmer's Query / Notes:</strong>
+            <p id="farmer-query-text" style="color: var(--text-main); margin-top: 0.25rem;">
+              Loading...
+            </p>
+          </div>
+
+          <!-- Farmer Follow-Up Section (If Farmer Responded to Info Request) -->
+          <div id="farmer-followup-box" style="display: none; background: #ecfdf5; border: 1.5px solid #a7f3d0; padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+              <span style="font-size: 1.25rem;">📬</span>
+              <strong style="color: #065f46;">Farmer Follow-Up Clarification:</strong>
+            </div>
+            <p id="farmer-followup-text" style="color: #064e3b; font-size: 0.9rem; margin-top: 0.25rem; white-space: pre-wrap;"></p>
+            <div id="farmer-followup-img-container" style="display: none; margin-top: 0.75rem; text-align: center; background: #000; border-radius: var(--radius-sm); overflow: hidden;">
+              <img id="farmer-followup-img" style="max-width: 100%; max-height: 250px; object-fit: contain;">
+            </div>
+          </div>
+
+          <!-- Request Additional Photos Box for Expert -->
+          <div style="background: #fffbeb; border: 1.5px solid #fde68a; padding: 1rem; border-radius: var(--radius-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <strong style="color: #92400e; font-size: 0.95rem;">Unclear leaf photo or need more details?</strong>
+            </div>
+            <p style="font-size: 0.85rem; color: #78350f; margin-bottom: 0.75rem;">
+              Ask the farmer to submit specific close-up shots (e.g. leaf underside, stem cross-section, soil moisture).
+            </p>
+            <textarea id="request-info-notes" class="form-control" rows="2" placeholder="e.g. Please capture leaf undersides in daylight and check if lesions have yellow halos..."></textarea>
+            <button type="button" onclick="handleRequestMoreInfo()" id="request-info-btn" class="btn btn-warning" style="margin-top: 0.5rem; min-height: 38px; font-size: 0.85rem;">
+              Request Photos / Information from Farmer 📩
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Agronomist Clinical Feedback Form -->
+        <div class="card" style="border-top: 4px solid var(--primary);">
+          <h3 class="card-title" style="margin-bottom: 1rem;">📝 Agronomist Prescription & Feedback</h3>
+
+          <form id="review-form" onsubmit="handleReviewSubmit(event)">
+            <div class="form-group">
+              <label class="form-label" for="expert-diagnosis">Verified Pathogen Diagnosis *</label>
+              <select id="expert-diagnosis" class="form-control" required>
+                <option value="Tomato___bacterial_spot">Tomato — Bacterial Leaf Spot (Xanthomonas)</option>
+                <option value="Tomato___early_blight">Tomato — Early Blight (Alternaria solani)</option>
+                <option value="Tomato___late_blight">Tomato — Late Blight (Phytophthora infestans)</option>
+                <option value="Tomato___healthy">Tomato — Healthy Foliage / Abiotic Issue</option>
+              </select>
+            </div>
+
+            <div class="grid grid-2" style="gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label" for="expert-conf">Agronomist Confidence</label>
+                <select id="expert-conf" class="form-control">
+                  <option value="high" selected>High (Confirmed Symptoms)</option>
+                  <option value="moderate">Moderate</option>
+                  <option value="tentative">Tentative (Sample Degraded)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="expert-sev">Severity Assessment</label>
+                <select id="expert-sev" class="form-control">
+                  <option value="Low">Low (&lt;10%)</option>
+                  <option value="Moderate" selected>Moderate (10-25%)</option>
+                  <option value="High">High (&gt;25%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="expert-notes">
+                Clinical Diagnosis Notes / वैज्ञानिक टिप्पणी *
+              </label>
+              <textarea id="expert-notes" class="form-control" rows="4" placeholder="Detail microscopic or morphological reasons for diagnosis..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="expert-treatment">
+                Prescribed Agronomic Treatment / अनुशंसित उपचार
+              </label>
+              <textarea id="expert-treatment" class="form-control" rows="3" placeholder="Provide specific tank mix dilutions and spray intervals..."></textarea>
+            </div>
+
+            <button type="submit" id="submit-review-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
+              Submit Agronomist Review & Notify Farmer
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <script>
+    if (!auth.requireAuth(['expert', 'admin'])) {}
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const caseId = urlParams.get('id');
+
+    if (!caseId) {
+      alert('No review case ID provided.');
+      window.location.href = 'expert-dashboard.html';
+    }
+
+    async function loadCaseDetails() {
+      try {
+        const res = await api.get(`/api/experts/cases/${caseId}`);
+        const c = res.case;
+
+        document.getElementById('loading-state').style.display = 'none';
+        document.getElementById('case-content').style.display = 'block';
+
+        // Farmer Info
+        const farmer = c.farmerId || {};
+        document.getElementById('case-farmer-info').textContent = `Farmer: ${farmer.name || 'Patil Kisan'} • Contact: ${farmer.phone || 'N/A'} • District: ${farmer.district || 'Nashik'}, ${farmer.state || 'MH'}`;
+
+        // Status & Escalation Reason
+        const statusBadge = document.getElementById('case-status-badge');
+        statusBadge.textContent = `Status: ${c.status.toUpperCase()} (${c.escalationReason || 'triage'})`;
+        if (c.status === 'completed') {
+          statusBadge.className = 'badge badge-success';
+        } else if (c.status === 'info_requested') {
+          statusBadge.className = 'badge badge-danger';
+        } else if (c.status === 'in_review') {
+          statusBadge.className = 'badge badge-info';
+        }
+
+        // Image
+        let imgUrl = (c.diagnosisId && c.diagnosisId.imagePath) ? c.diagnosisId.imagePath : '';
+        if (imgUrl.includes('uploads')) {
+          const fn = imgUrl.split(/uploads[\\\/]/).pop();
+          imgUrl = `/uploads/${fn}`;
+        }
+        document.getElementById('review-leaf-img').src = imgUrl;
+
+        // AI Info
+        if (c.diagnosisId) {
+          document.getElementById('ai-pred-class').textContent = c.diagnosisId.diseaseName;
+          document.getElementById('ai-pred-conf').textContent = `${((c.diagnosisId.confidenceScore || 0) * 100).toFixed(1)}% (${c.diagnosisId.confidenceTier})`;
+          document.getElementById('ai-pred-sev').textContent = `${c.diagnosisId.severityAssessment.severityPercentage.toFixed(1)}% (${c.diagnosisId.severityAssessment.severityCategory})`;
+          document.getElementById('expert-diagnosis').value = c.diagnosisId.diseaseName;
+        }
+
+        document.getElementById('farmer-query-text').textContent = c.farmerQuery || 'Uncertain AI confidence score; automated triage routing.';
+
+        // Populate Farmer Follow-Up if available
+        if (c.farmerFollowUpResponse || c.farmerFollowUpImage) {
+          document.getElementById('farmer-followup-box').style.display = 'block';
+          document.getElementById('farmer-followup-text').textContent = c.farmerFollowUpResponse || 'No accompanying notes.';
+
+          if (c.farmerFollowUpImage) {
+            let followImg = c.farmerFollowUpImage;
+            if (followImg.includes('uploads')) {
+              const fn = followImg.split(/uploads[\\\/]/).pop();
+              followImg = `/uploads/${fn}`;
+            }
+            document.getElementById('farmer-followup-img').src = followImg;
+            document.getElementById('farmer-followup-img-container').style.display = 'block';
+          }
+        }
+
+        // Populate existing review if already completed
+        if (c.status === 'completed') {
+          document.getElementById('expert-diagnosis').value = c.expertDiagnosis || '';
+          document.getElementById('expert-notes').value = c.expertNotes || '';
+          document.getElementById('expert-treatment').value = c.recommendedTreatment || '';
+          document.getElementById('submit-review-btn').textContent = 'Update Agronomist Review';
+        }
+      } catch (err) {
+        ui.showToast('Failed to load review dossier: ' + err.message, 'error');
+      }
+    }
+
+    async function handleRequestMoreInfo() {
+      const notes = document.getElementById('request-info-notes').value.trim();
+      if (!notes) {
+        alert('Please describe what additional information or photographs are needed from the farmer.');
+        return;
+      }
+
+      const btn = document.getElementById('request-info-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Sending...';
+
+      try {
+        const res = await api.put(`/api/experts/cases/${caseId}/request-info`, { notes });
+        if (res.success) {
+          ui.showToast('Information request delivered to the farmer via instant notification!', 'success');
+          setTimeout(() => {
+            window.location.href = 'expert-dashboard.html';
+          }, 800);
+        }
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+        btn.disabled = false;
+        btn.innerHTML = 'Request Photos / Information from Farmer 📩';
+      }
+    }
+
+    async function handleReviewSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-review-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Saving...';
+
+      try {
+        const payload = {
+          expertDiagnosis: document.getElementById('expert-diagnosis').value,
+          expertConfidence: document.getElementById('expert-conf').value,
+          severityCategory: document.getElementById('expert-sev').value,
+          expertNotes: document.getElementById('expert-notes').value.trim(),
+          recommendedTreatment: document.getElementById('expert-treatment').value.trim()
+        };
+
+        const res = await api.put(`/api/experts/cases/${caseId}/review`, payload);
+
+        if (res.success) {
+          ui.showToast('Agronomist review submitted successfully!', 'success');
+          setTimeout(() => {
+            window.location.href = 'expert-dashboard.html';
+          }, 800);
+        }
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Submit Agronomist Review & Notify Farmer';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadCaseDetails);
+  </script>
+</body>
+</html>
