@@ -1,8 +1,9 @@
+
 # Environment & Secrets
 .env
 .env.*
-backend/.env
-backend/.env.*
+**/.env
+**/.env.*
 !.env.example
 
 # Dependencies & Compiled Artifacts
@@ -14,6 +15,5 @@ __pycache__/
 backend/uploads/*
 !backend/uploads/.gitkeep
 
-dataset/raw/plantvillage/.git/
-
+# Dataset
 dataset/raw/plantvillage/
