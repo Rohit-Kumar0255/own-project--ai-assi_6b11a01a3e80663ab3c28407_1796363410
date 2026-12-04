@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # AnnadataAI
 
 AnnadataAI is a crop-health support application with a web frontend, a Node.js/Express API, and a Python image-inference service. The included model analyzes tomato leaf images for disease classification and estimates disease severity.
@@ -129,3 +130,7 @@ Final Documentation        Prepare technical documentation and reports
 # Demo Repo
 This repository was created using Python.
 >>>>>>> origin/main
+=======
+# Demo Repo
+This repository was created using Python.
+>>>>>>> d99981e1d9a64645d76dbc36558471100c59ae17
