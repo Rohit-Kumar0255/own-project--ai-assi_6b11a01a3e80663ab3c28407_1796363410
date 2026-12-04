@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -252,15 +252,17 @@
       </a>
 
       <ul class="nav-menu">
-        <li><a href="index.html" class="nav-link">Home / होम</a></li>
-        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
-        <li><a href="upload.html" class="nav-link">Scan Leaf / नया स्कैन</a></li>
-        <li><a href="treatment.html" class="nav-link">Treatments / उपचार</a></li>
-        <li><a href="disease-details.html" class="nav-link">Disease Atlas</a></li>
-        <li><a href="chatbot.html" class="nav-link active">Kisan Sahayak</a></li>
-      </ul>
-
-      <div id="nav-auth-section"></div>
+        <li><a href="index.html" class="nav-link"><span data-i18n="nav_home">Home</span></a></li>
+        <li><a href="dashboard.html" class="nav-link"><span data-i18n="nav_dashboard">Dashboard</span></a></li>
+        <li><a href="upload.html" class="nav-link"><span data-i18n="nav_scan">Scan Crop</span></a></li>
+        <li><a href="treatment.html" class="nav-link"><span data-i18n="nav_agri_hub">Agri Hub</span></a></li>
+        <li><a href="disease-details.html" class="nav-link"><span data-i18n="nav_disease_atlas">Disease Atlas</span></a></li>
+        <li><a href="chatbot.html" class="nav-link active"><span data-i18n="nav_chatbot">Kisan Sahayak 🤖</span></a></li>
+            <div class="lang-switcher" id="lang-switcher-bar">
+        <button class="ls-btn" id="ls-en" onclick="applyLanguage('en')" title="English">EN</button>
+        <button class="ls-btn" id="ls-hi" onclick="applyLanguage('hi')" title="हिंदी">हिं</button>
+        <button class="ls-btn" id="ls-hl" onclick="applyLanguage('hl')" title="Hinglish">HG</button>
+      </div>      <div id="nav-auth-section"></div>
       <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
     </div>
   </header>
@@ -587,5 +589,6 @@
       voiceAssistant.updateLanguageUI();
     });
   </script>
+  <script src="js/i18n.js"></script>
 </body>
 </html>

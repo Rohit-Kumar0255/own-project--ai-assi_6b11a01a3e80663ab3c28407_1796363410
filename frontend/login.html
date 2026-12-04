@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login | किसान लॉगिन — AnnadataAI</title>
+  <title data-i18n="title_login">Login — AnnadataAI</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -15,12 +15,18 @@
       <a href="index.html" class="brand-logo">
         <div class="brand-icon">🌱</div>
         <div>
-          <span>AnnadataAI</span>
-          <span class="brand-subtitle">अन्नदाता एआई • Portal Login</span>
+          <span data-i18n="brand_name">AnnadataAI</span>
+          <span class="brand-subtitle" data-i18n="brand_subtitle_login">Portal Login</span>
         </div>
       </a>
-      <div>
-        <a href="register.html" class="btn btn-outline" style="min-height: 40px; padding: 0.5rem 1rem;">New User? Register</a>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="lang-switcher" id="lang-switcher-bar" aria-label="Language switcher">
+          <button type="button" class="ls-btn" id="ls-en" onclick="applyLanguage('en')" title="English">EN</button>
+          <button type="button" class="ls-btn" id="ls-hi" onclick="applyLanguage('hi')" title="हिंदी">हिंदी</button>
+          <button type="button" class="ls-btn" id="ls-hl" onclick="applyLanguage('hl')" title="Hinglish">Hinglish</button>
+        </div>
+        <a href="register.html" class="btn btn-outline" style="min-height: 40px; padding: 0.5rem 1rem;" data-i18n="login_new_btn">Naye User? Register Karein</a>
       </div>
     </div>
   </header>
@@ -31,61 +37,63 @@
       <div class="card" style="padding: 2.25rem; border-top: 5px solid var(--primary);">
         <div style="text-align: center; margin-bottom: 2rem;">
           <div style="font-size: 3rem; margin-bottom: 0.5rem;">🌾</div>
-          <h1 style="font-size: 1.85rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.25rem;">
-            Welcome Back
+          <h1 style="font-size: 1.85rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.25rem;" data-i18n="login_title">
+            Wapas Swagat Hai
           </h1>
-          <p style="color: var(--text-muted); font-size: 1rem;">
-            किसान एवं विशेषज्ञ लॉगिन • Access your crop records
+          <p style="color: var(--text-muted); font-size: 1rem;" data-i18n="login_sub">
+            Kisan &amp; Expert Login • Apne khet ke records dekhein
           </p>
         </div>
 
         <form id="login-form" onsubmit="handleLogin(event)">
           <div class="form-group">
             <label class="form-label" for="login-email">
-              Email Address / ईमेल पता <span style="color: var(--danger);">*</span>
+              <span data-i18n="login_email">Email Address</span> <span style="color: var(--danger);">*</span>
             </label>
             <input type="email" id="login-email" class="form-control" placeholder="kisan@example.com" required>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="login-password">
-              Password / पासवर्ड <span style="color: var(--danger);">*</span>
+              <span data-i18n="login_password">Password</span> <span style="color: var(--danger);">*</span>
             </label>
             <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
           </div>
 
           <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 1.25rem;">
             <span>🔓</span>
-            <span>Sign In / लॉगिन करें</span>
+            <span data-i18n="login_submit">Login Karein</span>
           </button>
         </form>
 
-        <!-- Quick Demo Credentials Selector for Convenience -->
+        <!-- Quick Demo Credentials Selector -->
         <div style="margin-top: 1.75rem; padding: 1rem; background: var(--bg-subtle); border-radius: var(--radius-md); font-size: 0.85rem;">
-          <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; text-align: center;">
-            🧪 Quick Login Pre-sets (Demo)
+          <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; text-align: center;" data-i18n="login_demo_title">
+            🧪 Quick Demo Login
           </div>
           <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
-            <button onclick="fillLogin('ramesh.farmer@example.com', 'FarmerSecurePassword123!')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.75rem;">
-              Farmer / किसान
+            <button onclick="fillLogin('ramesh.farmer@example.com', 'FarmerSecurePassword123!')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.75rem;" data-i18n="login_demo_farmer">
+              Kisan
             </button>
-            <button onclick="fillLogin('dr.sunita@icar.org.in', 'ExpertPassword2026!')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.75rem;">
-              Expert / विशेषज्ञ
+            <button onclick="fillLogin('dr.sunita@icar.org.in', 'ExpertPassword2026!')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.75rem;" data-i18n="login_demo_expert">
+              Expert
             </button>
-            <button onclick="fillLogin('admin@annadata.ai', 'AdminPassword2026!')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.75rem;">
-              Admin / व्यवस्थापक
+            <button onclick="fillLogin('admin@annadata.ai', 'AdminPassword2026!')" class="btn btn-outline" style="min-height: 32px; padding: 0.25rem 0.6rem; font-size: 0.75rem;" data-i18n="login_demo_admin">
+              Admin
             </button>
           </div>
         </div>
 
         <div style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-muted);">
-          Don't have an account? <a href="register.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Register here / नया खाता बनाएं</a>
+          <span data-i18n="login_no_acc">Account nahi hai?</span>
+          <a href="register.html" style="color: var(--primary); font-weight: 600; text-decoration: none;" data-i18n="login_reg_link">Yahan naya account banayein</a>
         </div>
       </div>
     </div>
   </main>
 
   <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/chatbot.js"></script>
@@ -100,7 +108,8 @@
       e.preventDefault();
       const submitBtn = document.getElementById('login-submit-btn');
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner"></span> Verifying... कृपया प्रतीक्षा करें...';
+      const verifyingTxt = i18n.pick({ en: 'Verifying...', hi: 'सत्यापन हो रहा है...', hl: 'Verify ho raha hai...' });
+      submitBtn.innerHTML = `<span class="spinner"></span> ${verifyingTxt}`;
 
       try {
         const email = document.getElementById('login-email').value.trim();
@@ -111,9 +120,13 @@
         if (res.success && res.token) {
           api.setToken(res.token);
           api.setUser(res.user);
-          ui.showToast(`Namaste ${res.user.name}! Login successful.`, 'success');
+          const msg = i18n.pick({
+            en: `Welcome ${res.user.name}! Login successful.`,
+            hi: `नमस्ते ${res.user.name}! लॉगिन सफल रहा।`,
+            hl: `Namaste ${res.user.name}! Login successful raha.`
+          });
+          ui.showToast(msg, 'success');
 
-          // Check redirect URL parameter
           const urlParams = new URLSearchParams(window.location.search);
           const redirect = urlParams.get('redirect');
 
@@ -128,7 +141,7 @@
       } catch (err) {
         ui.showToast(err.message, 'error');
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>🔓</span><span>Sign In / लॉगिन करें</span>';
+        submitBtn.innerHTML = `<span>🔓</span><span data-i18n="login_submit">${t('login_submit')}</span>`;
       }
     }
   </script>

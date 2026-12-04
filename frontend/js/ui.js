@@ -57,7 +57,8 @@ const ui = {
     }, durationMs);
   },
 
-  showLoading(message = 'Processing request... कृपया प्रतीक्षा करें...') {
+  showLoading(message = null) {
+    const resolvedMsg = message || (typeof window.t === 'function' ? window.t('ui_processing') : 'Processing request...');
     let loader = document.getElementById('global-loading-overlay');
     if (!loader) {
       loader = document.createElement('div');
@@ -69,7 +70,7 @@ const ui = {
     loader.innerHTML = `
       <div class="spinner spinner-primary" style="width: 48px; height: 48px; margin-bottom: 1rem;"></div>
       <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.25rem;">AnnadataAI</h3>
-      <p style="color: var(--text-muted); font-size: 0.95rem;">${this.escapeHtml(message)}</p>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">${this.escapeHtml(resolvedMsg)}</p>
     `;
     loader.style.display = 'flex';
   },
@@ -94,28 +95,37 @@ const ui = {
   },
 
   renderConfidenceBadge(tier, score) {
-    const t = String(tier || '').toUpperCase();
+    const tierStr = String(tier || '').toUpperCase();
     const pct = (Number(score || 0) * 100).toFixed(1);
-    if (t === 'HIGH' || t === 'DEFINITIVE_PREDICTION') {
-      return `<span class="badge badge-success">High Confidence (${pct}%)</span>`;
-    } else if (t === 'MEDIUM' || t === 'UNCERTAIN_PREDICTION' || t === 'UNCERTAIN') {
-      return `<span class="badge badge-warning">Medium / Moderate (${pct}%)</span>`;
+    const pick = window.i18n ? window.i18n.pick : (m => m.en);
+    if (tierStr === 'HIGH' || tierStr === 'DEFINITIVE_PREDICTION') {
+      const label = pick({ en: 'High Confidence', hi: 'उच्च विश्वसनीयता', hl: 'High Confidence' });
+      return `<span class="badge badge-success">${label} (${pct}%)</span>`;
+    } else if (tierStr === 'MEDIUM' || tierStr === 'UNCERTAIN_PREDICTION' || tierStr === 'UNCERTAIN') {
+      const label = pick({ en: 'Moderate Confidence', hi: 'मध्यम विश्वसनीयता', hl: 'Medium Confidence' });
+      return `<span class="badge badge-warning">${label} (${pct}%)</span>`;
     } else {
-      return `<span class="badge badge-danger">Low / Unreliable (${pct}%)</span>`;
+      const label = pick({ en: 'Low Confidence', hi: 'कम विश्वसनीयता', hl: 'Kam Confidence' });
+      return `<span class="badge badge-danger">${label} (${pct}%)</span>`;
     }
   },
 
   renderSeverityBadge(category, pct) {
     const cat = String(category || '').toLowerCase();
     const formattedPct = typeof pct === 'number' ? `${pct.toFixed(1)}%` : '';
+    const pick = window.i18n ? window.i18n.pick : (m => m.en);
     if (cat === 'low') {
-      return `<span class="badge badge-success">Low Severity (${formattedPct})</span>`;
+      const label = pick({ en: 'Low Severity', hi: 'हल्की गंभीरता', hl: 'Kam Gambhirta' });
+      return `<span class="badge badge-success">${label} (${formattedPct})</span>`;
     } else if (cat === 'moderate') {
-      return `<span class="badge badge-warning">Moderate Severity (${formattedPct})</span>`;
+      const label = pick({ en: 'Moderate Severity', hi: 'मध्यम गंभीरता', hl: 'Moderate Gambhirta' });
+      return `<span class="badge badge-warning">${label} (${formattedPct})</span>`;
     } else if (cat === 'high') {
-      return `<span class="badge badge-danger">High Severity (${formattedPct})</span>`;
+      const label = pick({ en: 'High Severity', hi: 'उच्च गंभीरता', hl: 'High Gambhirta' });
+      return `<span class="badge badge-danger">${label} (${formattedPct})</span>`;
     } else {
-      return `<span class="badge badge-info">Healthy Crop</span>`;
+      const label = pick({ en: 'Healthy Crop', hi: 'स्वस्थ फसल', hl: 'Swasth Fasal' });
+      return `<span class="badge badge-info">${label}</span>`;
     }
   },
 
@@ -163,9 +173,14 @@ const ui = {
     if (!listContainer) return;
 
     if (!this.notificationsCache || this.notificationsCache.length === 0) {
+      const emptyNotif = window.i18n ? window.i18n.pick({
+        en: 'No notifications at this time',
+        hi: 'इस समय कोई सूचना नहीं है',
+        hl: 'Abhi koi notification nahi hai'
+      }) : 'No notifications at this time';
       listContainer.innerHTML = `
         <div style="text-align: center; padding: 1.5rem 0.5rem; color: var(--text-muted); font-size: 0.85rem;">
-          🔔 No notifications at this time
+          🔔 ${emptyNotif}
         </div>
       `;
       return;
@@ -231,7 +246,16 @@ const ui = {
       this.notificationsCache.forEach(n => n.isRead = true);
       this.updateNotificationBadge();
       this.renderNotificationList();
-      this.showToast('All notifications marked as read', 'success');
+      this.showToast(
+        window.i18n
+          ? window.i18n.pick({
+              en: 'All notifications marked as read',
+              hi: 'सभी सूचनाओं को पढ़ा हुआ चिह्नित किया गया',
+              hl: 'Saari notifications read mark ho gayi hain'
+            })
+          : 'All notifications marked as read',
+        'success'
+      );
     } catch (err) {
       this.showToast(err.message, 'error');
     }
@@ -244,220 +268,6 @@ function toggleMobileMenu() {
     menu.classList.toggle('mobile-open');
   }
 }
-
-// Shared English/Hindi/Hinglish language control for every frontend page.
-const annadataLanguage = {
-  current: localStorage.getItem('annadata-language') || 'hinglish',
-  translations: {
-    'Home': 'होम',
-    'Home / होम': 'होम',
-    'Welcome to AnnadataAI': 'अन्नदाता एआई में आपका स्वागत है',
-    'Crop Health': 'फसल स्वास्थ्य',
-    'Crop Name': 'फसल का नाम',
-    'Crop Type': 'फसल का प्रकार',
-    'Plot Name': 'खेत का नाम',
-    'Area': 'क्षेत्र',
-    'State': 'राज्य',
-    'District': 'जिला',
-    'Village': 'गांव',
-    'Disease': 'रोग',
-    'Severity': 'गंभीरता',
-    'Confidence': 'विश्वसनीयता',
-    'Diagnosis': 'निदान',
-    'Treatment': 'उपचार',
-    'Recovery': 'सुधार',
-    'History': 'इतिहास',
-    'Recommendations': 'सुझाव',
-    'Weather': 'मौसम',
-    'Temperature': 'तापमान',
-    'Humidity': 'नमी',
-    'Rainfall': 'वर्षा',
-    'Expert': 'विशेषज्ञ',
-    'Expert Review': 'विशेषज्ञ समीक्षा',
-    'Request Expert': 'विशेषज्ञ से सलाह लें',
-    'Upload Image': 'चित्र अपलोड करें',
-    'Choose File': 'फाइल चुनें',
-    'Analyze': 'विश्लेषण करें',
-    'Success': 'सफल',
-    'Failed': 'असफल',
-    'Pending': 'लंबित',
-    'Completed': 'पूर्ण',
-    'No data available': 'कोई डेटा उपलब्ध नहीं है',
-    'Please wait': 'कृपया प्रतीक्षा करें',
-    'Something went wrong': 'कुछ गलत हो गया',
-    'Try Again': 'फिर प्रयास करें',
-    'Dashboard': 'डैशबोर्ड',
-    'Dashboard / डैशबोर्ड': 'डैशबोर्ड',
-    'Scan': 'जांच',
-    'Scan Leaf': 'पत्ता जांचें',
-    'Scan Leaf / फोटो जांचें': 'पत्ता जांचें',
-    'Scan Crop / जांच करें': 'फसल जांचें',
-    'History': 'इतिहास',
-    'History / इतिहास': 'इतिहास',
-    'Agri Hub': 'कृषि केंद्र',
-    'Agri Hub / उपचार': 'कृषि केंद्र',
-    'Disease Atlas': 'रोग सूची',
-    'Kisan Sahayak': 'किसान सहायक',
-    'Kisan Sahayak 🤖': 'किसान सहायक 🤖',
-    'Sahayak': 'सहायक',
-    'Login': 'लॉगिन',
-    'Login / लॉगिन': 'लॉगिन',
-    'Register': 'पंजीकरण',
-    'Register / पंजीकरण': 'पंजीकरण',
-    'Logout': 'लॉगआउट',
-    'Welcome,': 'स्वागत है,',
-    'Notifications': 'सूचनाएं',
-    'Notifications / सूचनाएं': 'सूचनाएं',
-    'Mark all read': 'सभी पढ़ी गई',
-    'Loading...': 'लोड हो रहा है...',
-    'Add Crop Plot / नया खेत': 'नया खेत जोड़ें',
-    'Scan New Leaf / फोटो जांचें': 'नई पत्ती जांचें',
-    'AI Crop Disease Scanner': 'एआई फसल रोग स्कैनर',
-    'Roggrast patte ka spasht photo upload kare': 'रोगग्रस्त पत्ते का स्पष्ट फोटो अपलोड करें',
-    'Instant diagnosis in seconds': 'कुछ सेकंड में तुरंत निदान',
-    'Select Affected Plot / प्रभावित खेत चुनें': 'प्रभावित खेत चुनें',
-    'Loading your registered plots...': 'आपके पंजीकृत खेत लोड हो रहे हैं...',
-    'Leaf Photograph / पत्ते का फोटो': 'पत्ते का फोटो',
-    'Click to Capture or Select Leaf Photo': 'फोटो खींचने या पत्ती का फोटो चुनने पर क्लिक करें',
-    'Take Photo With Camera': 'कैमरे से फोटो लें',
-    'Choose from Gallery': 'गैलरी से चुनें',
-    'Farmer Observations / आपकी टिप्पणियां (Optional)': 'किसान टिप्पणियां (वैकल्पिक)',
-    'Analyze Leaf With AI / एआई जांच शुरू करें': 'एआई से पत्ती का विश्लेषण करें',
-    'Uploading & analyzing leaf...': 'पत्ती अपलोड और जांच हो रही है...',
-    'No notifications at this time': 'इस समय कोई सूचना नहीं है',
-    'All notifications marked as read': 'सभी सूचनाओं को पढ़ा हुआ चिह्नित किया गया',
-    'Processing request... कृपया प्रतीक्षा करें...': 'अनुरोध संसाधित हो रहा है... कृपया प्रतीक्षा करें...',
-    'Password': 'पासवर्ड',
-    'Email': 'ईमेल',
-    'Phone Number': 'मोबाइल नंबर',
-    'Full Name': 'पूरा नाम',
-    'Submit': 'जमा करें',
-    'Save': 'सेव करें',
-    'Cancel': 'रद्द करें',
-    'Next': 'आगे',
-    'Back': 'पीछे',
-    'Search': 'खोजें',
-    'Status': 'स्थिति',
-    'Details': 'विवरण',
-    'Close': 'बंद करें',
-    'Refresh': 'रीफ्रेश करें',
-    'View': 'देखें',
-    'Edit': 'संपादित करें',
-    'Delete': 'हटाएं',
-    'Retry': 'दोबारा प्रयास करें',
-    'English': 'English',
-    'हिन्दी': 'हिन्दी'
-  },
-  originalText: new WeakMap(),
-  originalPlaceholder: new WeakMap(),
-
-  containsDevanagari(text) {
-    return /[\u0900-\u097F]/.test(text);
-  },
-
-  mixedTextForMode(original) {
-    if (this.current === 'hinglish') return original;
-
-    const separators = [' / ', ' • ', ' — ', ' - '];
-    let parts = [original];
-
-    for (const separator of separators) {
-      if (original.includes(separator)) {
-        parts = original.split(separator);
-        break;
-      }
-    }
-
-    if (parts.length > 1) {
-      if (this.current === 'en') {
-        const englishPart = parts.find(part => !this.containsDevanagari(part));
-        return englishPart ? englishPart.trim() : '';
-      }
-      const hindiPart = parts.find(part => this.containsDevanagari(part));
-      return hindiPart ? hindiPart.trim() : '';
-    }
-
-    const trimmed = original.trim();
-    if (this.current === 'en') {
-      if (this.containsDevanagari(trimmed)) return '';
-      return trimmed;
-    }
-
-    if (this.translations[trimmed]) return this.translations[trimmed];
-    if (this.containsDevanagari(trimmed)) return trimmed;
-    return trimmed;
-  },
-
-  translatePage() {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (!this.originalText.has(node)) this.originalText.set(node, node.nodeValue);
-      const original = this.originalText.get(node);
-      node.nodeValue = this.mixedTextForMode(original);
-    }
-
-    document.querySelectorAll('[placeholder]').forEach(element => {
-      if (!this.originalPlaceholder.has(element)) {
-        this.originalPlaceholder.set(element, element.getAttribute('placeholder'));
-      }
-      const original = this.originalPlaceholder.get(element);
-      element.setAttribute('placeholder', this.mixedTextForMode(original));
-    });
-    document.documentElement.lang = this.current === 'hi' ? 'hi' : this.current === 'hinglish' ? 'hi-IN' : 'en';
-  },
-
-  setLanguage(language) {
-    this.current = language;
-    localStorage.setItem('annadata-language', language);
-    document.querySelectorAll('.language-option').forEach(button => {
-      button.classList.toggle('active', button.dataset.language === language);
-      button.setAttribute('aria-pressed', button.dataset.language === language ? 'true' : 'false');
-    });
-    this.translatePage();
-  },
-
-  injectControl() {
-    const navContainer = document.querySelector('.nav-container');
-    if (!navContainer || document.getElementById('language-switcher')) return;
-
-    const switcher = document.createElement('div');
-    switcher.id = 'language-switcher';
-    switcher.className = 'language-switcher';
-    switcher.setAttribute('aria-label', 'Choose website language');
-    switcher.innerHTML = `
-      <button type="button" class="language-option" data-language="en" aria-label="View in English">EN</button>
-      <button type="button" class="language-option" data-language="hi" aria-label="हिन्दी में देखें">हिंदी</button>
-      <button type="button" class="language-option" data-language="hinglish" aria-label="View in Hinglish">Hinglish</button>
-    `;
-
-    const menuToggle = navContainer.querySelector('.menu-toggle');
-    navContainer.insertBefore(switcher, menuToggle || null);
-    switcher.querySelectorAll('.language-option').forEach(button => {
-      button.addEventListener('click', () => this.setLanguage(button.dataset.language));
-    });
-  }
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-  annadataLanguage.injectControl();
-  annadataLanguage.setLanguage(annadataLanguage.current);
-
-  const languageObserver = new MutationObserver(() => {
-    languageObserver.disconnect();
-    annadataLanguage.translatePage();
-    languageObserver.observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true
-    });
-  });
-  languageObserver.observe(document.body, {
-    childList: true,
-    subtree: true,
-    characterData: true
-  });
-});
 
 window.toggleMobileMenu = toggleMobileMenu;
 window.ui = ui;

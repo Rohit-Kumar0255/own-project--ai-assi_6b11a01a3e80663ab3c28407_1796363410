@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diagnosis Report | रोग निदान रिपोर्ट — AnnadataAI</title>
+  <title data-i18n="title_diagnosis">Diagnosis Report — AnnadataAI</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -15,18 +15,24 @@
       <a href="index.html" class="brand-logo">
         <div class="brand-icon">🌱</div>
         <div>
-          <span>AnnadataAI</span>
-          <span class="brand-subtitle">रोग निदान रिपोर्ट • Diagnostic Report</span>
+          <span data-i18n="brand_name">AnnadataAI</span>
+          <span class="brand-subtitle" data-i18n="brand_subtitle_diag">Rog Nidaan Report</span>
         </div>
       </a>
 
       <ul class="nav-menu">
-        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
-        <li><a href="upload.html" class="nav-link">Scan Again / नया स्कैन</a></li>
-        <li><a href="history.html" class="nav-link">History / इतिहास</a></li>
-        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
-        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+        <li><a href="dashboard.html" class="nav-link"><span data-i18n="nav_dashboard">Dashboard</span></a></li>
+        <li><a href="upload.html" class="nav-link"><span data-i18n="nav_scan">Fasal Scan</span></a></li>
+        <li><a href="history.html" class="nav-link"><span data-i18n="nav_history">History</span></a></li>
+        <li><a href="treatment.html" class="nav-link"><span data-i18n="nav_agri_hub">Krishi Hub</span></a></li>
+        <li><a href="chatbot.html" class="nav-link"><span data-i18n="nav_chatbot">Kisan Sahayak 🤖</span></a></li>
       </ul>
+
+      <div class="lang-switcher" id="lang-switcher-bar" aria-label="Language switcher">
+        <button type="button" class="ls-btn" id="ls-en" onclick="applyLanguage('en')" title="English">EN</button>
+        <button type="button" class="ls-btn" id="ls-hi" onclick="applyLanguage('hi')" title="हिंदी">हिंदी</button>
+        <button type="button" class="ls-btn" id="ls-hl" onclick="applyLanguage('hl')" title="Hinglish">Hinglish</button>
+      </div>
 
       <div id="nav-auth-section"></div>
       <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
@@ -38,8 +44,8 @@
     <!-- Loading placeholder -->
     <div id="loading-state" style="text-align: center; padding: 4rem 0;">
       <div class="spinner spinner-primary" style="width: 52px; height: 52px; margin: 0 auto 1rem;"></div>
-      <h2 style="color: var(--primary-dark);">Loading AI Diagnostic Report...</h2>
-      <p style="color: var(--text-muted);">कृपया प्रतीक्षा करें, रिपोर्ट लोड हो रही है...</p>
+      <h2 style="color: var(--primary-dark);" data-i18n="diag_loading_title">AI Diagnosis Report Load Ho Rahi Hai...</h2>
+      <p style="color: var(--text-muted);" data-i18n="diag_loading_sub">Kripya intezaar karein, report taiyar ho rahi hai...</p>
     </div>
 
     <!-- Main Diagnostic Report Container -->
@@ -57,31 +63,29 @@
             <h1 id="disease-title" style="font-size: 2.25rem; color: var(--primary-dark); font-weight: 800; line-height: 1.2;">
               Disease Name
             </h1>
-            <h2 id="disease-subtitle" style="font-size: 1.2rem; color: var(--primary); font-weight: 600; margin-top: 0.25rem;">
-              रोग का स्थानीय नाम
+            <h2 id="disease-subtitle" style="font-size: 1.2rem; color: var(--primary); font-weight: 600; margin-top: 0.25rem;" data-i18n="diag_local_name_ph">
+              Fasal Rog ki Jaankari
             </h2>
             <div id="plot-meta" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">
-              Field Plot • Sowing Date • Scan Timestamp
+              Field Plot • Timestamp
             </div>
           </div>
 
           <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
             <a id="recovery-btn" href="#" class="btn btn-primary">
               <span>📈</span>
-              <span>Track Recovery / सुधार ट्रैक करें</span>
+              <span data-i18n="diag_track_recovery">Recovery Track Karein</span>
             </a>
             <button id="expert-review-btn" onclick="requestHumanReview()" class="btn btn-secondary">
               <span>👨‍🌾</span>
-              <span>Request Expert Agronomist Review</span>
+              <span data-i18n="diag_req_expert">Krishi Expert ki Salah Lein</span>
             </button>
           </div>
         </div>
       </div>
 
       <!-- Expert Review & Escalation Dossier Card -->
-      <div id="expert-escalation-card" style="display: none; margin-bottom: 1.5rem;">
-        <!-- Populated dynamically based on expert review status -->
-      </div>
+      <div id="expert-escalation-card" style="display: none; margin-bottom: 1.5rem;"></div>
 
       <!-- Two-Column Image & Severity Analysis Grid -->
       <div class="grid grid-2" style="margin-bottom: 1.5rem;">
@@ -89,7 +93,7 @@
         <!-- Leaf Photo View -->
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">📷 Scanned Leaf Photograph</h3>
+            <h3 class="card-title" data-i18n="diag_photo_title">📷 Scan Kiya Gaya Patta</h3>
             <span id="scan-date" style="font-size: 0.85rem; color: var(--text-muted);"></span>
           </div>
 
@@ -98,35 +102,35 @@
           </div>
 
           <div style="margin-top: 1rem; padding: 0.75rem; background: var(--bg-subtle); border-radius: var(--radius-md); font-size: 0.85rem; color: var(--text-muted);">
-            <strong>Farmer Note:</strong> <span id="farmer-notes-text">None provided.</span>
+            <strong data-i18n="diag_farmer_note_lbl">Kisan Note:</strong> <span id="farmer-notes-text">-</span>
           </div>
         </div>
 
         <!-- Severity & Confidence Breakdown -->
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">📊 Severity & Confidence Analysis</h3>
-            <span class="badge badge-success">Computer Vision Module</span>
+            <h3 class="card-title" data-i18n="diag_sev_title">📊 Gambhirta aur Confidence Analysis</h3>
+            <span class="badge badge-success" data-i18n="diag_cv_badge">Computer Vision Module</span>
           </div>
 
           <!-- Affected Leaf Area Meter -->
           <div style="margin-bottom: 1.5rem; padding: 1.25rem; background: var(--primary-surface); border-radius: var(--radius-md);">
             <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 0.5rem;">
-              <span style="font-weight: 700; color: var(--primary-dark);">Infected Leaf Area (रोगग्रस्त क्षेत्रफल)</span>
+              <span style="font-weight: 700; color: var(--primary-dark);" data-i18n="diag_infected_area">Kharab / Infected Patta Area</span>
               <span id="severity-pct" style="font-size: 1.75rem; font-weight: 800; color: var(--danger);">0%</span>
             </div>
             <div style="width: 100%; height: 12px; background: rgba(0,0,0,0.1); border-radius: var(--radius-full); overflow: hidden;">
               <div id="severity-bar" style="width: 0%; height: 100%; background: var(--danger); transition: width 0.5s ease;"></div>
             </div>
-            <div id="severity-desc" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
-              Calculated via Excess Green (ExG) and Lab color-space necrosis segmentation.
+            <div id="severity-desc" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="diag_sev_desc">
+              Excess Green (ExG) aur Lab color segmentation technology se calculate kiya gaya.
             </div>
           </div>
 
           <!-- Confidence Breakdown -->
           <div style="margin-bottom: 1.25rem;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.95rem;">
-              <span style="font-weight: 600;">Neural Prediction Confidence:</span>
+              <span style="font-weight: 600;" data-i18n="diag_conf_lbl">AI Prediction Confidence:</span>
               <strong id="confidence-pct">0%</strong>
             </div>
             <div style="width: 100%; height: 8px; background: var(--bg-subtle); border-radius: var(--radius-full); overflow: hidden;">
@@ -136,12 +140,10 @@
 
           <!-- Class Probabilities Table -->
           <div>
-            <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;">
-              Candidate Pathogen Probabilities
+            <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;" data-i18n="diag_probs_title">
+              Baki Bimariyon ki Sambhavna
             </h4>
-            <div id="probabilities-list" style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem;">
-              <!-- Populated by JS -->
-            </div>
+            <div id="probabilities-list" style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem;"></div>
           </div>
         </div>
       </div>
@@ -150,11 +152,11 @@
       <div class="card" style="border-left: 6px solid var(--primary); margin-bottom: 1.5rem;">
         <div class="card-header">
           <div>
-            <h3 class="card-title" style="color: var(--primary-dark);">
-              🌿 Verified ICAR Treatment Protocols / प्रमाणित उपचार विधि
+            <h3 class="card-title" style="color: var(--primary-dark);" data-i18n="diag_icar_title">
+              🌿 Verified ICAR Treatment Protocols
             </h3>
-            <div style="font-size: 0.85rem; color: var(--text-muted);">
-              Scientific Integrated Pest & Disease Management (IPM) guidelines
+            <div style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="diag_icar_sub">
+              Scientific Integrated Pest &amp; Disease Management (IPM) guidelines
             </div>
           </div>
           <span class="badge badge-success">ICAR-IIHR Bulletin</span>
@@ -165,16 +167,16 @@
           <div style="padding: 1.25rem; background: var(--primary-surface); border-radius: var(--radius-md); border: 1px solid var(--primary-lighter);">
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
               <span style="font-size: 1.5rem;">🍃</span>
-              <h4 style="color: var(--primary-dark); font-weight: 700;">Organic & Biological Control (जैविक उपचार)</h4>
+              <h4 style="color: var(--primary-dark); font-weight: 700;" data-i18n="diag_org_title">Jaivik / Organic Upchaar</h4>
             </div>
             <div style="font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <strong>Formulation:</strong> <span id="organic-formulation">Loading...</span>
+              <strong data-i18n="diag_formulation_lbl">Formulation:</strong> <span id="organic-formulation">Loading...</span>
             </div>
             <div style="font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <strong>Dosage (मात्रा):</strong> <span id="organic-dosage">Loading...</span>
+              <strong data-i18n="diag_dosage_lbl">Matra (Dosage):</strong> <span id="organic-dosage">Loading...</span>
             </div>
             <div style="font-size: 0.9rem; color: var(--text-muted);">
-              <strong>Application:</strong> <span id="organic-method">Foliar spray in early morning</span>
+              <strong data-i18n="diag_app_lbl">Chhidkav Tarika:</strong> <span id="organic-method">Foliar spray in early morning</span>
             </div>
           </div>
 
@@ -182,16 +184,16 @@
           <div style="padding: 1.25rem; background: var(--bg-subtle); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
               <span style="font-size: 1.5rem;">🧪</span>
-              <h4 style="color: var(--text-main); font-weight: 700;">Chemical Control (रासायनिक उपचार)</h4>
+              <h4 style="color: var(--text-main); font-weight: 700;" data-i18n="diag_chem_title">Chemical Upchaar</h4>
             </div>
             <div style="font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <strong>Chemical Name:</strong> <span id="chemical-name" style="color: var(--primary-dark); font-weight: 600;">Loading...</span>
+              <strong data-i18n="diag_chem_name_lbl">Dawa ka Naam:</strong> <span id="chemical-name" style="color: var(--primary-dark); font-weight: 600;">Loading...</span>
             </div>
             <div style="font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <strong>Dosage (मात्रा):</strong> <span id="chemical-dosage">Loading...</span>
+              <strong data-i18n="diag_dosage_lbl">Matra (Dosage):</strong> <span id="chemical-dosage">Loading...</span>
             </div>
             <div style="font-size: 0.9rem; color: var(--text-muted);">
-              <strong>Brands:</strong> <span id="chemical-brands">Standard commercial brands</span> • Spray Interval: <span id="spray-interval">10 days</span>
+              <strong data-i18n="diag_brands_lbl">Brands:</strong> <span id="chemical-brands">Standard brands</span> • <span data-i18n="diag_interval_lbl">Spray Interval:</span> <span id="spray-interval">10 days</span>
             </div>
           </div>
         </div>
@@ -201,40 +203,39 @@
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
             <div style="display: flex; align-items: center; gap: 0.5rem; color: #92400e; font-weight: 700;">
               <span>⏳</span>
-              <span>Pre-Harvest Waiting Interval (PHI): <strong id="withdrawal-days">7</strong> Days</span>
+              <span data-i18n-html="diag_phi_html">Todai se Pehle Intezaar Samay (PHI): <strong id="withdrawal-days">7</strong> Din</span>
             </div>
-            <div style="font-size: 0.85rem; color: #78350f;">
-              Do not harvest tomato fruit for market until withdrawal period expires.
+            <div style="font-size: 0.85rem; color: #78350f;" data-i18n="diag_phi_sub">
+              Waiting period poora hone se pehle bazaar ke liye tamatar na todein.
             </div>
           </div>
-          <div id="safety-notes" style="font-size: 0.85rem; color: #92400e; margin-top: 0.5rem;">
-            • Wear mask and rubber gloves during spray application. Avoid spraying against wind direction.
+          <div id="safety-notes" style="font-size: 0.85rem; color: #92400e; margin-top: 0.5rem;" data-i18n="diag_safety_note">
+            • Spray karte samay mask aur gloves pehnein. Hawa ke ulte disha mein spray na karein.
           </div>
         </div>
       </div>
 
       <!-- Cultural Practices & Symptoms Details Card -->
       <div class="card">
-        <h3 class="card-title" style="margin-bottom: 1rem;">
-          🌾 Cultural Practices & Disease Prevention / बचाव के उपाय
+        <h3 class="card-title" style="margin-bottom: 1rem;" data-i18n="diag_cultural_title">
+          🌾 Bachav ke Upay aur Kheti Management
         </h3>
-        <ul id="cultural-practices-list" style="padding-left: 1.25rem; font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-main);">
-          <!-- Populated by JS -->
-        </ul>
+        <ul id="cultural-practices-list" style="padding-left: 1.25rem; font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-main);"></ul>
       </div>
 
     </div>
   </main>
 
   <nav class="mobile-bottom-nav">
-    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
-    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
-    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
-    <a href="history.html" class="bottom-nav-item"><span class="icon">📜</span><span>History</span></a>
-    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span data-i18n="mnav_home">Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span data-i18n="mnav_dashboard">Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span data-i18n="mnav_scan">Scan</span></a>
+    <a href="history.html" class="bottom-nav-item"><span class="icon">📜</span><span data-i18n="mnav_history">History</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span data-i18n="mnav_sahayak">Sahayak</span></a>
   </nav>
 
   <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/chatbot.js"></script>
@@ -251,213 +252,243 @@
     }
 
     let currentDiagnosis = null;
+    let currentTreatment = null;
+
+    function getDiseaseLocalized(diseaseRaw) {
+      if (diseaseRaw.includes('bacterial_spot')) {
+        return {
+          en: { title: 'Bacterial Leaf Spot', sub: 'Xanthomonas bacterial infection' },
+          hi: { title: 'जीवाणु धब्बा रोग', sub: 'बैक्टीरियल लीफ स्पॉट (Xanthomonas)' },
+          hl: { title: 'Bacterial Spot', sub: 'Jivanu Dhabba Rog (Xanthomonas)' }
+        };
+      }
+      if (diseaseRaw.includes('early_blight')) {
+        return {
+          en: { title: 'Early Blight', sub: 'Alternaria solani foliar infection' },
+          hi: { title: 'अगेती झुलसा रोग', sub: 'अल्टरनेरिया सोलानी फफूंद संक्रमण' },
+          hl: { title: 'Early Blight', sub: 'Ageti Jhulsa Rog (Alternaria solani)' }
+        };
+      }
+      if (diseaseRaw.includes('late_blight')) {
+        return {
+          en: { title: 'Late Blight', sub: 'Phytophthora infestans oomycete blight' },
+          hi: { title: 'पछेती झुलसा रोग', sub: 'फाइटोफ्थोरा इन्फेस्टन्स गंभीर संक्रमण' },
+          hl: { title: 'Late Blight', sub: 'Pacheti Jhulsa Rog (Phytophthora)' }
+        };
+      }
+      if (diseaseRaw.includes('healthy')) {
+        return {
+          en: { title: 'Healthy Crop', sub: 'No active pathogen detected' },
+          hi: { title: 'स्वस्थ फसल', sub: 'कोई सक्रिय रोग नहीं पाया गया' },
+          hl: { title: 'Healthy Crop', sub: 'Swasth Fasal (Koi rog nahi)' }
+        };
+      }
+      return {
+        en: { title: diseaseRaw.replace('Tomato___', '').replace(/_/g, ' '), sub: 'Tomato Crop Diagnosis' },
+        hi: { title: diseaseRaw.replace('Tomato___', '').replace(/_/g, ' '), sub: 'टमाटर फसल रोग निदान' },
+        hl: { title: diseaseRaw.replace('Tomato___', '').replace(/_/g, ' '), sub: 'Tamatar Fasal Rog Nidaan' }
+      };
+    }
+
+    function renderDiagnosisView() {
+      if (!currentDiagnosis) return;
+      const lang = i18n.lang();
+      const diseaseRaw = currentDiagnosis.diseaseName;
+      const localized = getDiseaseLocalized(diseaseRaw)[lang];
+
+      document.getElementById('disease-title').textContent = localized.title;
+      document.getElementById('disease-subtitle').textContent = localized.sub;
+
+      const plotName = currentDiagnosis.cropRecordId ? currentDiagnosis.cropRecordId.plotName : i18n.pick({ en: 'General Plot', hi: 'सामान्य खेत', hl: 'General Plot' });
+      const plotLbl = i18n.pick({ en: 'Plot', hi: 'खेत', hl: 'Khet' });
+      const scanLbl = i18n.pick({ en: 'Scanned', hi: 'जांच तिथि', hl: 'Scan Date' });
+      document.getElementById('plot-meta').textContent = `${plotLbl}: ${plotName} • ${scanLbl}: ${ui.formatDate(currentDiagnosis.createdAt)}`;
+      document.getElementById('scan-date').textContent = ui.formatDate(currentDiagnosis.createdAt);
+
+      document.getElementById('badge-confidence').innerHTML = ui.renderConfidenceBadge(currentDiagnosis.confidenceTier, currentDiagnosis.confidenceScore);
+      document.getElementById('badge-severity').innerHTML = ui.renderSeverityBadge(currentDiagnosis.severityAssessment.severityCategory, currentDiagnosis.severityAssessment.severityPercentage);
+      document.getElementById('badge-status').textContent = currentDiagnosis.diagnosticStatus;
+
+      let imgUrl = currentDiagnosis.imagePath;
+      if (imgUrl.includes('uploads')) {
+        const filename = imgUrl.split(/uploads[\\\/]/).pop();
+        imgUrl = `/uploads/${filename}`;
+      }
+      document.getElementById('leaf-image').src = imgUrl;
+      document.getElementById('farmer-notes-text').textContent = currentDiagnosis.farmerNotes || i18n.pick({ en: 'None provided.', hi: 'कोई टिप्पणी दर्ज नहीं है।', hl: 'Koi note nahi diya gaya.' });
+
+      const sevPct = currentDiagnosis.severityAssessment.severityPercentage || 0;
+      document.getElementById('severity-pct').textContent = `${sevPct.toFixed(1)}%`;
+      document.getElementById('severity-bar').style.width = `${Math.min(100, Math.max(0, sevPct))}%`;
+
+      const confPct = ((currentDiagnosis.confidenceScore || 0) * 100).toFixed(1);
+      document.getElementById('confidence-pct').textContent = `${confPct}%`;
+      document.getElementById('confidence-bar').style.width = `${confPct}%`;
+
+      const probContainer = document.getElementById('probabilities-list');
+      if (currentDiagnosis.classProbabilities) {
+        const probs = currentDiagnosis.classProbabilities;
+        probContainer.innerHTML = Object.entries(probs).map(([cls, val]) => `
+          <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px dashed var(--border-color);">
+            <span>${cls.replace('Tomato___', '').replace(/_/g, ' ')}</span>
+            <strong>${(val * 100).toFixed(1)}%</strong>
+          </div>
+        `).join('');
+      }
+
+      if (currentTreatment) {
+        document.getElementById('organic-formulation').textContent = currentTreatment.organicRemedy.formulation || 'Bio-protectant';
+        document.getElementById('organic-dosage').textContent = currentTreatment.organicRemedy.dosage || '5g/L';
+        document.getElementById('organic-method').textContent = currentTreatment.organicRemedy.applicationMethod || 'Foliar spray';
+
+        document.getElementById('chemical-name').textContent = currentTreatment.chemicalRemedy.chemicalName || 'Standard fungicide';
+        document.getElementById('chemical-dosage').textContent = currentTreatment.chemicalRemedy.dosage || '2.5g/L';
+        document.getElementById('chemical-brands').textContent = (currentTreatment.chemicalRemedy.brandNames || []).join(', ') || 'Blitox, Dithane';
+        document.getElementById('spray-interval').textContent = `${currentTreatment.chemicalRemedy.sprayIntervalDays || 10} ${i18n.pick({ en: 'days', hi: 'दिन', hl: 'din' })}`;
+
+        const wdEl = document.getElementById('withdrawal-days');
+        if (wdEl) wdEl.textContent = currentTreatment.withdrawalDays || 7;
+
+        const cpList = document.getElementById('cultural-practices-list');
+        cpList.innerHTML = (currentTreatment.culturalPractices || []).map(p => `<li>${ui.escapeHtml(p)}</li>`).join('') || '<li>Avoid overhead sprinkler irrigation; maintain clean cultivation.</li>';
+      }
+
+      document.getElementById('recovery-btn').href = `recovery.html?diagnosisId=${currentDiagnosis._id}`;
+
+      const expCard = document.getElementById('expert-escalation-card');
+      const expReview = currentDiagnosis.expertReviewId;
+      if (currentDiagnosis.expertReviewRequested && expReview) {
+        expCard.style.display = 'block';
+        const status = expReview.status || 'pending';
+        const expertName = expReview.assignedExpertId ? expReview.assignedExpertId.name : i18n.pick({ en: 'Senior Agronomist', hi: 'वरिष्ठ कृषि विशेषज्ञ', hl: 'Senior Krishi Expert' });
+
+        if (status === 'info_requested') {
+          expCard.innerHTML = `
+            <div class="card" style="border-left: 6px solid var(--warning); background: #fffbeb; padding: 1.25rem;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+                <div>
+                  <span class="badge badge-warning">${i18n.pick({ en: 'Action Required', hi: 'जानकारी आवश्यक', hl: 'Action Zaroori' })}</span>
+                  <h3 style="color: #92400e; font-size: 1.25rem; font-weight: 800; margin-top: 0.25rem;">
+                    👨‍🔬 ${i18n.pick({ en: 'Agronomist Requested More Information & Photographs', hi: 'कृषि विशेषज्ञ ने अधिक जानकारी और फोटो मांगे हैं', hl: 'Krishi Expert ne aur jaankari aur photo mange hain' })}
+                  </h3>
+                </div>
+                <span style="font-size: 0.8rem; color: #78350f;">${ui.formatDate(expReview.infoRequestedAt || expReview.updatedAt)}</span>
+              </div>
+
+              <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid #fde68a; padding: 0.85rem 1rem; border-radius: var(--radius-md); color: #78350f; font-size: 0.95rem; margin-bottom: 1rem;">
+                <strong>${i18n.pick({ en: 'Agronomist Note', hi: 'विशेषज्ञ टिप्पणी', hl: 'Expert Note' })} (${expertName}):</strong>
+                <p style="margin-top: 0.25rem; white-space: pre-wrap;">${ui.escapeHtml(expReview.infoRequestedNotes || 'Please upload a clearer photograph or answer field inquiries.')}</p>
+              </div>
+
+              <form id="farmer-response-form" onsubmit="submitFarmerResponse(event, '${expReview._id}')">
+                <div class="form-group">
+                  <label class="form-label" style="color: #78350f; font-weight: 700;">
+                    ${i18n.pick({ en: 'Your Clarification *', hi: 'आपका उत्तर *', hl: 'Aapka Jawab *' })}
+                  </label>
+                  <textarea id="farmer-response-text" class="form-control" rows="3" placeholder="${i18n.pick({ en: 'Describe symptoms, recent sprays, or field observations...', hi: 'लक्षण, हाल के छिड़काव या खेत की स्थिति लिखें...', hl: 'Symptoms, pichla spray ya khet ki sthiti batayein...' })}" required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" style="color: #78350f; font-weight: 700;">
+                    ${i18n.pick({ en: 'Attach Follow-Up Leaf/Field Photograph (Optional)', hi: 'पत्ते या खेत की अतिरिक्त फोटो जोड़ें (वैकल्पिक)', hl: 'Extra Patte ya Khet ki Photo Lagayein (Optional)' })}
+                  </label>
+                  <input type="file" id="farmer-response-file" class="form-control" accept="image/jpeg,image/png,image/webp">
+                </div>
+
+                <button type="submit" id="farmer-response-btn" class="btn btn-warning btn-lg" style="margin-top: 0.5rem;">
+                  ${i18n.pick({ en: 'Submit Response to Agronomist 📨', hi: 'विशेषज्ञ को उत्तर भेजें 📨', hl: 'Expert ko Jawab Bhejein 📨' })}
+                </button>
+              </form>
+            </div>
+          `;
+        } else if (status === 'completed') {
+          const cleanDiag = expReview.expertDiagnosis ? expReview.expertDiagnosis.replace('Tomato___', '').replace(/_/g, ' ') : 'Confirmed Pathogen';
+          expCard.innerHTML = `
+            <div class="card" style="border-left: 6px solid var(--primary); background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); padding: 1.25rem;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+                <div>
+                  <span class="badge badge-success">${i18n.pick({ en: 'Agronomist Clinical Review', hi: 'कृषि विशेषज्ञ परामर्श', hl: 'Krishi Expert Review' })}</span>
+                  <h3 style="color: var(--primary-dark); font-size: 1.35rem; font-weight: 800; margin-top: 0.25rem;">
+                    ✅ ${i18n.pick({ en: 'Official Clinical Diagnosis:', hi: 'सत्यापित विशेषज्ञ निदान:', hl: 'Verified Expert Diagnosis:' })} ${cleanDiag}
+                  </h3>
+                  <div style="font-size: 0.85rem; color: var(--text-muted);">
+                    ${i18n.pick({ en: 'Reviewed by:', hi: 'समीक्षक:', hl: 'Expert:' })} <strong>${expertName}</strong> • ${ui.formatDate(expReview.reviewedAt)}
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                  <span class="badge badge-info">${i18n.pick({ en: 'Confidence:', hi: 'विश्वास:', hl: 'Confidence:' })} ${expReview.expertConfidence || 'High'}</span>
+                  <span class="badge badge-warning">${i18n.pick({ en: 'Severity:', hi: 'गंभीरता:', hl: 'Severity:' })} ${expReview.severityCategory || 'Moderate'}</span>
+                </div>
+              </div>
+
+              <div style="background: white; border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 0.75rem;">
+                <strong style="color: var(--primary-dark);">${i18n.pick({ en: 'Clinical Notes:', hi: 'वैज्ञानिक टिप्पणी:', hl: 'Expert Notes:' })}</strong>
+                <p style="margin-top: 0.25rem; font-size: 0.95rem; color: var(--text-main); white-space: pre-wrap;">${ui.escapeHtml(expReview.expertNotes || 'Verified diagnosis based on foliar symptom morphology.')}</p>
+              </div>
+
+              ${expReview.recommendedTreatment ? `
+                <div style="background: var(--primary-surface); border: 1px solid var(--primary-lighter); padding: 1rem; border-radius: var(--radius-md);">
+                  <strong style="color: var(--primary-dark);">${i18n.pick({ en: 'Prescribed Remediation & Tank Mix:', hi: 'अनुशंसित उपचार व दवा मात्रा:', hl: 'Recommended Upchaar & Spray:' })}</strong>
+                  <p style="margin-top: 0.25rem; font-size: 0.95rem; color: var(--text-main); white-space: pre-wrap;">${ui.escapeHtml(expReview.recommendedTreatment)}</p>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        } else {
+          let statusText = i18n.pick({ en: 'Pending Agronomist Triage', hi: 'विशेषज्ञ समीक्षा लंबित', hl: 'Expert Review Pending' });
+          let desc = i18n.pick({
+            en: 'Your leaf photograph is in the expert evaluation queue. An agronomist will review symptoms shortly.',
+            hi: 'आपकी पत्ती की फोटो विशेषज्ञ समीक्षा कतार में है। कृषि वैज्ञानिक जल्द ही जांच करेंगे।',
+            hl: 'Aapki patte ki photo expert queue mein hai. Krishi expert jald hi check karenge.'
+          });
+          let badgeClass = 'badge-warning';
+
+          if (status === 'assigned') {
+            statusText = i18n.pick({ en: `Assigned to ${expertName}`, hi: `${expertName} को सौंपा गया`, hl: `${expertName} ko assign kiya` });
+            desc = i18n.pick({ en: `Case has been picked up by ${expertName}.`, hi: `${expertName} द्वारा मामले की जांच शुरू हो गई है।`, hl: `${expertName} case ki jaanch kar rahe hain.` });
+            badgeClass = 'badge-info';
+          } else if (status === 'in_review') {
+            statusText = i18n.pick({ en: 'Information Submitted — In Review', hi: 'जानकारी प्राप्त — समीक्षा जारी', hl: 'Jaankari Bhej Di — Review Chalu Hai' });
+            desc = i18n.pick({ en: 'Your follow-up details have been received.', hi: 'आपका अनुवर्ती उत्तर प्राप्त हो गया है।', hl: 'Aapka follow-up jawab expert ko mil gaya hai.' });
+            badgeClass = 'badge-info';
+          }
+
+          expCard.innerHTML = `
+            <div class="card" style="border-left: 6px solid var(--info); background: #f8fafc; padding: 1rem 1.25rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 2rem;">👨‍🌾</span>
+                <div>
+                  <span class="badge ${badgeClass}">${statusText}</span>
+                  <h4 style="color: var(--text-main); font-weight: 700; margin: 0.25rem 0 0.15rem;">
+                    ${i18n.pick({ en: 'Agricultural Expert Verification in Progress', hi: 'कृषि विशेषज्ञ सत्यापन जारी है', hl: 'Krishi Expert Verification Chalu Hai' })}
+                  </h4>
+                  <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">${desc}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (currentDiagnosis.expertReviewRequested) {
+        const expertBtn = document.getElementById('expert-review-btn');
+        expertBtn.disabled = true;
+        expertBtn.classList.remove('btn-secondary');
+        expertBtn.classList.add('btn-outline');
+        expertBtn.innerHTML = i18n.pick({ en: '✔ Expert Review Queued', hi: '✔ विशेषज्ञ समीक्षा कतारबद्ध', hl: '✔ Expert Review Queued' });
+      }
+    }
 
     async function loadDiagnosisReport() {
       try {
         const res = await api.get(`/api/diagnosis/${diagnosisId}`);
         currentDiagnosis = res.diagnosis;
-        const treatment = res.treatment;
+        currentTreatment = res.treatment;
 
         document.getElementById('loading-state').style.display = 'none';
         document.getElementById('report-content').style.display = 'block';
 
-        // Title and vernacular
-        const diseaseRaw = currentDiagnosis.diseaseName;
-        const friendlyName = diseaseRaw.replace('Tomato___', '').replace(/_/g, ' ');
-        document.getElementById('disease-title').textContent = friendlyName;
-
-        let localName = 'टमाटर फसल रोग';
-        if (diseaseRaw.includes('bacterial_spot')) localName = 'Bacterial Spot / जीवाणु धब्बा रोग';
-        if (diseaseRaw.includes('early_blight')) localName = 'Early Blight / अगेती झुलसा रोग';
-        if (diseaseRaw.includes('late_blight')) localName = 'Late Blight / पछेती झुलसा रोग';
-        if (diseaseRaw.includes('healthy')) localName = 'Healthy Crop / स्वस्थ फसल (कोई रोग नहीं)';
-        document.getElementById('disease-subtitle').textContent = localName;
-
-        // Meta
-        const plotName = currentDiagnosis.cropRecordId ? currentDiagnosis.cropRecordId.plotName : 'General Plot';
-        document.getElementById('plot-meta').textContent = `Plot: ${plotName} • Scanned: ${ui.formatDate(currentDiagnosis.createdAt)}`;
-        document.getElementById('scan-date').textContent = ui.formatDate(currentDiagnosis.createdAt);
-
-        // Badges
-        document.getElementById('badge-confidence').innerHTML = ui.renderConfidenceBadge(currentDiagnosis.confidenceTier, currentDiagnosis.confidenceScore);
-        document.getElementById('badge-severity').innerHTML = ui.renderSeverityBadge(currentDiagnosis.severityAssessment.severityCategory, currentDiagnosis.severityAssessment.severityPercentage);
-        document.getElementById('badge-status').textContent = currentDiagnosis.diagnosticStatus;
-
-        // Image URL: normalize relative server upload path
-        let imgUrl = currentDiagnosis.imagePath;
-        if (imgUrl.includes('uploads')) {
-          const filename = imgUrl.split(/uploads[\\\/]/).pop();
-          imgUrl = `/uploads/${filename}`;
-        }
-        document.getElementById('leaf-image').src = imgUrl;
-        document.getElementById('farmer-notes-text').textContent = currentDiagnosis.farmerNotes || 'No farmer notes added.';
-
-        // Severity
-        const sevPct = currentDiagnosis.severityAssessment.severityPercentage || 0;
-        document.getElementById('severity-pct').textContent = `${sevPct.toFixed(1)}%`;
-        document.getElementById('severity-bar').style.width = `${Math.min(100, Math.max(0, sevPct))}%`;
-        document.getElementById('severity-desc').textContent = currentDiagnosis.severityAssessment.severityTierDescription || `Severity Tier: ${currentDiagnosis.severityAssessment.severityCategory}`;
-
-        // Confidence
-        const confPct = ((currentDiagnosis.confidenceScore || 0) * 100).toFixed(1);
-        document.getElementById('confidence-pct').textContent = `${confPct}%`;
-        document.getElementById('confidence-bar').style.width = `${confPct}%`;
-
-        // Class probabilities
-        const probContainer = document.getElementById('probabilities-list');
-        if (currentDiagnosis.classProbabilities) {
-          const probs = currentDiagnosis.classProbabilities;
-          probContainer.innerHTML = Object.entries(probs).map(([cls, val]) => `
-            <div style="display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 1px dashed var(--border-color);">
-              <span>${cls.replace('Tomato___', '').replace(/_/g, ' ')}</span>
-              <strong>${(val * 100).toFixed(1)}%</strong>
-            </div>
-          `).join('');
-        }
-
-        // Treatment details
-        if (treatment) {
-          document.getElementById('organic-formulation').textContent = treatment.organicRemedy.formulation || 'Bio-protectant';
-          document.getElementById('organic-dosage').textContent = treatment.organicRemedy.dosage || '5g/L';
-          document.getElementById('organic-method').textContent = treatment.organicRemedy.applicationMethod || 'Foliar spray';
-
-          document.getElementById('chemical-name').textContent = treatment.chemicalRemedy.chemicalName || 'Standard contact fungicide';
-          document.getElementById('chemical-dosage').textContent = treatment.chemicalRemedy.dosage || '2.5g/L';
-          document.getElementById('chemical-brands').textContent = (treatment.chemicalRemedy.brandNames || []).join(', ') || 'Blitox, Dithane';
-          document.getElementById('spray-interval').textContent = `${treatment.chemicalRemedy.sprayIntervalDays || 10} days`;
-
-          document.getElementById('withdrawal-days').textContent = treatment.withdrawalDays || 7;
-
-          // Cultural practices
-          const cpList = document.getElementById('cultural-practices-list');
-          cpList.innerHTML = (treatment.culturalPractices || []).map(p => `<li>${p}</li>`).join('') || '<li>Avoid overhead sprinkler irrigation; maintain clean cultivation.</li>';
-        }
-
-        // Link recovery button
-        document.getElementById('recovery-btn').href = `recovery.html?diagnosisId=${currentDiagnosis._id}`;
-
-        // Render Expert Escalation Status & Actions
-        const expCard = document.getElementById('expert-escalation-card');
-        const expReview = currentDiagnosis.expertReviewId;
-        if (currentDiagnosis.expertReviewRequested && expReview) {
-          expCard.style.display = 'block';
-          const status = expReview.status || 'pending';
-          const expertName = expReview.assignedExpertId ? expReview.assignedExpertId.name : 'Senior Agronomist';
-
-          if (status === 'info_requested') {
-            expCard.innerHTML = `
-              <div class="card" style="border-left: 6px solid var(--warning); background: #fffbeb; padding: 1.25rem;">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
-                  <div>
-                    <span class="badge badge-warning">Action Required / जानकारी आवश्यक</span>
-                    <h3 style="color: #92400e; font-size: 1.25rem; font-weight: 800; margin-top: 0.25rem;">
-                      👨‍🔬 Agronomist Requested More Information & Photographs
-                    </h3>
-                  </div>
-                  <span style="font-size: 0.8rem; color: #78350f;">Requested: ${ui.formatDate(expReview.infoRequestedAt || expReview.updatedAt)}</span>
-                </div>
-
-                <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid #fde68a; padding: 0.85rem 1rem; border-radius: var(--radius-md); color: #78350f; font-size: 0.95rem; margin-bottom: 1rem;">
-                  <strong>Agronomist Note (${expertName}):</strong>
-                  <p style="margin-top: 0.25rem; white-space: pre-wrap;">${expReview.infoRequestedNotes || 'Please upload a clearer photograph or answer field inquiries.'}</p>
-                </div>
-
-                <!-- Farmer Response Form -->
-                <form id="farmer-response-form" onsubmit="submitFarmerResponse(event, '${expReview._id}')">
-                  <div class="form-group">
-                    <label class="form-label" style="color: #78350f; font-weight: 700;">
-                      Your Clarification / आपका उत्तर *
-                    </label>
-                    <textarea id="farmer-response-text" class="form-control" rows="3" placeholder="Describe symptoms, recent sprays, or field observations..." required></textarea>
-                  </div>
-
-                  <div class="form-group">
-                    <label class="form-label" style="color: #78350f; font-weight: 700;">
-                      Attach Follow-Up Leaf/Field Photograph (वैकल्पिक फोटो)
-                    </label>
-                    <input type="file" id="farmer-response-file" class="form-control" accept="image/jpeg,image/png,image/webp">
-                  </div>
-
-                  <button type="submit" id="farmer-response-btn" class="btn btn-warning btn-lg" style="margin-top: 0.5rem;">
-                    Submit Response to Agronomist 📨
-                  </button>
-                </form>
-              </div>
-            `;
-          } else if (status === 'completed') {
-            const cleanDiag = expReview.expertDiagnosis ? expReview.expertDiagnosis.replace('Tomato___', '').replace(/_/g, ' ') : 'Confirmed Pathogen';
-            expCard.innerHTML = `
-              <div class="card" style="border-left: 6px solid var(--primary); background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); padding: 1.25rem;">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
-                  <div>
-                    <span class="badge badge-success">Agronomist Clinical Review / विशेषज्ञ परामर्श</span>
-                    <h3 style="color: var(--primary-dark); font-size: 1.35rem; font-weight: 800; margin-top: 0.25rem;">
-                      ✅ Official Clinical Diagnosis: ${cleanDiag}
-                    </h3>
-                    <div style="font-size: 0.85rem; color: var(--text-muted);">
-                      Reviewed by: <strong>${expertName}</strong> • Completed: ${ui.formatDate(expReview.reviewedAt)}
-                    </div>
-                  </div>
-                  <div style="display: flex; gap: 0.5rem;">
-                    <span class="badge badge-info">Confidence: ${expReview.expertConfidence || 'High'}</span>
-                    <span class="badge badge-warning">Severity: ${expReview.severityCategory || 'Moderate'}</span>
-                  </div>
-                </div>
-
-                <div style="background: white; border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 0.75rem;">
-                  <strong style="color: var(--primary-dark);">Clinical Notes / वैज्ञानिक टिप्पणी:</strong>
-                  <p style="margin-top: 0.25rem; font-size: 0.95rem; color: var(--text-main); white-space: pre-wrap;">${expReview.expertNotes || 'Verified diagnosis based on foliar symptom morphology.'}</p>
-                </div>
-
-                ${expReview.recommendedTreatment ? `
-                  <div style="background: var(--primary-surface); border: 1px solid var(--primary-lighter); padding: 1rem; border-radius: var(--radius-md);">
-                    <strong style="color: var(--primary-dark);">Prescribed Remediation & Tank Mix / अनुशंसित उपचार:</strong>
-                    <p style="margin-top: 0.25rem; font-size: 0.95rem; color: var(--text-main); white-space: pre-wrap;">${expReview.recommendedTreatment}</p>
-                  </div>
-                ` : ''}
-              </div>
-            `;
-          } else {
-            // Pending, Assigned, or In Review
-            let statusText = 'Pending Agronomist Triage';
-            let desc = 'Your leaf photograph is in the expert evaluation queue. An agronomist will review symptoms shortly.';
-            let badgeClass = 'badge-warning';
-
-            if (status === 'assigned') {
-              statusText = `Assigned to ${expertName}`;
-              desc = `Case has been picked up by ${expertName} for detailed clinical assessment.`;
-              badgeClass = 'badge-info';
-            } else if (status === 'in_review') {
-              statusText = 'Information Submitted — In Review';
-              desc = 'Your follow-up details and photos have been received. Agronomist is analyzing the updated dossier.';
-              badgeClass = 'badge-info';
-            }
-
-            expCard.innerHTML = `
-              <div class="card" style="border-left: 6px solid var(--info); background: #f8fafc; padding: 1rem 1.25rem;">
-                <div style="display: flex; align-items: center; gap: 0.75rem;">
-                  <span style="font-size: 2rem;">👨‍🌾</span>
-                  <div>
-                    <span class="badge ${badgeClass}">${statusText}</span>
-                    <h4 style="color: var(--text-main); font-weight: 700; margin: 0.25rem 0 0.15rem;">
-                      Agricultural Expert Verification in Progress
-                    </h4>
-                    <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">${desc}</p>
-                  </div>
-                </div>
-              </div>
-            `;
-          }
-        }
-
-        // Expert review button status
-        if (currentDiagnosis.expertReviewRequested) {
-          const expertBtn = document.getElementById('expert-review-btn');
-          expertBtn.disabled = true;
-          expertBtn.classList.remove('btn-secondary');
-          expertBtn.classList.add('btn-outline');
-          expertBtn.innerHTML = '✔ Expert Review Queued';
-        }
+        renderDiagnosisView();
       } catch (err) {
         ui.showToast('Failed to load diagnosis report: ' + err.message, 'error');
       }
@@ -467,7 +498,7 @@
       e.preventDefault();
       const btn = document.getElementById('farmer-response-btn');
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> Sending response...';
+      btn.innerHTML = `<span class="spinner"></span> ${i18n.pick({ en: 'Sending response...', hi: 'उत्तर भेजा जा रहा है...', hl: 'Jawab bheja ja raha hai...' })}`;
 
       try {
         const text = document.getElementById('farmer-response-text').value.trim();
@@ -481,7 +512,11 @@
 
         const res = await api.putFormData(`/api/diagnosis/cases/${reviewCaseId}/respond`, formData);
         if (res.success) {
-          ui.showToast('Response successfully delivered to the agronomist!', 'success');
+          ui.showToast(i18n.pick({
+            en: 'Response successfully delivered to the agronomist!',
+            hi: 'विशेषज्ञ को आपका उत्तर सफलतापूर्वक भेज दिया गया!',
+            hl: 'Aapka jawab expert ko safely bhej diya gaya!'
+          }), 'success');
           setTimeout(() => {
             loadDiagnosisReport();
           }, 800);
@@ -489,14 +524,14 @@
       } catch (err) {
         ui.showToast(err.message, 'error');
         btn.disabled = false;
-        btn.innerHTML = 'Submit Response to Agronomist 📨';
+        btn.innerHTML = i18n.pick({ en: 'Submit Response to Agronomist 📨', hi: 'विशेषज्ञ को उत्तर भेजें 📨', hl: 'Expert ko Jawab Bhejein 📨' });
       }
     }
 
     async function requestHumanReview() {
       const btn = document.getElementById('expert-review-btn');
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> Submitting...';
+      btn.innerHTML = `<span class="spinner"></span> ${i18n.pick({ en: 'Submitting...', hi: 'भेजा जा रहा है...', hl: 'Submit ho raha hai...' })}`;
 
       try {
         const res = await api.post(`/api/diagnosis/${diagnosisId}/request-expert-review`, {
@@ -504,17 +539,22 @@
         });
 
         if (res.success) {
-          ui.showToast('Your case has been queued for agronomic evaluation!', 'success');
-          btn.innerHTML = '✔ Expert Review Queued';
+          ui.showToast(i18n.pick({
+            en: 'Your case has been queued for agronomic evaluation!',
+            hi: 'आपका मामला कृषि विशेषज्ञ जांच के लिए भेज दिया गया है!',
+            hl: 'Aapka case expert review queue mein add ho gaya hai!'
+          }), 'success');
+          btn.innerHTML = i18n.pick({ en: '✔ Expert Review Queued', hi: '✔ विशेषज्ञ समीक्षा कतारबद्ध', hl: '✔ Expert Review Queued' });
         }
       } catch (err) {
         ui.showToast(err.message, 'error');
         btn.disabled = false;
-        btn.innerHTML = '<span>👨‍🌾</span><span>Request Expert Agronomist Review</span>';
+        btn.innerHTML = `<span>👨‍🌾</span><span data-i18n="diag_req_expert">${t('diag_req_expert')}</span>`;
       }
     }
 
     document.addEventListener('DOMContentLoaded', loadDiagnosisReport);
+    document.addEventListener('anna:langChange', renderDiagnosisView);
   </script>
 </body>
 </html>

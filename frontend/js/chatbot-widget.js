@@ -12,8 +12,18 @@
 
   const pagePath = window.location.pathname.toLowerCase();
 
+  // Sync chatbot language with global page language on anna:langChange event
+  document.addEventListener('anna:langChange', function(e) {
+    const pageLang = e.detail.lang;
+    // Map page lang to chatbot lang: hl → 'hl', hi → 'hi', en → 'en'
+    if (typeof setWidgetLanguageGlobal === 'function') {
+      setWidgetLanguageGlobal(pageLang);
+    }
+  });
+
   function getPageQuickPrompts(lang) {
     const isHi = lang === 'hi' || lang === 'mr';
+    const isHl = lang === 'hl';
     if (pagePath.includes('upload.html')) {
       return isHi
         ? [
@@ -60,24 +70,25 @@
   function offlineFallbackReply(query, lang) {
     const q = query.toLowerCase();
     const isHi = lang === 'hi' || lang === 'mr';
-    if (q.includes('scheme') || q.includes('pm-kisan') || q.includes('योजना') || q.includes('बीमा')) {
-      return isHi
-        ? '🏛️ **प्रमुख योजनाएं:** PM-KISAN (₹6,000/वर्ष), PM फसल बीमा योजना (PMFBY), पीएम सिंचाई योजना (45–55% ड्रिप सब्सिडी) और किसान कॉल सेंटर: **1800-180-1551**।'
-        : '🏛️ **Key Govt Schemes:** PM-KISAN (₹6,000/yr), PMFBY Crop Insurance, PMKSY Drip Subsidy (45–55%), and 24x7 Kisan Call Centre: **1800-180-1551**.';
+    const isHl = lang === 'hl';
+    if (q.includes('scheme') || q.includes('pm-kisan') || q.includes('योजना') || q.includes('yojna') || q.includes('बीमा')) {
+      if (isHi) return '🏛️ **प्रमुख योजनाएं:** PM-KISAN (₹6,000/वर्ष), PM फसल बीमा योजना (PMFBY), पीएम सिंचाई योजना (45–55% ड्रिप सब्सिडी) और किसान कॉल सेंटर: **1800-180-1551**।';
+      if (isHl) return '🏛️ **Pramukh Sarkari Yojnaein:** PM-KISAN (₹6,000/saal), PMFBY Fasal Bima, PMKSY Drip Subsidy (45–55%), aur 24x7 Kisan Call Centre: **1800-180-1551**.';
+      return '🏛️ **Key Govt Schemes:** PM-KISAN (₹6,000/yr), PMFBY Crop Insurance, PMKSY Drip Subsidy (45–55%), and 24x7 Kisan Call Centre: **1800-180-1551**.';
     }
-    if (q.includes('variety') || q.includes('किस्म') || q.includes('arka')) {
-      return isHi
-        ? '🌱 **उन्नत टमाटर किस्में:** **Arka Rakshak** और **Arka Samrat** (ICAR-IIHR — लीफ कर्ल, उकठा व झुलसा प्रतिरोधी, 30–35 टन/एकड़), **Abhinav**, और **Pusa Ruby**।'
-        : '🌱 **Top Tomato Varieties:** **Arka Rakshak** & **Arka Samrat** (ICAR-IIHR triple-resistant, 30–35 t/acre), **Abhinav**, and **Kashi Vishesh**.';
+    if (q.includes('variety') || q.includes('किस्म') || q.includes('kisam') || q.includes('arka')) {
+      if (isHi) return '🌱 **उन्नत टमाटर किस्में:** **Arka Rakshak** और **Arka Samrat** (ICAR-IIHR — लीफ कर्ल, उकठा व झुलसा प्रतिरोधी, 30–35 टन/एकड़), **Abhinav**, और **Pusa Ruby**।';
+      if (isHl) return '🌱 **Top Tamatar Kismein:** **Arka Rakshak** aur **Arka Samrat** (ICAR-IIHR triple-resistant, 30–35 t/acre), **Abhinav**, aur **Kashi Vishesh**.';
+      return '🌱 **Top Tomato Varieties:** **Arka Rakshak** & **Arka Samrat** (ICAR-IIHR triple-resistant, 30–35 t/acre), **Abhinav**, and **Kashi Vishesh**.';
     }
-    if (q.includes('fertilizer') || q.includes('npk') || q.includes('खाद') || q.includes('calcium')) {
-      return isHi
-        ? '🌿 **खाद शेड्यूल:** रोपाई पर गोबर खाद + DAP, 15–30 दिन पर **NPK 19:19:19**, फूल आने पर **12:61:00 + बोरोन (1g/L)**, और फल बनते समय **13:00:45 + कैल्शियम नाइट्रेट (4kg/एकड़)**।'
-        : '🌿 **NPK Schedule:** Basal FYM + DAP; Vegetative **19:19:19**; Flowering **12:61:00 + Boron (1g/L)**; Fruit sizing **13:00:45 + Calcium Nitrate** separately.';
+    if (q.includes('fertilizer') || q.includes('npk') || q.includes('खाद') || q.includes('khad') || q.includes('calcium')) {
+      if (isHi) return '🌿 **खाद शेड्यूल:** रोपाई पर गोबर खाद + DAP, 15–30 दिन पर **NPK 19:19:19**, फूल आने पर **12:61:00 + बोरोन (1g/L)**, और फल बनते समय **13:00:45 + कैल्शियम नाइट्रेट (4kg/एकड़)**।';
+      if (isHl) return '🌿 **NPK Schedule:** Ropai par FYM + DAP; Vegetative phase mein **19:19:19**; Phool aane par **12:61:00 + Boron (1g/L)**; Phal bante samay **13:00:45 + Calcium Nitrate** alag se dein.';
+      return '🌿 **NPK Schedule:** Basal FYM + DAP; Vegetative **19:19:19**; Flowering **12:61:00 + Boron (1g/L)**; Fruit sizing **13:00:45 + Calcium Nitrate** separately.';
     }
-    return isHi
-      ? '🌱 **अन्नदाता किसान सहायक:** सटीक जांच के लिए **Scan Leaf** पेज पर पत्ते का फोटो अपलोड करें। आप मुझसे झुलसा रोग, सफेद मक्खी, खाद (NPK), किस्में या सरकारी योजनाओं के बारे में पूछ सकते हैं।'
-      : '🌱 **AnnadataAI Assistant:** Upload a leaf photo on **Scan Leaf** for 93.8% accurate AI diagnosis, or ask me about blight treatments, whitefly/borer control, NPK schedule, varieties, or govt schemes.';
+    if (isHi) return '🌱 **अन्नदाता किसान सहायक:** सटीक जांच के लिए **Scan Leaf** पेज पर पत्ते का फोटो अपलोड करें। आप मुझसे झुलसा रोग, सफेद मक्खी, खाद (NPK), किस्में या सरकारी योजनाओं के बारे में पूछ सकते हैं।';
+    if (isHl) return '🌱 **AnnadataAI Sahayak:** Scan ke liye **Fasal Scan** page par patte ki photo upload karein. Mujhse jhulsa rog, safed makkhi, NPK khad, kismein ya sarkari yojnaon ke baare mein poochein.';
+    return '🌱 **AnnadataAI Assistant:** Upload a leaf photo on **Scan Crop** for 93.8% accurate AI diagnosis, or ask me about blight treatments, whitefly/borer control, NPK schedule, varieties, or govt schemes.';
   }
 
   function renderWidget() {
@@ -114,9 +125,9 @@
 
       <div class="chatbot-drawer-toolbar">
         <div style="display: flex; gap: 0.25rem;">
-          <button type="button" id="cw-lang-hi" class="btn btn-primary btn-sm" style="padding: 0.2rem 0.55rem; min-height: 28px; font-size: 0.75rem;">हिंदी</button>
+          <button type="button" id="cw-lang-hi" class="btn btn-outline btn-sm" style="padding: 0.2rem 0.55rem; min-height: 28px; font-size: 0.75rem;">हिंदी</button>
           <button type="button" id="cw-lang-en" class="btn btn-outline btn-sm" style="padding: 0.2rem 0.55rem; min-height: 28px; font-size: 0.75rem;">English</button>
-          <button type="button" id="cw-lang-mr" class="btn btn-outline btn-sm" style="padding: 0.2rem 0.55rem; min-height: 28px; font-size: 0.75rem;">मराठी</button>
+          <button type="button" id="cw-lang-hl" class="btn btn-primary btn-sm" style="padding: 0.2rem 0.55rem; min-height: 28px; font-size: 0.75rem;">HG</button>
         </div>
         <button type="button" id="cw-auto-speak" class="btn btn-outline btn-sm" style="padding: 0.2rem 0.55rem; min-height: 28px; font-size: 0.73rem;">🔇 Auto-Speak: OFF</button>
       </div>
@@ -124,8 +135,8 @@
       <div id="cw-stream" class="chatbot-drawer-stream">
         <div class="cw-msg bot">
           <div class="cw-bubble" id="cw-welcome-bubble">
-            <strong>नमस्ते किसान भाई! 🙏</strong><br>
-            मैं आपका <strong>Kisan Sahayak AI</strong> हूँ। टमाटर के रोग, दवा की मात्रा, कीट नियंत्रण, खाद (NPK), उन्नत किस्में या सरकारी योजनाओं के बारे में पूछें।
+            <strong>Namaste Kisan Bhai! 🙏</strong><br>
+            Main aapka <strong>Kisan Sahayak AI</strong> hoon. Tamatar ke rog, dawa ki matra, keet niyantran, NPK khad, unnat kismein ya sarkari yojnaon ke baare mein poochein.
           </div>
         </div>
       </div>
@@ -142,7 +153,8 @@
     document.body.appendChild(fab);
     document.body.appendChild(drawer);
 
-    let currentLang = (typeof voiceAssistant !== 'undefined' && voiceAssistant.currentLanguage) || 'hi';
+    let currentLang = 'hl';
+    try { currentLang = localStorage.getItem('anna_lang') || 'hl'; } catch(e) {}
 
     function refreshChips() {
       const chipsEl = document.getElementById('cw-chips');
@@ -161,19 +173,34 @@
     function setWidgetLanguage(lang) {
       currentLang = lang;
       if (typeof voiceAssistant !== 'undefined') {
-        voiceAssistant.setLanguage(lang);
+        voiceAssistant.setLanguage(lang === 'hl' ? 'hi' : lang);
       }
-      document.getElementById('cw-lang-hi').className = lang === 'hi' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-      document.getElementById('cw-lang-en').className = lang === 'en' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-      document.getElementById('cw-lang-mr').className = lang === 'mr' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+      ['hi','en','hl'].forEach(l => {
+        const btn = document.getElementById('cw-lang-' + l);
+        if (btn) btn.className = l === lang ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+      });
+      // Update welcome bubble text based on language
+      const wb = document.getElementById('cw-welcome-bubble');
+      if (wb) {
+        if (lang === 'hi') {
+          wb.innerHTML = '<strong>नमस्ते किसान भाई! 🙏</strong><br>मैं आपका <strong>किसान सहायक एआई</strong> हूँ। फसल रोग, उपचार, खाद, किस्में या योजनाओं के बारे में पूछें।';
+        } else if (lang === 'hl') {
+          wb.innerHTML = '<strong>Namaste Kisan Bhai! 🙏</strong><br>Main aapka <strong>Kisan Sahayak AI</strong> hoon. Fasal rog, treatment, NPK khad, kismein ya sarkari yojnaon ke baare mein poochein.';
+        } else {
+          wb.innerHTML = '<strong>Hello Farmer! 🙏</strong><br>I am your <strong>Kisan AI Assistant</strong>. Ask me about crop diseases, treatments, fertilizers, varieties, or government schemes.';
+        }
+      }
       document.getElementById('cw-input').placeholder =
         lang === 'hi'
           ? 'सवाल लिखें या माइक दबाएं...'
-          : lang === 'mr'
-            ? 'प्रश्न टाइप करा किंवा माइक वापरा...'
+          : lang === 'hl'
+            ? 'Kheti ka sawaal likhe ya mic tapein...'
             : 'Type a question or tap mic...';
       refreshChips();
     }
+
+    // Expose globally for anna:langChange event
+    window.setWidgetLanguageGlobal = setWidgetLanguage;
 
     function appendWidgetMsg(text, isUser, speakable) {
       const stream = document.getElementById('cw-stream');
@@ -272,7 +299,7 @@
 
     document.getElementById('cw-lang-hi').addEventListener('click', () => setWidgetLanguage('hi'));
     document.getElementById('cw-lang-en').addEventListener('click', () => setWidgetLanguage('en'));
-    document.getElementById('cw-lang-mr').addEventListener('click', () => setWidgetLanguage('mr'));
+    document.getElementById('cw-lang-hl').addEventListener('click', () => setWidgetLanguage('hl'));
 
     document.getElementById('cw-auto-speak').addEventListener('click', () => {
       if (typeof voiceAssistant !== 'undefined') {

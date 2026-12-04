@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AnnadataAI — From Crop Diagnosis to Recovery | अन्नदाता एआई</title>
+  <title data-i18n="title_index">AnnadataAI — From Crop Diagnosis to Full Field Recovery</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -15,23 +15,29 @@
       <a href="index.html" class="brand-logo">
         <div class="brand-icon">🌱</div>
         <div>
-          <span>AnnadataAI</span>
-          <span class="brand-subtitle">अन्नदाता एआई • Crop Health Portal</span>
+          <span data-i18n="brand_name">AnnadataAI</span>
+          <span class="brand-subtitle" data-i18n="brand_subtitle">Fasal Health Portal</span>
         </div>
       </a>
 
       <ul class="nav-menu">
-        <li><a href="index.html" class="nav-link active">Home / होम</a></li>
-        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
-        <li><a href="upload.html" class="nav-link">Scan Crop / जांच करें</a></li>
-        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
-        <li><a href="disease-details.html" class="nav-link">Disease Atlas</a></li>
-        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+        <li><a href="index.html" class="nav-link active"><span data-i18n="nav_home">Home</span></a></li>
+        <li><a href="dashboard.html" class="nav-link"><span data-i18n="nav_dashboard">Dashboard</span></a></li>
+        <li><a href="upload.html" class="nav-link"><span data-i18n="nav_scan">Fasal Scan</span></a></li>
+        <li><a href="treatment.html" class="nav-link"><span data-i18n="nav_agri_hub">Krishi Hub</span></a></li>
+        <li><a href="disease-details.html" class="nav-link"><span data-i18n="nav_disease_atlas">Rog Atlas</span></a></li>
+        <li><a href="chatbot.html" class="nav-link"><span data-i18n="nav_chatbot">Kisan Sahayak 🤖</span></a></li>
       </ul>
 
+      <div class="lang-switcher" id="lang-switcher-bar" aria-label="Language switcher">
+        <button type="button" class="ls-btn" id="ls-en" onclick="applyLanguage('en')" title="English">EN</button>
+        <button type="button" class="ls-btn" id="ls-hi" onclick="applyLanguage('hi')" title="हिंदी">हिंदी</button>
+        <button type="button" class="ls-btn" id="ls-hl" onclick="applyLanguage('hl')" title="Hinglish">Hinglish</button>
+      </div>
+
       <div id="nav-auth-section">
-        <a href="login.html" class="btn btn-outline btn-sm">Login / लॉगिन</a>
-        <a href="register.html" class="btn btn-primary btn-sm">Register / पंजीकरण</a>
+        <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Login Karein</a>
+        <a href="register.html" class="btn btn-primary btn-sm" data-i18n="nav_register">Register Karein</a>
       </div>
 
       <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
@@ -44,31 +50,31 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <span class="badge badge-success" style="font-size: 0.85rem; padding: 0.45rem 1rem; margin-bottom: 1rem;">
-              🌾 ICAR-Aligned AI Technology for Indian Farmers
+            <span class="badge badge-success" style="font-size: 0.85rem; padding: 0.45rem 1rem; margin-bottom: 1rem;" data-i18n="hero_badge">
+              🌾 Bhartiya Kisanon ke liye ICAR-Aligned AI Technology
             </span>
-            <h1 style="font-size: clamp(2.1rem, 4vw, 3rem); color: var(--primary-dark); line-height: 1.15; margin-bottom: 0.9rem; font-weight: 800; letter-spacing: -0.025em;">
-              From Crop Diagnosis to Full Field Recovery.
+            <h1 style="font-size: clamp(2.1rem, 4vw, 3rem); color: var(--primary-dark); line-height: 1.15; margin-bottom: 0.9rem; font-weight: 800; letter-spacing: -0.025em;" data-i18n="hero_headline">
+              Fasal Diagnosis se Poore Khet ki Recovery tak.
             </h1>
-            <h2 style="font-size: 1.35rem; color: var(--primary); font-weight: 700; margin-bottom: 1.1rem;">
-              फसल रोग पहचान से पूर्ण सुधार तक अन्नदाता का सच्चा साथी।
+            <h2 style="font-size: 1.35rem; color: var(--primary); font-weight: 700; margin-bottom: 1.1rem;" data-i18n="hero_subtitle">
+              Rog pehchaan se poori recovery tak aapki fasal ka sachcha saathi.
             </h2>
-            <p style="font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.75rem; max-width: 580px;">
-              Snap a photo of an affected leaf. AnnadataAI diagnoses diseases with <strong>93.8% tested accuracy</strong>, measures infected area percentage, tracks day-by-day recovery, and provides bilingual <strong>Kisan Sahayak AI</strong> voice support.
+            <p style="font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.75rem; max-width: 580px;" data-i18n-html="hero_description_html">
+              Prabhavit patte ki photo kheenchein. AnnadataAI <strong>93.8% tested accuracy</strong> ke saath rog ki pehchaan karta hai, infected area % naapta hai, din-by-din recovery track karta hai aur <strong>Kisan Sahayak AI</strong> voice support deta hai.
             </p>
 
             <div style="display: flex; gap: 0.9rem; flex-wrap: wrap;">
               <a href="upload.html" class="btn btn-primary btn-lg">
                 <span>📸</span>
-                <span>Scan Leaf Now / अभी जांचें</span>
+                <span data-i18n="hero_cta_scan">Abhi Patta Scan Karein</span>
               </a>
               <a href="chatbot.html" class="btn btn-secondary btn-lg">
                 <span>🤖</span>
-                <span>Ask Kisan Sahayak / सहायक</span>
+                <span data-i18n="hero_cta_chat">Kisan Sahayak se Poochein</span>
               </a>
               <a href="treatment.html" class="btn btn-outline btn-lg">
                 <span>📚</span>
-                <span>Agri Knowledge Hub</span>
+                <span data-i18n="hero_cta_hub">Krishi Gyan Hub</span>
               </a>
             </div>
           </div>
@@ -77,21 +83,21 @@
           <div>
             <div class="card" style="padding: 1.75rem; border: 1.5px solid rgba(34, 197, 94, 0.35); background: linear-gradient(180deg, #ffffff 0%, #f7fef9 100%); box-shadow: var(--shadow-lg);">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <span class="badge badge-success">● Live Crop Doctor</span>
-                <span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">📍 33+ Indian Districts</span>
+                <span class="badge badge-success" data-i18n="live_doctor_badge">● Live Fasal Doctor</span>
+                <span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 600;" data-i18n="live_doctor_districts">📍 33+ Bhartiya Jile</span>
               </div>
               <div style="text-align: center; padding: 1.4rem; background: linear-gradient(135deg, var(--primary-surface), #dcfce7); border-radius: var(--radius-md); margin-bottom: 1.25rem; border: 1px solid rgba(21, 128, 61, 0.14);">
                 <div style="font-size: 3.4rem; margin-bottom: 0.4rem;">🍅</div>
-                <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.25rem;">Solanaceous Crop Protection</h3>
-                <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.25rem;">
-                  टमाटर, आलू व मिर्च: अगेती झुलसा, पछेती झुलसा, जीवाणु धब्बा व कीट नियंत्रण
+                <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.25rem;" data-i18n="live_doctor_title">Tamatar, Aloo &amp; Mirch Suraksha</h3>
+                <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.25rem;" data-i18n="live_doctor_desc">
+                  Tamatar, Aloo &amp; Mirch: Ageti Jhulsa, Pacheti Jhulsa, Jivanu Dhabba &amp; Keet Control
                 </p>
               </div>
               <ul style="list-style: none; font-size: 0.92rem; display: flex; flex-direction: column; gap: 0.65rem; color: var(--text-main);">
-                <li>✔ <strong>Sub-Second AI Diagnosis:</strong> MobileNetV2 disease classification</li>
-                <li>✔ <strong>Severity Quantification:</strong> ExG + Lab lesion percentage</li>
-                <li>✔ <strong>Voice & Chat AI:</strong> Hindi, English & Marathi Kisan Sahayak</li>
-                <li>✔ <strong>Agronomist Escalation:</strong> Uncertain scans routed to ICAR experts</li>
+                <li data-i18n-html="live_feat_1_html">✔ <strong>Turant AI Diagnosis:</strong> MobileNetV2 se fast rog pehchaan</li>
+                <li data-i18n-html="live_feat_2_html">✔ <strong>Severity Checking:</strong> Kitna patta kharab hua hai uska exact %</li>
+                <li data-i18n-html="live_feat_3_html">✔ <strong>Voice &amp; Chat AI:</strong> English, Hindi aur Hinglish mein Kisan Sahayak</li>
+                <li data-i18n-html="live_feat_4_html">✔ <strong>Expert Help:</strong> Doubtful scans seedhe ICAR experts ko bheje jaate hain</li>
               </ul>
             </div>
           </div>
@@ -102,29 +108,29 @@
           <div class="hero-stat-item">
             <div class="hero-stat-icon">🎯</div>
             <div>
-              <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);">93.8%</div>
-              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Model Test Accuracy</div>
+              <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);" data-i18n="stat_val_1">93.8%</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;" data-i18n="stat_lbl_1">AI Test Accuracy</div>
             </div>
           </div>
           <div class="hero-stat-item">
             <div class="hero-stat-icon">🌿</div>
             <div>
-              <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);">10+ Diseases & Pests</div>
-              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">ICAR IPM Protocols</div>
+              <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);" data-i18n="stat_val_2">10+ Rog &amp; Keet</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;" data-i18n="stat_lbl_2">ICAR IPM Protocols</div>
             </div>
           </div>
           <div class="hero-stat-item">
             <div class="hero-stat-icon">🌦️</div>
             <div>
-              <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);">33+ Districts</div>
-              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Live Fungal Risk Intel</div>
+              <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);" data-i18n="stat_val_3">33+ Districts</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;" data-i18n="stat_lbl_3">Live Fungal Risk Intel</div>
             </div>
           </div>
           <div class="hero-stat-item">
             <div class="hero-stat-icon">🗣️</div>
             <div>
-              <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);">3 Languages</div>
-              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Hindi, English, Marathi AI</div>
+              <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);" data-i18n="stat_val_4">3 Formats</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;" data-i18n="stat_lbl_4">English, Hindi &amp; Hinglish AI</div>
             </div>
           </div>
         </div>
@@ -135,42 +141,42 @@
     <section style="padding: 4rem 0;">
       <div class="container">
         <div style="text-align: center; margin-bottom: 2.75rem;">
-          <span class="badge badge-info" style="margin-bottom: 0.5rem;">Field-Ready Workflow</span>
-          <h2 style="font-size: 2.15rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.5rem;">
-            How AnnadataAI Works / यह कैसे काम करता है?
+          <span class="badge badge-info" style="margin-bottom: 0.5rem;" data-i18n="workflow_badge">Khet ke liye Asaan Workflow</span>
+          <h2 style="font-size: 2.15rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.5rem;" data-i18n="how_it_works">
+            AnnadataAI Kaise Kaam Karta Hai?
           </h2>
-          <p style="font-size: 1.05rem; color: var(--text-muted);">
-            Simple 4-step workflow designed specifically for mobile use in the field.
+          <p style="font-size: 1.05rem; color: var(--text-muted);" data-i18n="how_it_works_sub">
+            Khet mein mobile par use karne ke liye simple 4-step system.
           </p>
         </div>
 
         <div class="grid grid-4">
           <div class="card card-interactive" style="text-align: center;">
             <div style="width: 58px; height: 58px; background: var(--primary-surface); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.65rem; font-weight: 800; margin: 0 auto 1.15rem;">1</div>
-            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;">Take Leaf Photo</h3>
-            <p style="font-size: 0.88rem; color: var(--primary); font-weight: 600;">पत्ते का फोटो लें</p>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">Use phone camera to capture affected foliage in natural daylight.</p>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;" data-i18n="step1_title">Patte ki Photo Lein</h3>
+            <p style="font-size: 0.88rem; color: var(--primary); font-weight: 600;" data-i18n="step1_sub">Step 1 • Photo Capture</p>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="step1_desc">Din ki roshni mein prabhavit patte ki saaf photo phone se lein.</p>
           </div>
 
           <div class="card card-interactive" style="text-align: center;">
             <div style="width: 58px; height: 58px; background: var(--primary-surface); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.65rem; font-weight: 800; margin: 0 auto 1.15rem;">2</div>
-            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;">AI Instant Analysis</h3>
-            <p style="font-size: 0.88rem; color: var(--primary); font-weight: 600;">तुरंत एआई जांच</p>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">MobileNetV2 neural model verifies pathogen and calculates severity %.</p>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;" data-i18n="step2_title">Turant AI Analysis</h3>
+            <p style="font-size: 0.88rem; color: var(--primary); font-weight: 600;" data-i18n="step2_sub">Step 2 • Smart Checking</p>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="step2_desc">AI model kuch seconds mein bimari aur uski gambhirta (%) batata hai.</p>
           </div>
 
           <div class="card card-interactive" style="text-align: center;">
             <div style="width: 58px; height: 58px; background: var(--primary-surface); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.65rem; font-weight: 800; margin: 0 auto 1.15rem;">3</div>
-            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;">Verified Remedies</h3>
-            <p style="font-size: 0.88rem; color: var(--primary); font-weight: 600;">प्रमाणित उपचार विधि</p>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">Receive exact organic & chemical spray doses with safety intervals.</p>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;" data-i18n="step3_title">Sahi Upchaar Paayein</h3>
+            <p style="font-size: 0.88rem; color: var(--primary); font-weight: 600;" data-i18n="step3_sub">Step 3 • ICAR Dawa Guide</p>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="step3_desc">Organic aur chemical spray ki sahi matra aur safety time turant jaanein.</p>
           </div>
 
           <div class="card card-interactive" style="text-align: center;">
             <div style="width: 58px; height: 58px; background: var(--primary-surface); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.65rem; font-weight: 800; margin: 0 auto 1.15rem;">4</div>
-            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;">Track Recovery</h3>
-            <p style="font-size: 0.88rem; color: var(--primary); font-weight: 600;">सुधार की निगरानी</p>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">Upload follow-up photos after 7 days to confirm disease reduction.</p>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;" data-i18n="step4_title">Recovery Track Karein</h3>
+            <p style="font-size: 0.88rem; color: var(--primary); font-weight: 600;" data-i18n="step4_sub">Step 4 • Sudhar Monitoring</p>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="step4_desc">7 din baad nayi photo daal kar fasal mein hue sudhar ko verify karein.</p>
           </div>
         </div>
       </div>
@@ -180,78 +186,78 @@
     <section style="background: var(--bg-surface); padding: 4rem 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
       <div class="container">
         <div style="text-align: center; margin-bottom: 2.5rem;">
-          <h2 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800;">
-            AI-Trained Leaf Classes / एआई समर्थित फसल रोग
+          <h2 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800;" data-i18n="classes_title">
+            AI Trained Fasal Rog Categories
           </h2>
-          <p style="color: var(--text-muted);">Validated with PlantVillage & PlantDoc agricultural datasets.</p>
+          <p style="color: var(--text-muted);" data-i18n="classes_sub">PlantVillage aur PlantDoc agricultural datasets se validated.</p>
         </div>
 
         <div class="grid grid-4">
           <a href="disease-details.html?disease=Tomato___bacterial_spot" style="text-decoration: none;">
             <div class="card card-interactive" style="text-align: center; height: 100%;">
               <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🟤</div>
-              <h4 style="font-weight: 700; color: var(--text-main);">Bacterial Spot</h4>
-              <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">जीवाणु धब्बा रोग</p>
-              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">Xanthomonas spp. Dark lesions with yellow chlorotic halos.</p>
+              <h4 style="font-weight: 700; color: var(--text-main);" data-i18n="cls_bs_title">Bacterial Spot</h4>
+              <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600;" data-i18n="cls_bs_sub">Jivanu Dhabba Rog</p>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cls_bs_desc">Patte par peele ghere ke saath chhote kaale-bhoore dhabbe.</p>
             </div>
           </a>
 
           <a href="disease-details.html?disease=Tomato___early_blight" style="text-decoration: none;">
             <div class="card card-interactive" style="text-align: center; height: 100%;">
               <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎯</div>
-              <h4 style="font-weight: 700; color: var(--text-main);">Early Blight</h4>
-              <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">अगेती झुलसा रोग</p>
-              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">Alternaria solani. Target-like concentric necrotic rings.</p>
+              <h4 style="font-weight: 700; color: var(--text-main);" data-i18n="cls_eb_title">Early Blight</h4>
+              <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600;" data-i18n="cls_eb_sub">Ageti Jhulsa Rog</p>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cls_eb_desc">Neeche ke purane patton par gol chhalle jaise target dhabbe.</p>
             </div>
           </a>
 
           <a href="disease-details.html?disease=Tomato___late_blight" style="text-decoration: none;">
             <div class="card card-interactive" style="text-align: center; height: 100%;">
               <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌧️</div>
-              <h4 style="font-weight: 700; color: var(--text-main);">Late Blight</h4>
-              <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">पछेती झुलसा रोग</p>
-              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">Phytophthora infestans. Water-soaked lesions & rapid rotting.</p>
+              <h4 style="font-weight: 700; color: var(--text-main);" data-i18n="cls_lb_title">Late Blight</h4>
+              <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600;" data-i18n="cls_lb_sub">Pacheti Jhulsa Rog</p>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cls_lb_desc">Tezi se failne wale geele kaale dhabbe aur patte ke neeche safed fafund.</p>
             </div>
           </a>
 
           <a href="disease-details.html?disease=Tomato___healthy" style="text-decoration: none;">
             <div class="card card-interactive" style="text-align: center; height: 100%;">
               <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌿</div>
-              <h4 style="font-weight: 700; color: var(--text-main);">Healthy Tomato</h4>
-              <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">स्वस्थ फसल</p>
-              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;">Turgid, vibrant green foliage without necrotic spots.</p>
+              <h4 style="font-weight: 700; color: var(--text-main);" data-i18n="cls_ht_title">Healthy Tomato</h4>
+              <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600;" data-i18n="cls_ht_sub">Swasth Fasal</p>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem;" data-i18n="cls_ht_desc">Bina kisi daag-dhabbe ke hari-bhari aur healthy pattiyan.</p>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- NEW: Rich Agronomic Knowledge Hub Preview -->
+    <!-- Rich Agronomic Knowledge Hub Preview -->
     <section style="padding: 4rem 0;">
       <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
           <div>
-            <span class="badge badge-success" style="margin-bottom: 0.5rem;">Expanded ICAR Knowledge Base</span>
-            <h2 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800;">
-              Varieties, Pests, NPK Schedule & Govt Schemes
+            <span class="badge badge-success" style="margin-bottom: 0.5rem;" data-i18n="hub_prev_badge">Expanded ICAR Knowledge Base</span>
+            <h2 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800;" data-i18n="hub_prev_title">
+              Unnat Kismein, Keet Control, NPK Khad &amp; Sarkari Yojnaein
             </h2>
-            <p style="color: var(--text-muted);">किसानों के लिए उन्नत किस्में, कीट नियंत्रण, खाद तालिका और सरकारी योजनाएं</p>
+            <p style="color: var(--text-muted);" data-i18n="hub_prev_sub">Kisanon ke liye best varieties, keet niyantran, NPK fertilizer schedule aur sarkari yojnaein.</p>
           </div>
-          <a href="treatment.html" class="btn btn-primary">Explore Full Agri Hub →</a>
+          <a href="treatment.html" class="btn btn-primary" data-i18n="hub_prev_btn">Poora Krishi Hub Dekhein →</a>
         </div>
 
         <div id="home-agri-hub-grid" class="grid grid-3">
           <div class="card">
-            <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem;">🌱 Top Resistant Varieties</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">Loading ICAR varieties...</p>
+            <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem;">🌱 Varieties</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="common_loading">Load ho raha hai...</p>
           </div>
           <div class="card">
-            <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem;">🐛 Pest & Vector Control</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">Loading pest advisory...</p>
+            <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem;">🐛 Pest IPM</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="common_loading">Load ho raha hai...</p>
           </div>
           <div class="card">
-            <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem;">🏛️ Govt Schemes & Helpline</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">Loading schemes...</p>
+            <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem;">🏛️ Govt Schemes</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="common_loading">Load ho raha hai...</p>
           </div>
         </div>
       </div>
@@ -261,11 +267,11 @@
     <section style="background: var(--bg-surface); padding: 4rem 0; border-top: 1px solid var(--border-color);">
       <div class="container">
         <div style="text-align: center; margin-bottom: 2.5rem;">
-          <h2 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.5rem;">
-            Farmer Photography Guide / सही फोटो कैसे खींचें?
+          <h2 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.5rem;" data-i18n="guide_title">
+            Acchi Photo Kaise Kheenchein?
           </h2>
-          <p style="font-size: 1.05rem; color: var(--text-muted);">
-            Clear photos guarantee high-confidence diagnosis and prevent misclassification.
+          <p style="font-size: 1.05rem; color: var(--text-muted);" data-i18n="guide_sub">
+            Saaf photo se AI bilkul sahi rog pehchaan kar paata hai.
           </p>
         </div>
 
@@ -274,15 +280,15 @@
             <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
               <span style="font-size: 2rem;">✅</span>
               <div>
-                <h3 style="color: var(--primary); font-weight: 700;">DO THIS / यह करें (Correct)</h3>
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Optimal for AI detection</span>
+                <h3 style="color: var(--primary); font-weight: 700;" data-i18n="guide_do_title">YEH KAREIN (Sahi Tarika)</h3>
+                <span style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="guide_do_sub">Sahi AI checking ke liye best</span>
               </div>
             </div>
             <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.95rem;">
-              <li>✔ <strong>Get Close:</strong> Hold phone 15 to 25 cm from the diseased leaf.</li>
-              <li>✔ <strong>Sharp Focus:</strong> Tap your screen to focus sharply on leaf lesions.</li>
-              <li>✔ <strong>Natural Daylight:</strong> Photograph in morning or late afternoon light.</li>
-              <li>✔ <strong>Single Leaf:</strong> Keep one affected leaf centered in the frame.</li>
+              <li data-i18n-html="guide_do_1_html">✔ <strong>Paas se Photo Lein:</strong> Phone ko patte se 15 se 25 cm door rakhein.</li>
+              <li data-i18n-html="guide_do_2_html">✔ <strong>Sharp Focus:</strong> Screen par dhabbe wale hisse par tap karke focus karein.</li>
+              <li data-i18n-html="guide_do_3_html">✔ <strong>Natural Roshni:</strong> Subah ya shaam ki saaf daylight mein photo lein.</li>
+              <li data-i18n-html="guide_do_4_html">✔ <strong>Ek Patta Rakhein:</strong> Frame ke beech mein sirf ek prabhavit patta rakhein.</li>
             </ul>
           </div>
 
@@ -290,15 +296,15 @@
             <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
               <span style="font-size: 2rem;">❌</span>
               <div>
-                <h3 style="color: var(--danger); font-weight: 700;">AVOID THIS / यह न करें (Incorrect)</h3>
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Causes low confidence</span>
+                <h3 style="color: var(--danger); font-weight: 700;" data-i18n="guide_avoid_title">YEH NA KAREIN (Galat Tarika)</h3>
+                <span style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="guide_avoid_sub">Isse galat result aa sakta hai</span>
               </div>
             </div>
             <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.95rem;">
-              <li>✖ <strong>Blurry / Shaky:</strong> Moving camera while snapping picture.</li>
-              <li>✖ <strong>Too Far:</strong> Photographing entire tomato field from 2 meters away.</li>
-              <li>✖ <strong>Harsh Glare / Flash:</strong> Direct noon sunlight washing out lesion colors.</li>
-              <li>✖ <strong>Extreme Shadows:</strong> Dark or underexposed leaves that hide leaf veins.</li>
+              <li data-i18n-html="guide_avoid_1_html">✖ <strong>Dhundhli Photo:</strong> Photo lete samay haath ya camera hilna.</li>
+              <li data-i18n-html="guide_avoid_2_html">✖ <strong>Bahut Door Se:</strong> 2 meter door se poore khet ki photo lena.</li>
+              <li data-i18n-html="guide_avoid_3_html">✖ <strong>Tez Dhoop / Flash:</strong> Dopahar ki tez dhoop ya flash se rang wash hona.</li>
+              <li data-i18n-html="guide_avoid_4_html">✖ <strong>Zyada Parchhai:</strong> Andhere ya shadow mein patte ki details chhup jaana.</li>
             </ul>
           </div>
         </div>
@@ -308,101 +314,125 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav">
-    <a href="index.html" class="bottom-nav-item active"><span class="icon">🏠</span><span>Home</span></a>
-    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
-    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
-    <a href="treatment.html" class="bottom-nav-item"><span class="icon">💊</span><span>Agri Hub</span></a>
-    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+    <a href="index.html" class="bottom-nav-item active"><span class="icon">🏠</span><span data-i18n="mnav_home">Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span data-i18n="mnav_dashboard">Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span data-i18n="mnav_scan">Scan</span></a>
+    <a href="treatment.html" class="bottom-nav-item"><span class="icon">💊</span><span data-i18n="mnav_agri_hub">Krishi Hub</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span data-i18n="mnav_sahayak">Sahayak</span></a>
   </nav>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-content">
       <div>
-        <strong style="color: #fff; font-size: 1rem;">AnnadataAI (अन्नदाता एआई)</strong> — Open-Access Agricultural AI Diagnostic & Recovery Platform.
-        <div style="font-size: 0.8rem; margin-top: 0.3rem; color: #94a3b8;">Compliant with ICAR & IIHR Integrated Pest Management Protocols • Kisan Helpline: 1800-180-1551</div>
+        <strong style="color: #fff; font-size: 1rem;" data-i18n="footer_brand">AnnadataAI</strong> — <span data-i18n="footer_desc">Open-Access Krishi AI Diagnosis aur Recovery Platform.</span>
+        <div style="font-size: 0.8rem; margin-top: 0.3rem; color: #94a3b8;" data-i18n="footer_sub">ICAR &amp; IIHR Integrated Pest Management Protocols ke anusar • Kisan Helpline: 1800-180-1551</div>
       </div>
       <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
-        <a href="login.html">Login</a>
-        <a href="register.html">Register</a>
-        <a href="treatment.html">Agri Knowledge Hub</a>
-        <a href="disease-details.html">Disease Atlas</a>
-        <a href="chatbot.html">Kisan Sahayak</a>
+        <a href="login.html" data-i18n="nav_login">Login Karein</a>
+        <a href="register.html" data-i18n="nav_register">Register Karein</a>
+        <a href="treatment.html" data-i18n="nav_agri_hub">Krishi Hub</a>
+        <a href="disease-details.html" data-i18n="nav_disease_atlas">Rog Atlas</a>
+        <a href="chatbot.html" data-i18n="nav_chatbot">Kisan Sahayak 🤖</a>
       </div>
     </div>
   </footer>
 
   <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/chatbot.js"></script>
   <script src="js/chatbot-widget.js"></script>
   <script>
-    async function loadHomeAgriHub() {
+    let cachedHomeOverview = null;
+
+    function renderHomeAgriHub(data) {
       const grid = document.getElementById('home-agri-hub-grid');
+      if (!grid || !data) return;
+
+      const lang = i18n.lang();
+      const topVarieties = (data.varieties || []).slice(0, 3);
+      const topPests = (data.pests || []).slice(0, 3);
+      const topSchemes = (data.schemes || []).slice(0, 3);
+
+      const hVarieties = i18n.pick({ en: '🌱 High-Yield Varieties', hi: '🌱 अधिक उपज वाली किस्में', hl: '🌱 Unnat Fasal Kismein' });
+      const bVarieties = i18n.pick({ en: `${data.varieties.length} Varieties`, hi: `${data.varieties.length} किस्में`, hl: `${data.varieties.length} Kismein` });
+      const btnVarieties = i18n.pick({ en: 'View All Varieties →', hi: 'सभी किस्में देखें →', hl: 'Saari Kismein Dekhein →' });
+
+      const hPests = i18n.pick({ en: '🐛 Pest & Vector IPM', hi: '🐛 कीट व वेक्टर नियंत्रण', hl: '🐛 Keet & Vector Control' });
+      const bPests = i18n.pick({ en: `${data.pests.length} Pests`, hi: `${data.pests.length} कीट`, hl: `${data.pests.length} Keet` });
+      const btnPests = i18n.pick({ en: 'View Pest Guide →', hi: 'कीट मार्गदर्शिका देखें →', hl: 'Keet Guide Dekhein →' });
+
+      const hSchemes = i18n.pick({ en: '🏛️ Govt Schemes & Help', hi: '🏛️ सरकारी योजनाएं व सहायता', hl: '🏛️ Sarkari Yojnaein & Madad' });
+      const bSchemes = i18n.pick({ en: `${data.schemes.length} Schemes`, hi: `${data.schemes.length} योजनाएं`, hl: `${data.schemes.length} Yojnaein` });
+      const btnSchemes = i18n.pick({ en: 'View Schemes & Helpline →', hi: 'योजनाएं व हेल्पलाइन देखें →', hl: 'Yojnaein & Helpline Dekhein →' });
+
+      grid.innerHTML = `
+        <div class="card card-interactive" style="border-top: 4px solid var(--primary);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <h3 style="color: var(--primary-dark); font-weight: 700;">${hVarieties}</h3>
+            <span class="badge badge-success">${bVarieties}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
+            ${topVarieties.map(v => `
+              <div style="padding: 0.55rem; background: var(--bg-page); border-radius: var(--radius-sm);">
+                <strong>${ui.escapeHtml(v.name)}</strong>
+                <div style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">${ui.escapeHtml(v.yieldPerAcre)} • ${ui.escapeHtml(v.durationDays)}</div>
+              </div>
+            `).join('')}
+          </div>
+          <a href="treatment.html?tab=varieties" class="btn btn-outline btn-sm btn-block" style="margin-top: 0.9rem;">${btnVarieties}</a>
+        </div>
+
+        <div class="card card-interactive" style="border-top: 4px solid var(--warning);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <h3 style="color: var(--primary-dark); font-weight: 700;">${hPests}</h3>
+            <span class="badge badge-warning">${bPests}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
+            ${topPests.map(p => `
+              <div style="padding: 0.55rem; background: var(--bg-page); border-radius: var(--radius-sm);">
+                <strong>${ui.escapeHtml(lang === 'hi' ? p.nameHi : p.name)}</strong>
+                <div style="color: var(--text-muted); font-size: 0.8rem;">${ui.escapeHtml(p.scientificName || p.name)} • PHI: ${p.phiDays}d</div>
+              </div>
+            `).join('')}
+          </div>
+          <a href="treatment.html?tab=pests" class="btn btn-outline btn-sm btn-block" style="margin-top: 0.9rem;">${btnPests}</a>
+        </div>
+
+        <div class="card card-interactive" style="border-top: 4px solid var(--info);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <h3 style="color: var(--primary-dark); font-weight: 700;">${hSchemes}</h3>
+            <span class="badge badge-info">${bSchemes}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
+            ${topSchemes.map(s => `
+              <div style="padding: 0.55rem; background: var(--bg-page); border-radius: var(--radius-sm);">
+                <strong>${ui.escapeHtml(lang === 'hi' ? s.nameHi : s.name)}</strong>
+                <div style="color: var(--text-muted); font-size: 0.8rem;">${ui.escapeHtml(lang === 'hi' ? s.name : (s.benefit || '').slice(0, 68) + '...')}</div>
+              </div>
+            `).join('')}
+          </div>
+          <a href="treatment.html?tab=schemes" class="btn btn-outline btn-sm btn-block" style="margin-top: 0.9rem;">${btnSchemes}</a>
+        </div>
+      `;
+    }
+
+    async function loadHomeAgriHub() {
       try {
         const res = await api.get('/api/agri-data/overview');
-        const data = res.data;
-        if (!data) return;
-
-        const topVarieties = (data.varieties || []).slice(0, 3);
-        const topPests = (data.pests || []).slice(0, 3);
-        const topSchemes = (data.schemes || []).slice(0, 3);
-
-        grid.innerHTML = `
-          <div class="card card-interactive" style="border-top: 4px solid var(--primary);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h3 style="color: var(--primary-dark); font-weight: 700;">🌱 High-Yield Varieties</h3>
-              <span class="badge badge-success">${data.varieties.length} Varieties</span>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
-              ${topVarieties.map(v => `
-                <div style="padding: 0.55rem; background: var(--bg-page); border-radius: var(--radius-sm);">
-                  <strong>${ui.escapeHtml(v.name)}</strong>
-                  <div style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">${ui.escapeHtml(v.yieldPerAcre)} • ${ui.escapeHtml(v.durationDays)}</div>
-                </div>
-              `).join('')}
-            </div>
-            <a href="treatment.html?tab=varieties" class="btn btn-outline btn-sm btn-block" style="margin-top: 0.9rem;">View All Varieties →</a>
-          </div>
-
-          <div class="card card-interactive" style="border-top: 4px solid var(--warning);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h3 style="color: var(--primary-dark); font-weight: 700;">🐛 Pest & Vector IPM</h3>
-              <span class="badge badge-warning">${data.pests.length} Pests</span>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
-              ${topPests.map(p => `
-                <div style="padding: 0.55rem; background: var(--bg-page); border-radius: var(--radius-sm);">
-                  <strong>${ui.escapeHtml(p.nameHi)}</strong>
-                  <div style="color: var(--text-muted); font-size: 0.8rem;">${ui.escapeHtml(p.name)} • PHI: ${p.phiDays}d</div>
-                </div>
-              `).join('')}
-            </div>
-            <a href="treatment.html?tab=pests" class="btn btn-outline btn-sm btn-block" style="margin-top: 0.9rem;">View Pest Guide →</a>
-          </div>
-
-          <div class="card card-interactive" style="border-top: 4px solid var(--info);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h3 style="color: var(--primary-dark); font-weight: 700;">🏛️ Govt Schemes & Help</h3>
-              <span class="badge badge-info">${data.schemes.length} Schemes</span>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
-              ${topSchemes.map(s => `
-                <div style="padding: 0.55rem; background: var(--bg-page); border-radius: var(--radius-sm);">
-                  <strong>${ui.escapeHtml(s.name)}</strong>
-                  <div style="color: var(--text-muted); font-size: 0.8rem;">${ui.escapeHtml(s.nameHi)}</div>
-                </div>
-              `).join('')}
-            </div>
-            <a href="treatment.html?tab=schemes" class="btn btn-outline btn-sm btn-block" style="margin-top: 0.9rem;">View Schemes & Helpline →</a>
-          </div>
-        `;
+        cachedHomeOverview = res.data;
+        renderHomeAgriHub(cachedHomeOverview);
       } catch (e) {
         console.warn('Home agri hub preview note:', e.message);
       }
     }
+
     document.addEventListener('DOMContentLoaded', loadHomeAgriHub);
+    document.addEventListener('anna:langChange', () => {
+      if (cachedHomeOverview) renderHomeAgriHub(cachedHomeOverview);
+    });
   </script>
 </body>
 </html>

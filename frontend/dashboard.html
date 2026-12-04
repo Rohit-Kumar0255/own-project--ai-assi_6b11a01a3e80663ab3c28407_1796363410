@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Farmer Dashboard | किसान डैशबोर्ड — AnnadataAI</title>
+  <title data-i18n="title_dashboard">Farmer Dashboard — AnnadataAI</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -15,19 +15,25 @@
       <a href="index.html" class="brand-logo">
         <div class="brand-icon">🌱</div>
         <div>
-          <span>AnnadataAI</span>
-          <span class="brand-subtitle">किसान डैशबोर्ड • Farmer Dashboard</span>
+          <span data-i18n="brand_name">AnnadataAI</span>
+          <span class="brand-subtitle" data-i18n="brand_subtitle_dash">Kisan Dashboard</span>
         </div>
       </a>
 
       <ul class="nav-menu">
-        <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
-        <li><a href="upload.html" class="nav-link">Scan Leaf / फोटो जांचें</a></li>
-        <li><a href="history.html" class="nav-link">History / इतिहास</a></li>
-        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
-        <li><a href="disease-details.html" class="nav-link">Disease Atlas</a></li>
-        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+        <li><a href="dashboard.html" class="nav-link active"><span data-i18n="nav_dashboard">Dashboard</span></a></li>
+        <li><a href="upload.html" class="nav-link"><span data-i18n="nav_scan">Fasal Scan</span></a></li>
+        <li><a href="history.html" class="nav-link"><span data-i18n="nav_history">History</span></a></li>
+        <li><a href="treatment.html" class="nav-link"><span data-i18n="nav_agri_hub">Krishi Hub</span></a></li>
+        <li><a href="disease-details.html" class="nav-link"><span data-i18n="nav_disease_atlas">Rog Atlas</span></a></li>
+        <li><a href="chatbot.html" class="nav-link"><span data-i18n="nav_chatbot">Kisan Sahayak 🤖</span></a></li>
       </ul>
+
+      <div class="lang-switcher" id="lang-switcher-bar" aria-label="Language switcher">
+        <button type="button" class="ls-btn" id="ls-en" onclick="applyLanguage('en')" title="English">EN</button>
+        <button type="button" class="ls-btn" id="ls-hi" onclick="applyLanguage('hi')" title="हिंदी">हिंदी</button>
+        <button type="button" class="ls-btn" id="ls-hl" onclick="applyLanguage('hl')" title="Hinglish">Hinglish</button>
+      </div>
 
       <div id="nav-auth-section"></div>
       <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
@@ -47,21 +53,21 @@
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem;">
       <div>
         <h1 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800; letter-spacing: -0.02em;">
-          Welcome, <span id="farmer-name">Kisan Bhai</span> 🙏
+          <span data-i18n="dash_welcome_prefix">Namaste,</span> <span id="farmer-name">Kisan Bhai</span> 🙏
         </h1>
         <p style="color: var(--text-muted); font-size: 1rem;">
-          <span id="farmer-location">Nashik, Maharashtra</span> • Real-Time Crop Health & Plot Telemetry
+          <span id="farmer-location">Nashik, Maharashtra</span> • <span data-i18n="dash_telemetry_sub">Live Fasal Health &amp; Khet Telemetry</span>
         </p>
       </div>
 
       <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
         <button onclick="openNewCropModal()" class="btn btn-secondary">
           <span>➕</span>
-          <span>Add Crop Plot / नया खेत</span>
+          <span data-i18n="dash_add_plot_btn">Naya Khet Jodein</span>
         </button>
         <a href="upload.html" class="btn btn-primary btn-lg">
           <span>📷</span>
-          <span>Scan New Leaf / फोटो जांचें</span>
+          <span data-i18n="dash_scan_btn">Naya Patta Scan Karein</span>
         </a>
       </div>
     </div>
@@ -69,27 +75,27 @@
     <!-- Summary Metrics Cards -->
     <div class="grid grid-4" style="margin-bottom: 2rem;">
       <div class="card stat-card" style="border-left: 5px solid var(--primary);">
-        <div class="stat-card-label">Registered Plots / खेत</div>
+        <div class="stat-card-label" data-i18n="dash_stat_plots">Registered Khet (Plots)</div>
         <div id="stat-plots" class="stat-card-value" style="color: var(--primary-dark);">...</div>
-        <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">Active cultivation blocks</div>
+        <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600;" data-i18n="dash_stat_plots_sub">Active kheti ke plots</div>
       </div>
 
       <div class="card stat-card" style="border-left: 5px solid var(--info);">
-        <div class="stat-card-label">Total AI Scans / कुल जांच</div>
+        <div class="stat-card-label" data-i18n="dash_stat_scans">Total AI Scans</div>
         <div id="stat-scans" class="stat-card-value" style="color: var(--info);">...</div>
-        <div style="font-size: 0.8rem; color: var(--text-muted);">Historical diagnoses</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="dash_stat_scans_sub">Pichli saari jaanch</div>
       </div>
 
       <div class="card stat-card" style="border-left: 5px solid var(--warning);">
-        <div class="stat-card-label">Expert Triage / विशेषज्ञ समीक्षा</div>
+        <div class="stat-card-label" data-i18n="dash_stat_reviews">Expert Review</div>
         <div id="stat-reviews" class="stat-card-value" style="color: var(--warning);">0</div>
-        <div style="font-size: 0.8rem; color: var(--text-muted);">Cases in agronomist queue</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="dash_stat_reviews_sub">Krishi expert queue mein cases</div>
       </div>
 
       <div class="card stat-card" style="border-left: 5px solid var(--accent-gold);">
-        <div class="stat-card-label">Fungal Spore Risk / फफूंद जोखिम</div>
+        <div class="stat-card-label" data-i18n="dash_stat_fungal">Fafund (Fungal) Risk</div>
         <div id="stat-fungal" class="stat-card-value" style="font-size: 1.65rem; color: var(--text-main);">...</div>
-        <div style="font-size: 0.8rem; color: var(--text-muted);">Based on RH & Temperature</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="dash_stat_fungal_sub">Nami aur taapman par aadharit</div>
       </div>
     </div>
 
@@ -97,28 +103,28 @@
     <div class="grid grid-2" style="margin-bottom: 2rem;">
       <div class="card">
         <div class="card-header">
-          <div class="card-title"><span>🌾</span><span>My Crop Plots / मेरे खेत</span></div>
-          <button onclick="openNewCropModal()" class="btn btn-outline btn-sm">+ Add Plot</button>
+          <div class="card-title"><span>🌾</span><span data-i18n="dash_my_plots">Mere Khet (Plots)</span></div>
+          <button onclick="openNewCropModal()" class="btn btn-outline btn-sm" data-i18n="dash_add_plot_sm">+ Plot Jodein</button>
         </div>
 
         <div id="plots-list-container">
           <div style="text-align: center; padding: 2rem 0; color: var(--text-muted);">
             <div class="spinner spinner-primary" style="margin: 0 auto 0.75rem;"></div>
-            Loading crop records...
+            <span data-i18n="dash_loading_plots">Aapke khet load ho rahe hain...</span>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title"><span>🔬</span><span>Recent AI Diagnoses / हाल की जांचें</span></div>
-          <a href="history.html" class="btn btn-outline btn-sm">View All History →</a>
+          <div class="card-title"><span>🔬</span><span data-i18n="dash_recent_scans">Haal ki AI Jaanch</span></div>
+          <a href="history.html" class="btn btn-outline btn-sm" data-i18n="dash_view_history">Poori History Dekhein →</a>
         </div>
 
         <div id="recent-scans-container">
           <div style="text-align: center; padding: 2rem 0; color: var(--text-muted);">
             <div class="spinner spinner-primary" style="margin: 0 auto 0.75rem;"></div>
-            Loading diagnosis records...
+            <span data-i18n="dash_loading_scans">Scan records load ho rahe hain...</span>
           </div>
         </div>
       </div>
@@ -130,13 +136,13 @@
         <div style="display: flex; gap: 1.1rem; align-items: flex-start;">
           <div style="font-size: 2.5rem;">🌿</div>
           <div style="flex: 1;">
-            <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.3rem;">
-              ICAR Seasonal & NPK Fertigation Tip
+            <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.3rem;" data-i18n="dash_npk_title">
+              ICAR Seasonal &amp; NPK Khad Tip
             </h3>
-            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 0.75rem;">
-              Use silver-black mulch and early-morning drip irrigation. During flowering, apply <strong>NPK 12:61:00</strong> + <strong>Boron (1g/L)</strong>; during fruit sizing, switch to <strong>13:00:45 + Calcium Nitrate</strong> separately.
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 0.75rem;" data-i18n-html="dash_npk_desc_html">
+              Silver-black mulch aur subah drip irrigation chalayein. Phool aate samay <strong>NPK 12:61:00</strong> + <strong>Boron (1g/L)</strong> dein aur phal bante samay <strong>13:00:45 + Calcium Nitrate</strong> alag se dein.
             </p>
-            <a href="treatment.html?tab=fertilizers" class="btn btn-primary btn-sm">View Full NPK Schedule →</a>
+            <a href="treatment.html?tab=fertilizers" class="btn btn-primary btn-sm" data-i18n="dash_npk_btn">Poora NPK Schedule Dekhein →</a>
           </div>
         </div>
       </div>
@@ -145,13 +151,13 @@
         <div style="display: flex; gap: 1.1rem; align-items: flex-start;">
           <div style="font-size: 2.5rem;">🏛️</div>
           <div style="flex: 1;">
-            <h3 style="color: #1e3a8a; font-weight: 700; margin-bottom: 0.3rem;">
-              Govt Schemes & 24x7 Kisan Helpline
+            <h3 style="color: #1e3a8a; font-weight: 700; margin-bottom: 0.3rem;" data-i18n="dash_schemes_title">
+              Sarkari Yojnaein &amp; 24x7 Kisan Helpline
             </h3>
-            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 0.75rem;">
-              Access PM-KISAN, PMFBY Crop Insurance, 45–55% Drip Subsidy (PMKSY), and toll-free Kisan Call Centre at <strong>1800-180-1551</strong>.
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 0.75rem;" data-i18n-html="dash_schemes_desc_html">
+              PM-KISAN, PMFBY Fasal Bima, 45–55% Drip Subsidy (PMKSY), aur toll-free Kisan Call Centre <strong>1800-180-1551</strong> ka labh uthayein.
             </p>
-            <a href="treatment.html?tab=schemes" class="btn btn-secondary btn-sm">Explore Schemes & Varieties →</a>
+            <a href="treatment.html?tab=schemes" class="btn btn-secondary btn-sm" data-i18n="dash_schemes_btn">Yojnaein &amp; Kismein Dekhein →</a>
           </div>
         </div>
       </div>
@@ -162,44 +168,44 @@
   <div id="new-crop-modal" class="loading-overlay" style="display: none; background: rgba(15, 23, 42, 0.6);">
     <div class="card" style="width: 100%; max-width: 520px; margin: 1rem; position: relative;">
       <div class="card-header">
-        <h3 class="card-title">🌱 Register New Crop Plot / नया खेत जोड़ें</h3>
+        <h3 class="card-title" data-i18n="modal_add_plot_title">🌱 Naya Fasal Plot Register Karein</h3>
         <button onclick="closeNewCropModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
       </div>
 
       <form id="new-crop-form" onsubmit="handleCreateCrop(event)">
         <div class="form-group">
-          <label class="form-label" for="crop-plot-name">Plot Identifier / खेत का नाम *</label>
-          <input type="text" id="crop-plot-name" class="form-control" placeholder="e.g. North Field - Plot #2" required>
+          <label class="form-label" for="crop-plot-name" data-i18n="modal_plot_name">Khet / Plot ka Naam *</label>
+          <input type="text" id="crop-plot-name" class="form-control" data-i18n-placeholder="modal_plot_name_ph" placeholder="jaise: North Field - Plot #2" required>
         </div>
 
         <div class="grid grid-2" style="gap: 1rem;">
           <div class="form-group">
-            <label class="form-label" for="crop-type">Crop Type / फसल *</label>
+            <label class="form-label" for="crop-type" data-i18n="modal_crop_type">Fasal ka Prakar *</label>
             <input type="text" id="crop-type" class="form-control" value="Tomato" readonly>
           </div>
           <div class="form-group">
-            <label class="form-label" for="crop-variety">Variety / किस्म</label>
-            <input type="text" id="crop-variety" class="form-control" placeholder="e.g. Arka Rakshak / Abhinav" value="Arka Rakshak">
+            <label class="form-label" for="crop-variety" data-i18n="modal_variety">Kism (Variety)</label>
+            <input type="text" id="crop-variety" class="form-control" data-i18n-placeholder="modal_variety_ph" placeholder="jaise: Arka Rakshak / Abhinav" value="Arka Rakshak">
           </div>
         </div>
 
         <div class="grid grid-2" style="gap: 1rem;">
           <div class="form-group">
-            <label class="form-label" for="crop-area">Area (Acres) / क्षेत्रफल *</label>
+            <label class="form-label" for="crop-area" data-i18n="modal_area">Kshetrafal (Acres) *</label>
             <input type="number" step="0.1" id="crop-area" class="form-control" placeholder="1.5" value="1.0" required>
           </div>
           <div class="form-group">
-            <label class="form-label" for="crop-irrigation">Irrigation / सिंचाई</label>
+            <label class="form-label" for="crop-irrigation" data-i18n="modal_irrigation">Sinchai (Irrigation)</label>
             <select id="crop-irrigation" class="form-control">
-              <option value="Drip" selected>Drip (टपक सिंचाई)</option>
-              <option value="Sprinkler">Sprinkler (फव्वारा)</option>
-              <option value="Flood">Flood (खुली सिंचाई)</option>
+              <option value="Drip" selected data-i18n="modal_irr_drip">Drip (Tapak Sinchai)</option>
+              <option value="Sprinkler" data-i18n="modal_irr_sprinkler">Sprinkler (Fawara)</option>
+              <option value="Flood" data-i18n="modal_irr_flood">Flood (Khuli Sinchai)</option>
             </select>
           </div>
         </div>
 
-        <button type="submit" id="save-crop-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
-          Save Plot / खेत सुरक्षित करें
+        <button type="submit" id="save-crop-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;" data-i18n="modal_save_plot">
+          Plot Save Karein
         </button>
       </form>
     </div>
@@ -207,14 +213,15 @@
 
   <!-- Mobile Bottom Nav -->
   <nav class="mobile-bottom-nav">
-    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
-    <a href="dashboard.html" class="bottom-nav-item active"><span class="icon">📊</span><span>Dashboard</span></a>
-    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
-    <a href="history.html" class="bottom-nav-item"><span class="icon">📜</span><span>History</span></a>
-    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span data-i18n="mnav_home">Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item active"><span class="icon">📊</span><span data-i18n="mnav_dashboard">Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span data-i18n="mnav_scan">Scan</span></a>
+    <a href="history.html" class="bottom-nav-item"><span class="icon">📜</span><span data-i18n="mnav_history">History</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span data-i18n="mnav_sahayak">Sahayak</span></a>
   </nav>
 
   <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/chatbot.js"></script>
@@ -235,48 +242,68 @@
       'Coimbatore', 'Salem', 'Surat', 'Ludhiana'
     ];
 
+    let cachedCrops = null;
+    let cachedDiagnoses = null;
+    let cachedWeatherIntel = null;
+
     async function loadDashboardData() {
       try {
         loadWeather();
 
         const cropRes = await api.get('/api/crops');
-        renderCrops(cropRes.crops || []);
+        cachedCrops = cropRes.crops || [];
+        renderCrops(cachedCrops);
 
         const diagRes = await api.get('/api/diagnosis/history?limit=10');
-        const diagnoses = diagRes.diagnoses || [];
-        renderRecentScans(diagnoses);
+        cachedDiagnoses = diagRes.diagnoses || [];
+        renderRecentScans(cachedDiagnoses);
 
         document.getElementById('stat-plots').textContent = cropRes.count || 0;
         document.getElementById('stat-scans').textContent = diagRes.total || 0;
 
-        const pendingCount = diagnoses.filter(d => d.expertReviewRequested && (!d.expertReviewId || d.expertReviewId.status === 'pending' || d.expertReviewId.status === 'assigned')).length;
+        const pendingCount = cachedDiagnoses.filter(d => d.expertReviewRequested && (!d.expertReviewId || d.expertReviewId.status === 'pending' || d.expertReviewId.status === 'assigned')).length;
         document.getElementById('stat-reviews').textContent = pendingCount;
 
-        const infoReq = diagnoses.find(d => d.expertReviewId && d.expertReviewId.status === 'info_requested');
-        const alertBanner = document.getElementById('farmer-alerts-banner');
-        if (infoReq && alertBanner) {
-          alertBanner.style.display = 'block';
-          alertBanner.innerHTML = `
-            <div class="card" style="border-left: 6px solid var(--warning); background: #fffbeb; padding: 1rem 1.25rem;">
-              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-                <div style="display: flex; gap: 0.75rem; align-items: center;">
-                  <span style="font-size: 1.75rem;">⚠️</span>
-                  <div>
-                    <strong style="color: #92400e; font-size: 1rem;">Action Required: Agronomist Requested More Information!</strong>
-                    <div style="color: #78350f; font-size: 0.85rem; margin-top: 0.2rem;">
-                      "${ui.escapeHtml(infoReq.expertReviewId.infoRequestedNotes || 'Please upload a clearer photograph or answer field inquiries.')}"
-                    </div>
-                  </div>
-                </div>
-                <a href="diagnosis.html?id=${infoReq._id}" class="btn btn-warning btn-sm">
-                  Respond & Upload Photo 📷
-                </a>
-              </div>
-            </div>
-          `;
-        }
+        renderInfoRequestBanner();
       } catch (err) {
         ui.showToast('Failed to load dashboard telemetry: ' + err.message, 'error');
+      }
+    }
+
+    function renderInfoRequestBanner() {
+      if (!cachedDiagnoses) return;
+      const infoReq = cachedDiagnoses.find(d => d.expertReviewId && d.expertReviewId.status === 'info_requested');
+      const alertBanner = document.getElementById('farmer-alerts-banner');
+      if (infoReq && alertBanner) {
+        alertBanner.style.display = 'block';
+        const title = i18n.pick({
+          en: 'Action Required: Agronomist Requested More Information!',
+          hi: 'कार्रवाई आवश्यक: कृषि विशेषज्ञ ने अतिरिक्त जानकारी मांगी है!',
+          hl: 'Action Zaroori Hai: Krishi Expert ne aur jaankari mangi hai!'
+        });
+        const btnTxt = i18n.pick({
+          en: 'Respond & Upload Photo 📷',
+          hi: 'उत्तर दें व फोटो अपलोड करें 📷',
+          hl: 'Jawab Dein & Photo Upload Karein 📷'
+        });
+        alertBanner.innerHTML = `
+          <div class="card" style="border-left: 6px solid var(--warning); background: #fffbeb; padding: 1rem 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+              <div style="display: flex; gap: 0.75rem; align-items: center;">
+                <span style="font-size: 1.75rem;">⚠️</span>
+                <div>
+                  <strong style="color: #92400e; font-size: 1rem;">${title}</strong>
+                  <div style="color: #78350f; font-size: 0.85rem; margin-top: 0.2rem;">
+                    "${ui.escapeHtml(infoReq.expertReviewId.infoRequestedNotes || 'Please upload a clearer photograph or answer field inquiries.')}"
+                  </div>
+                </div>
+              </div>
+              <a href="diagnosis.html?id=${infoReq._id}" class="btn btn-warning btn-sm">
+                ${btnTxt}
+              </a>
+            </div>
+          </div>
+        `;
       }
     }
 
@@ -284,21 +311,29 @@
 
     async function detectLocation() {
       if (!navigator.geolocation) {
-        ui.showToast('Geolocation is not supported by your browser', 'warning');
+        ui.showToast(i18n.pick({
+          en: 'Geolocation is not supported by your browser',
+          hi: 'आपका ब्राउज़र GPS स्थान का समर्थन नहीं करता है',
+          hl: 'Aapka browser GPS location support nahi karta'
+        }), 'warning');
         return;
       }
-      ui.showLoading('Detecting field coordinates via GPS...');
+      ui.showLoading(i18n.pick({
+        en: 'Detecting field coordinates via GPS...',
+        hi: 'GPS के माध्यम से खेत का स्थान पहचाना जा रहा है...',
+        hl: 'GPS se khet ki location detect ho rahi hai...'
+      }));
       navigator.geolocation.getCurrentPosition(
         async (position) => {
           ui.hideLoading();
           const lat = position.coords.latitude;
           const lon = position.coords.longitude;
-          ui.showToast(`GPS Location acquired (${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E)`, 'success');
+          ui.showToast(`GPS Location (${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E)`, 'success');
           await loadWeather(null, lat, lon);
         },
         (error) => {
           ui.hideLoading();
-          ui.showToast('Unable to retrieve GPS coordinates: ' + error.message, 'warning');
+          ui.showToast('GPS Error: ' + error.message, 'warning');
         },
         { timeout: 8000 }
       );
@@ -315,92 +350,109 @@
         }
 
         const res = await api.get(queryUrl);
-        const intel = res.data;
-        if (!intel) return;
-
-        const curr = intel.currentWeather;
-        const f24 = intel.forecast24h || {};
-        const risks = intel.riskAssessment.diseaseRisks;
-        const overall = intel.riskAssessment.overallRiskLevel;
-
-        document.getElementById('stat-fungal').textContent = `${overall} Risk`;
-
-        const bannerContainer = document.getElementById('weather-banner-container');
-        bannerContainer.innerHTML = `
-          <div class="card weather-banner" style="border: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 1rem;">
-              <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <span style="font-size: 2.1rem;">🌦</span>
-                <div>
-                  <h3 style="font-size: 1.25rem; font-weight: 700; color: #f8fafc; margin: 0;">
-                    Microclimate Disease Risk Intelligence
-                  </h3>
-                  <div style="font-size: 0.85rem; color: #94a3b8;">
-                    ${intel.location.district}, ${intel.location.state} • ${intel.location.coordinates.lat.toFixed(2)}°N, ${intel.location.coordinates.lon.toFixed(2)}°E (${curr.dataSource})
-                  </div>
-                </div>
-              </div>
-
-              <div style="display: flex; gap: 0.5rem; align-items: center;">
-                <select id="district-picker" onchange="loadWeather(this.value)" style="background: #334155; color: #fff; border: 1px solid #475569; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
-                  ${ALL_DISTRICTS.map(d => `
-                    <option value="${d}" ${d.toLowerCase() === intel.location.district.toLowerCase() ? 'selected' : ''}>${d}</option>
-                  `).join('')}
-                </select>
-
-                <button onclick="detectLocation()" class="btn btn-outline btn-sm" style="background: rgba(255,255,255,0.08); border-color: #64748b; color: #f8fafc;">
-                  📍 Detect GPS
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-4" style="gap: 1rem; margin-bottom: 1.25rem;">
-              <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid #38bdf8;">
-                <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Field Atmosphere</div>
-                <div style="font-size: 1.85rem; font-weight: 800; color: #f8fafc; margin: 0.2rem 0;">${curr.temperature}°C</div>
-                <div style="font-size: 0.82rem; color: #cbd5e1;">RH: <strong>${curr.humidity}%</strong> • Rain: <strong>${curr.rainMm} mm</strong></div>
-                <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem;">24h Max RH: ${f24.maxHumidity || curr.humidity}%</div>
-              </div>
-
-              <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid ${risks.lateBlight.riskLevel === 'High' ? '#ef4444' : (risks.lateBlight.riskLevel === 'Moderate' ? '#f59e0b' : '#22c55e')};">
-                <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Late Blight (Phytophthora)</div>
-                <div style="font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin: 0.25rem 0;">${risks.lateBlight.riskLevel.toUpperCase()} RISK</div>
-                <div style="font-size: 0.78rem; color: #cbd5e1;">Wallin Blight Units: ${curr.humidity >= 85 ? 'Elevated' : 'Sub-critical'}</div>
-              </div>
-
-              <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid ${risks.earlyBlight.riskLevel === 'High' ? '#ef4444' : (risks.earlyBlight.riskLevel === 'Moderate' ? '#f59e0b' : '#22c55e')};">
-                <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Early Blight (Alternaria)</div>
-                <div style="font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin: 0.25rem 0;">${risks.earlyBlight.riskLevel.toUpperCase()} RISK</div>
-                <div style="font-size: 0.78rem; color: #cbd5e1;">Foliar dew & warmth window</div>
-              </div>
-
-              <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid ${risks.bacterialSpot.riskLevel === 'High' ? '#ef4444' : (risks.bacterialSpot.riskLevel === 'Moderate' ? '#f59e0b' : '#22c55e')};">
-                <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Bacterial Leaf Spot</div>
-                <div style="font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin: 0.25rem 0;">${risks.bacterialSpot.riskLevel.toUpperCase()} RISK</div>
-                <div style="font-size: 0.78rem; color: #cbd5e1;">Rain splash transmission risk</div>
-              </div>
-            </div>
-
-            <div style="background: rgba(0,0,0,0.28); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 0.75rem;">
-              <div style="font-size: 0.9rem; margin-bottom: 0.35rem;">
-                <strong style="color: #38bdf8;">Epidemiological Rationale:</strong>
-                ${risks.lateBlight.riskLevel !== 'Low' ? risks.lateBlight.biologicalReasoning : (risks.earlyBlight.riskLevel !== 'Low' ? risks.earlyBlight.biologicalReasoning : risks.bacterialSpot.biologicalReasoning)}
-              </div>
-              <div style="font-size: 0.85rem; color: #e2e8f0;">
-                <strong style="color: #4ade80;">Preventive Scouting Advisory:</strong>
-                ${risks.lateBlight.riskLevel !== 'Low' ? risks.lateBlight.actionableAdvice : (risks.earlyBlight.riskLevel !== 'Low' ? risks.earlyBlight.actionableAdvice : risks.bacterialSpot.actionableAdvice)}
-              </div>
-            </div>
-
-            <div style="font-size: 0.75rem; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
-              <span>⚠️</span>
-              <span>${intel.riskAssessment.guardrailDisclaimer}</span>
-            </div>
-          </div>
-        `;
+        cachedWeatherIntel = res.data;
+        renderWeatherBanner(cachedWeatherIntel);
       } catch (e) {
         console.warn('Weather intelligence fetch error:', e);
       }
+    }
+
+    function renderWeatherBanner(intel) {
+      if (!intel) return;
+      const curr = intel.currentWeather;
+      const f24 = intel.forecast24h || {};
+      const risks = intel.riskAssessment.diseaseRisks;
+      const overall = intel.riskAssessment.overallRiskLevel;
+
+      const riskWord = i18n.pick({ en: 'Risk', hi: 'जोखिम', hl: 'Risk' });
+      document.getElementById('stat-fungal').textContent = `${overall} ${riskWord}`;
+
+      const bannerContainer = document.getElementById('weather-banner-container');
+      const titleTxt = i18n.pick({
+        en: 'Microclimate Disease Risk Intelligence',
+        hi: 'स्थानीय मौसम एवं रोग जोखिम चेतावनी',
+        hl: 'Microclimate Fasal Rog Risk Intelligence'
+      });
+      const gpsBtnTxt = i18n.pick({ en: '📍 Detect GPS', hi: '📍 GPS पहचानें', hl: '📍 GPS Detect' });
+      const atmLbl = i18n.pick({ en: 'Field Atmosphere', hi: 'खेत का मौसम', hl: 'Khet ka Mausam' });
+      const lbLbl = i18n.pick({ en: 'Late Blight (Phytophthora)', hi: 'पछेती झुलसा', hl: 'Late Blight (Pacheti Jhulsa)' });
+      const ebLbl = i18n.pick({ en: 'Early Blight (Alternaria)', hi: 'अगेती झुलसा', hl: 'Early Blight (Ageti Jhulsa)' });
+      const bsLbl = i18n.pick({ en: 'Bacterial Leaf Spot', hi: 'जीवाणु धब्बा रोग', hl: 'Bacterial Spot (Jivanu Dhabba)' });
+      const ratLbl = i18n.pick({ en: 'Epidemiological Rationale:', hi: 'वैज्ञानिक कारण:', hl: 'Vigyanik Kaaran:' });
+      const advLbl = i18n.pick({ en: 'Preventive Scouting Advisory:', hi: 'रोकथाम सलाह:', hl: 'Bachav ki Salah:' });
+      const rhTxt = i18n.pick({ en: 'RH', hi: 'नमी', hl: 'Nami (RH)' });
+      const rainTxt = i18n.pick({ en: 'Rain', hi: 'वर्षा', hl: 'Barish' });
+
+      bannerContainer.innerHTML = `
+        <div class="card weather-banner" style="border: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 2.1rem;">🌦</span>
+              <div>
+                <h3 style="font-size: 1.25rem; font-weight: 700; color: #f8fafc; margin: 0;">${titleTxt}</h3>
+                <div style="font-size: 0.85rem; color: #94a3b8;">
+                  ${intel.location.district}, ${intel.location.state} • ${intel.location.coordinates.lat.toFixed(2)}°N, ${intel.location.coordinates.lon.toFixed(2)}°E (${curr.dataSource})
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <select id="district-picker" onchange="loadWeather(this.value)" style="background: #334155; color: #fff; border: 1px solid #475569; padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem;">
+                ${ALL_DISTRICTS.map(d => `
+                  <option value="${d}" ${d.toLowerCase() === intel.location.district.toLowerCase() ? 'selected' : ''}>${d}</option>
+                `).join('')}
+              </select>
+
+              <button onclick="detectLocation()" class="btn btn-outline btn-sm" style="background: rgba(255,255,255,0.08); border-color: #64748b; color: #f8fafc;">
+                ${gpsBtnTxt}
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-4" style="gap: 1rem; margin-bottom: 1.25rem;">
+            <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid #38bdf8;">
+              <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">${atmLbl}</div>
+              <div style="font-size: 1.85rem; font-weight: 800; color: #f8fafc; margin: 0.2rem 0;">${curr.temperature}°C</div>
+              <div style="font-size: 0.82rem; color: #cbd5e1;">${rhTxt}: <strong>${curr.humidity}%</strong> • ${rainTxt}: <strong>${curr.rainMm} mm</strong></div>
+              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem;">24h Max RH: ${f24.maxHumidity || curr.humidity}%</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid ${risks.lateBlight.riskLevel === 'High' ? '#ef4444' : (risks.lateBlight.riskLevel === 'Moderate' ? '#f59e0b' : '#22c55e')};">
+              <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">${lbLbl}</div>
+              <div style="font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin: 0.25rem 0;">${risks.lateBlight.riskLevel.toUpperCase()} ${riskWord.toUpperCase()}</div>
+              <div style="font-size: 0.78rem; color: #cbd5e1;">Wallin Blight Units: ${curr.humidity >= 85 ? 'Elevated' : 'Sub-critical'}</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid ${risks.earlyBlight.riskLevel === 'High' ? '#ef4444' : (risks.earlyBlight.riskLevel === 'Moderate' ? '#f59e0b' : '#22c55e')};">
+              <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">${ebLbl}</div>
+              <div style="font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin: 0.25rem 0;">${risks.earlyBlight.riskLevel.toUpperCase()} ${riskWord.toUpperCase()}</div>
+              <div style="font-size: 0.78rem; color: #cbd5e1;">Foliar dew &amp; warmth window</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.07); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid ${risks.bacterialSpot.riskLevel === 'High' ? '#ef4444' : (risks.bacterialSpot.riskLevel === 'Moderate' ? '#f59e0b' : '#22c55e')};">
+              <div style="font-size: 0.74rem; text-transform: uppercase; color: #94a3b8; font-weight: 700;">${bsLbl}</div>
+              <div style="font-size: 1.3rem; font-weight: 800; color: #f8fafc; margin: 0.25rem 0;">${risks.bacterialSpot.riskLevel.toUpperCase()} ${riskWord.toUpperCase()}</div>
+              <div style="font-size: 0.78rem; color: #cbd5e1;">Rain splash transmission risk</div>
+            </div>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.28); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 0.75rem;">
+            <div style="font-size: 0.9rem; margin-bottom: 0.35rem;">
+              <strong style="color: #38bdf8;">${ratLbl}</strong>
+              ${risks.lateBlight.riskLevel !== 'Low' ? risks.lateBlight.biologicalReasoning : (risks.earlyBlight.riskLevel !== 'Low' ? risks.earlyBlight.biologicalReasoning : risks.bacterialSpot.biologicalReasoning)}
+            </div>
+            <div style="font-size: 0.85rem; color: #e2e8f0;">
+              <strong style="color: #4ade80;">${advLbl}</strong>
+              ${risks.lateBlight.riskLevel !== 'Low' ? risks.lateBlight.actionableAdvice : (risks.earlyBlight.riskLevel !== 'Low' ? risks.earlyBlight.actionableAdvice : risks.bacterialSpot.actionableAdvice)}
+            </div>
+          </div>
+
+          <div style="font-size: 0.75rem; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
+            <span>⚠️</span>
+            <span>${intel.riskAssessment.guardrailDisclaimer}</span>
+          </div>
+        </div>
+      `;
     }
 
     function renderCrops(crops) {
@@ -409,13 +461,17 @@
         container.innerHTML = `
           <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
             <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌱</div>
-            <div style="font-weight: 600; margin-bottom: 0.5rem;">No crop plots registered yet</div>
-            <p style="font-size: 0.85rem; margin-bottom: 1rem;">Register your tomato field to enable AI scans and recovery tracking.</p>
-            <button onclick="openNewCropModal()" class="btn btn-primary btn-sm">+ Register First Plot</button>
+            <div style="font-weight: 600; margin-bottom: 0.5rem;">${i18n.pick({ en: 'No crop plots registered yet', hi: 'अभी तक कोई खेत पंजीकृत नहीं है', hl: 'Abhi tak koi khet register nahi hua' })}</div>
+            <p style="font-size: 0.85rem; margin-bottom: 1rem;">${i18n.pick({ en: 'Register your tomato field to enable AI scans and recovery tracking.', hi: 'एआई जांच और सुधार ट्रैकिंग शुरू करने के लिए अपना खेत जोड़ें।', hl: 'AI scan aur recovery tracking shuru karne ke liye apna khet jodein.' })}</p>
+            <button onclick="openNewCropModal()" class="btn btn-primary btn-sm">${i18n.pick({ en: '+ Register First Plot', hi: '+ पहला खेत जोड़ें', hl: '+ Pehla Khet Jodein' })}</button>
           </div>
         `;
         return;
       }
+
+      const irrLbl = i18n.pick({ en: 'Irrigation', hi: 'सिंचाई', hl: 'Sinchai' });
+      const acreLbl = i18n.pick({ en: 'Acres', hi: 'एकड़', hl: 'Acres' });
+      const scanBtnLbl = i18n.pick({ en: 'Scan Plot 📷', hi: 'खेत जांचें 📷', hl: 'Plot Scan Karein 📷' });
 
       container.innerHTML = `
         <div style="display: flex; flex-direction: column; gap: 0.75rem;">
@@ -424,10 +480,10 @@
               <div>
                 <strong style="color: var(--primary-dark); font-size: 1.02rem;">${ui.escapeHtml(c.plotName)}</strong>
                 <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.2rem;">
-                  ${ui.escapeHtml(c.cropType)} (${ui.escapeHtml(c.variety)}) • ${c.areaAcres} Acres • Irrigation: ${ui.escapeHtml(c.irrigationType)}
+                  ${ui.escapeHtml(c.cropType)} (${ui.escapeHtml(c.variety)}) • ${c.areaAcres} ${acreLbl} • ${irrLbl}: ${ui.escapeHtml(c.irrigationType)}
                 </div>
               </div>
-              <a href="upload.html?cropId=${c._id}" class="btn btn-outline btn-sm">Scan Plot 📷</a>
+              <a href="upload.html?cropId=${c._id}" class="btn btn-outline btn-sm">${scanBtnLbl}</a>
             </div>
           `).join('')}
         </div>
@@ -440,18 +496,19 @@
         container.innerHTML = `
           <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
             <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔬</div>
-            <div style="font-weight: 600; margin-bottom: 0.5rem;">No leaf diagnoses recorded yet</div>
-            <p style="font-size: 0.85rem; margin-bottom: 1rem;">Photograph an affected leaf to receive instant diagnosis & treatments.</p>
-            <a href="upload.html" class="btn btn-primary btn-sm">Scan Leaf Now</a>
+            <div style="font-weight: 600; margin-bottom: 0.5rem;">${i18n.pick({ en: 'No leaf diagnoses recorded yet', hi: 'अभी तक कोई पत्ता जांच दर्ज नहीं है', hl: 'Abhi tak koi patta scan record nahi hai' })}</div>
+            <p style="font-size: 0.85rem; margin-bottom: 1rem;">${i18n.pick({ en: 'Photograph an affected leaf to receive instant diagnosis & treatments.', hi: 'तुरंत निदान व उपचार पाने के लिए प्रभावित पत्ते का फोटो अपलोड करें।', hl: 'Turant diagnosis aur upchaar paane ke liye patte ki photo upload karein.' })}</p>
+            <a href="upload.html" class="btn btn-primary btn-sm">${i18n.pick({ en: 'Scan Leaf Now', hi: 'अभी पत्ता जांचें', hl: 'Abhi Scan Karein' })}</a>
           </div>
         `;
         return;
       }
 
+      const reportBtnLbl = i18n.pick({ en: 'Report ↗', hi: 'रिपोर्ट ↗', hl: 'Report ↗' });
       container.innerHTML = `
         <div style="display: flex; flex-direction: column; gap: 0.75rem;">
           ${scans.map(s => {
-            const plotName = s.cropRecordId ? s.cropRecordId.plotName : 'General Field';
+            const plotName = s.cropRecordId ? s.cropRecordId.plotName : i18n.pick({ en: 'General Field', hi: 'सामान्य खेत', hl: 'General Khet' });
             return `
               <div style="padding: 0.85rem 1rem; border-radius: var(--radius-md); background: var(--bg-page); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                 <div>
@@ -462,7 +519,7 @@
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
                   ${ui.renderConfidenceBadge(s.confidenceTier, s.confidenceScore)}
-                  <a href="diagnosis.html?id=${s._id}" class="btn btn-secondary btn-sm">Report ↗</a>
+                  <a href="diagnosis.html?id=${s._id}" class="btn btn-secondary btn-sm">${reportBtnLbl}</a>
                 </div>
               </div>
             `;
@@ -483,7 +540,7 @@
       e.preventDefault();
       const saveBtn = document.getElementById('save-crop-btn');
       saveBtn.disabled = true;
-      saveBtn.innerHTML = '<span class="spinner"></span> Saving...';
+      saveBtn.innerHTML = `<span class="spinner"></span> ${i18n.pick({ en: 'Saving...', hi: 'सहेजा जा रहा है...', hl: 'Save ho raha hai...' })}`;
 
       try {
         const payload = {
@@ -496,7 +553,11 @@
 
         const res = await api.post('/api/crops', payload);
         if (res.success) {
-          ui.showToast(`Plot '${payload.plotName}' successfully created!`, 'success');
+          ui.showToast(i18n.pick({
+            en: `Plot '${payload.plotName}' successfully created!`,
+            hi: `खेत '${payload.plotName}' सफलतापूर्वक जोड़ा गया!`,
+            hl: `Plot '${payload.plotName}' successfully save ho gaya!`
+          }), 'success');
           closeNewCropModal();
           loadDashboardData();
         }
@@ -504,11 +565,19 @@
         ui.showToast(err.message, 'error');
       } finally {
         saveBtn.disabled = false;
-        saveBtn.innerHTML = 'Save Plot / खेत सुरक्षित करें';
+        saveBtn.textContent = t('modal_save_plot');
       }
     }
 
     document.addEventListener('DOMContentLoaded', loadDashboardData);
+    document.addEventListener('anna:langChange', () => {
+      if (cachedWeatherIntel) renderWeatherBanner(cachedWeatherIntel);
+      if (cachedCrops) renderCrops(cachedCrops);
+      if (cachedDiagnoses) {
+        renderRecentScans(cachedDiagnoses);
+        renderInfoRequestBanner();
+      }
+    });
   </script>
 </body>
 </html>

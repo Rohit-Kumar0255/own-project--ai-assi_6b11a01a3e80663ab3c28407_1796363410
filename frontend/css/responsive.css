@@ -206,13 +206,17 @@
     display: none;
   }
 
+  .lang-switcher,
   .language-switcher {
     margin-left: auto;
   }
 
+  .lang-switcher .ls-btn,
   .language-option {
-    min-width: 38px;
-    height: 32px;
+    min-width: 34px;
+    height: 30px;
+    padding: 0 0.45rem;
+    font-size: 0.72rem;
   }
 
   .nav-menu {

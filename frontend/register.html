@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Farmer Registration | किसान पंजीकरण — AnnadataAI</title>
+  <title data-i18n="title_register">Farmer Registration — AnnadataAI</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -15,12 +15,19 @@
       <a href="index.html" class="brand-logo">
         <div class="brand-icon">🌱</div>
         <div>
-          <span>AnnadataAI</span>
-          <span class="brand-subtitle">अन्नदाता एआई • Registration</span>
+          <span data-i18n="brand_name">AnnadataAI</span>
+          <span class="brand-subtitle" data-i18n="brand_subtitle_reg">Kisan Registration</span>
         </div>
       </a>
-      <div id="nav-auth-section">
-        <a href="login.html" class="btn btn-outline" style="min-height: 40px; padding: 0.5rem 1rem;">Already Registered? Login</a>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="lang-switcher" id="lang-switcher-bar" aria-label="Language switcher">
+          <button type="button" class="ls-btn" id="ls-en" onclick="applyLanguage('en')" title="English">EN</button>
+          <button type="button" class="ls-btn" id="ls-hi" onclick="applyLanguage('hi')" title="हिंदी">हिंदी</button>
+          <button type="button" class="ls-btn" id="ls-hl" onclick="applyLanguage('hl')" title="Hinglish">Hinglish</button>
+        </div>
+        <div id="nav-auth-section">
+          <a href="login.html" class="btn btn-outline" style="min-height: 40px; padding: 0.5rem 1rem;" data-i18n="reg_already_btn">Pehle se account hai? Login Karein</a>
+        </div>
       </div>
     </div>
   </header>
@@ -30,103 +37,70 @@
     <div class="container" style="max-width: 620px;">
       <div class="card" style="padding: 2.25rem; border-top: 5px solid var(--primary);">
         <div style="text-align: center; margin-bottom: 2rem;">
-          <h1 style="font-size: 1.85rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.25rem;">
-            Farmer Registration
+          <h1 style="font-size: 1.85rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.25rem;" data-i18n="reg_title">
+            Kisan Registration
           </h1>
-          <p style="color: var(--text-muted); font-size: 1rem;">
-            नया किसान खाता बनाएं • Join AnnadataAI Agricultural Network
+          <p style="color: var(--text-muted); font-size: 1rem;" data-i18n="reg_sub">
+            Naya kisan account banayein • AnnadataAI network se judein
           </p>
         </div>
 
         <form id="register-form" onsubmit="handleRegister(event)">
-          <!-- Name -->
           <div class="form-group">
             <label class="form-label" for="reg-name">
-              Full Name / पूरा नाम <span style="color: var(--danger);">*</span>
+              <span data-i18n="reg_name">Poora Naam</span> <span style="color: var(--danger);">*</span>
             </label>
-            <input type="text" id="reg-name" class="form-control" placeholder="e.g. Ramesh Patil / राजेश कुमार" required>
+            <input type="text" id="reg-name" class="form-control" data-i18n-placeholder="reg_name_ph" placeholder="jaise: Ramesh Patil" required>
           </div>
 
-          <!-- Email & Phone Grid -->
           <div class="grid grid-2" style="gap: 1rem;">
             <div class="form-group">
               <label class="form-label" for="reg-email">
-                Email / ईमेल <span style="color: var(--danger);">*</span>
+                <span data-i18n="reg_email">Email</span> <span style="color: var(--danger);">*</span>
               </label>
               <input type="email" id="reg-email" class="form-control" placeholder="kisan@example.com" required>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="reg-phone">
-                Mobile Number / मोबाइल नंबर
+              <label class="form-label" for="reg-phone" data-i18n="reg_phone">
+                Mobile Number
               </label>
               <input type="tel" id="reg-phone" class="form-control" placeholder="+91 98220 12345">
             </div>
           </div>
 
-          <!-- Password -->
           <div class="form-group">
             <label class="form-label" for="reg-password">
-              Password / पासवर्ड (Min 6 characters) <span style="color: var(--danger);">*</span>
+              <span data-i18n="reg_pass">Password (Kam se kam 6 characters)</span> <span style="color: var(--danger);">*</span>
             </label>
             <input type="password" id="reg-password" class="form-control" placeholder="••••••••" minlength="6" required>
           </div>
 
-          <!-- District & State Grid -->
           <div class="grid grid-2" style="gap: 1rem;">
             <div class="form-group">
               <label class="form-label" for="reg-district">
-                District / ज़िला <span style="color: var(--danger);">*</span>
+                <span data-i18n="reg_district">District / Jila</span> <span style="color: var(--danger);">*</span>
               </label>
-              <select id="reg-district" class="form-control" required>
-                <option value="Nashik" selected>Nashik (नाशिक)</option>
-                <option value="Pune">Pune (पुणे)</option>
-                <option value="Ahmednagar">Ahmednagar (अहमदनगर)</option>
-                <option value="Solapur">Solapur (सोलापुर)</option>
-                <option value="Satara">Satara (सतारा)</option>
-                <option value="Nagpur">Nagpur (नागपुर)</option>
-                <option value="Jalgaon">Jalgaon (जलगांव)</option>
-                <option value="Kolar">Kolar (कोलार)</option>
-                <option value="Bengaluru">Bengaluru (बेंगलुरु)</option>
-                <option value="Chittoor">Chittoor (चित्तूर)</option>
-                <option value="Madanapalle">Madanapalle (मदनपल्ले)</option>
-                <option value="Varanasi">Varanasi (वाराणसी)</option>
-                <option value="Lucknow">Lucknow (लखनऊ)</option>
-                <option value="Karnal">Karnal (करनाल)</option>
-                <option value="Indore">Indore (इंदौर)</option>
-                <option value="Jaipur">Jaipur (जयपुर)</option>
-                <option value="Patna">Patna (पटना)</option>
-                <option value="Coimbatore">Coimbatore (कोयंबटूर)</option>
-                <option value="Other">Other District</option>
-              </select>
+              <select id="reg-district" class="form-control" required></select>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="reg-state">
-                State / राज्य <span style="color: var(--danger);">*</span>
+                <span data-i18n="reg_state">State / Rajya</span> <span style="color: var(--danger);">*</span>
               </label>
-              <select id="reg-state" class="form-control" required>
-                <option value="Maharashtra" selected>Maharashtra (महाराष्ट्र)</option>
-                <option value="Karnataka">Karnataka (कर्नाटक)</option>
-                <option value="Andhra Pradesh">Andhra Pradesh (आंध्र प्रदेश)</option>
-                <option value="Uttar Pradesh">Uttar Pradesh (उत्तर प्रदेश)</option>
-                <option value="Madhya Pradesh">Madhya Pradesh (मध्य प्रदेश)</option>
-                <option value="Gujarat">Gujarat (गुजरात)</option>
-                <option value="Haryana">Haryana (हरियाणा)</option>
-                <option value="Other">Other</option>
-              </select>
+              <select id="reg-state" class="form-control" required></select>
             </div>
           </div>
 
-          <!-- Preferred Language & Role -->
           <div class="grid grid-2" style="gap: 1rem;">
             <div class="form-group">
-              <label class="form-label" for="reg-lang">
-                Preferred Language / भाषा
+              <label class="form-label" for="reg-lang" data-i18n="reg_lang">
+                Pasandida Bhasha
               </label>
               <select id="reg-lang" class="form-control">
-                <option value="en" selected>English</option>
+                <option value="en">English</option>
                 <option value="hi">हिंदी (Hindi)</option>
+                <option value="hl" selected>Hinglish</option>
                 <option value="mr">मराठी (Marathi)</option>
                 <option value="te">తెలుగు (Telugu)</option>
                 <option value="kn">ಕನ್ನಡ (Kannada)</option>
@@ -134,43 +108,88 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="reg-role">
-                Account Type / खाता प्रकार
+              <label class="form-label" for="reg-role" data-i18n="reg_role">
+                Account Type
               </label>
               <select id="reg-role" class="form-control" onchange="toggleSpecialization(this.value)">
-                <option value="farmer" selected>Farmer / किसान</option>
-                <option value="expert">Agronomist / कृषि विशेषज्ञ</option>
+                <option value="farmer" selected data-i18n="reg_role_farmer">Kisan</option>
+                <option value="expert" data-i18n="reg_role_expert">Krishi Expert</option>
               </select>
             </div>
           </div>
 
-          <!-- Expert Specialization (Conditional) -->
           <div id="spec-group" class="form-group" style="display: none;">
-            <label class="form-label" for="reg-spec">
-              Agronomy Specialization / विशेषज्ञता क्षेत्र
+            <label class="form-label" for="reg-spec" data-i18n="reg_spec">
+              Expert Specialization
             </label>
-            <input type="text" id="reg-spec" class="form-control" placeholder="e.g. Solanaceous Vegetable Pathology / ICAR KVK Specialist">
+            <input type="text" id="reg-spec" class="form-control" data-i18n-placeholder="reg_spec_ph" placeholder="jaise: Sabzi Rog Visheshagya / ICAR KVK Specialist">
           </div>
 
           <button type="submit" id="reg-submit-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
             <span>🌾</span>
-            <span>Create Account / खाता बनाएं</span>
+            <span data-i18n="reg_submit">Account Banayein</span>
           </button>
         </form>
 
         <div style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-muted);">
-          Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Login here / लॉगिन करें</a>
+          <span data-i18n="reg_has_acc">Pehle se account hai?</span>
+          <a href="login.html" style="color: var(--primary); font-weight: 600; text-decoration: none;" data-i18n="reg_login_link">Yahan login karein</a>
         </div>
       </div>
     </div>
   </main>
 
   <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/chatbot.js"></script>
   <script src="js/chatbot-widget.js"></script>
   <script>
+    const DISTRICTS = [
+      { value: 'Nashik', en: 'Nashik', hi: 'नाशिक', hl: 'Nashik' },
+      { value: 'Pune', en: 'Pune', hi: 'पुणे', hl: 'Pune' },
+      { value: 'Ahmednagar', en: 'Ahmednagar', hi: 'अहमदनगर', hl: 'Ahmednagar' },
+      { value: 'Solapur', en: 'Solapur', hi: 'सोलापुर', hl: 'Solapur' },
+      { value: 'Satara', en: 'Satara', hi: 'सतारा', hl: 'Satara' },
+      { value: 'Nagpur', en: 'Nagpur', hi: 'नागपुर', hl: 'Nagpur' },
+      { value: 'Jalgaon', en: 'Jalgaon', hi: 'जलगांव', hl: 'Jalgaon' },
+      { value: 'Kolar', en: 'Kolar', hi: 'कोलार', hl: 'Kolar' },
+      { value: 'Bengaluru', en: 'Bengaluru', hi: 'बेंगलुरु', hl: 'Bengaluru' },
+      { value: 'Chittoor', en: 'Chittoor', hi: 'चित्तूर', hl: 'Chittoor' },
+      { value: 'Madanapalle', en: 'Madanapalle', hi: 'मदनपल्ले', hl: 'Madanapalle' },
+      { value: 'Varanasi', en: 'Varanasi', hi: 'वाराणसी', hl: 'Varanasi' },
+      { value: 'Lucknow', en: 'Lucknow', hi: 'लखनऊ', hl: 'Lucknow' },
+      { value: 'Karnal', en: 'Karnal', hi: 'करनाल', hl: 'Karnal' },
+      { value: 'Indore', en: 'Indore', hi: 'इंदौर', hl: 'Indore' },
+      { value: 'Jaipur', en: 'Jaipur', hi: 'जयपुर', hl: 'Jaipur' },
+      { value: 'Patna', en: 'Patna', hi: 'पटना', hl: 'Patna' },
+      { value: 'Coimbatore', en: 'Coimbatore', hi: 'कोयंबटूर', hl: 'Coimbatore' },
+      { value: 'Other', en: 'Other District', hi: 'अन्य ज़िला', hl: 'Anya Jila / Other' }
+    ];
+
+    const STATES = [
+      { value: 'Maharashtra', en: 'Maharashtra', hi: 'महाराष्ट्र', hl: 'Maharashtra' },
+      { value: 'Karnataka', en: 'Karnataka', hi: 'कर्नाटक', hl: 'Karnataka' },
+      { value: 'Andhra Pradesh', en: 'Andhra Pradesh', hi: 'आंध्र प्रदेश', hl: 'Andhra Pradesh' },
+      { value: 'Uttar Pradesh', en: 'Uttar Pradesh', hi: 'उत्तर प्रदेश', hl: 'Uttar Pradesh' },
+      { value: 'Madhya Pradesh', en: 'Madhya Pradesh', hi: 'मध्य प्रदेश', hl: 'Madhya Pradesh' },
+      { value: 'Gujarat', en: 'Gujarat', hi: 'गुजरात', hl: 'Gujarat' },
+      { value: 'Haryana', en: 'Haryana', hi: 'हरियाणा', hl: 'Haryana' },
+      { value: 'Other', en: 'Other', hi: 'अन्य', hl: 'Anya / Other' }
+    ];
+
+    function populateLocationSelects() {
+      const lang = i18n.lang();
+      const dSel = document.getElementById('reg-district');
+      const sSel = document.getElementById('reg-state');
+      const dPrev = dSel.value || 'Nashik';
+      const sPrev = sSel.value || 'Maharashtra';
+
+      dSel.innerHTML = DISTRICTS.map(d => `<option value="${d.value}" ${d.value === dPrev ? 'selected' : ''}>${d[lang] || d.en}</option>`).join('');
+      sSel.innerHTML = STATES.map(s => `<option value="${s.value}" ${s.value === sPrev ? 'selected' : ''}>${s[lang] || s.en}</option>`).join('');
+    }
+
     function toggleSpecialization(role) {
       const specGroup = document.getElementById('spec-group');
       specGroup.style.display = (role === 'expert') ? 'block' : 'none';
@@ -180,9 +199,11 @@
       e.preventDefault();
       const submitBtn = document.getElementById('reg-submit-btn');
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner"></span> Registering... कृपया प्रतीक्षा करें...';
+      const waitTxt = i18n.pick({ en: 'Registering...', hi: 'पंजीकरण हो रहा है...', hl: 'Register ho raha hai...' });
+      submitBtn.innerHTML = `<span class="spinner"></span> ${waitTxt}`;
 
       try {
+        const selectedLang = document.getElementById('reg-lang').value;
         const payload = {
           name: document.getElementById('reg-name').value.trim(),
           email: document.getElementById('reg-email').value.trim(),
@@ -190,7 +211,7 @@
           phone: document.getElementById('reg-phone').value.trim(),
           district: document.getElementById('reg-district').value,
           state: document.getElementById('reg-state').value,
-          preferredLanguage: document.getElementById('reg-lang').value,
+          preferredLanguage: selectedLang === 'hl' ? 'hi' : selectedLang,
           role: document.getElementById('reg-role').value,
           specialization: document.getElementById('reg-spec').value.trim()
         };
@@ -200,7 +221,12 @@
         if (res.success && res.token) {
           api.setToken(res.token);
           api.setUser(res.user);
-          ui.showToast('Registration successful! Welcome to AnnadataAI.', 'success');
+          const msg = i18n.pick({
+            en: 'Registration successful! Welcome to AnnadataAI.',
+            hi: 'पंजीकरण सफल! अन्नदाता एआई में आपका स्वागत है।',
+            hl: 'Registration successful! AnnadataAI mein aapka swagat hai.'
+          });
+          ui.showToast(msg, 'success');
 
           setTimeout(() => {
             auth.redirectDashboard(res.user.role);
@@ -209,9 +235,12 @@
       } catch (err) {
         ui.showToast(err.message, 'error');
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>🌾</span><span>Create Account / खाता बनाएं</span>';
+        submitBtn.innerHTML = `<span>🌾</span><span data-i18n="reg_submit">${t('reg_submit')}</span>`;
       }
     }
+
+    document.addEventListener('DOMContentLoaded', populateLocationSelects);
+    document.addEventListener('anna:langChange', populateLocationSelects);
   </script>
 </body>
 </html>

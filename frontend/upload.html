@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scan Crop Leaf | फसल पत्ता जांच — AnnadataAI</title>
+  <title data-i18n="title_upload">Scan Crop Leaf — AnnadataAI</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -15,18 +15,24 @@
       <a href="index.html" class="brand-logo">
         <div class="brand-icon">🌱</div>
         <div>
-          <span>AnnadataAI</span>
-          <span class="brand-subtitle">फसल पत्ता जांच • AI Leaf Scanner</span>
+          <span data-i18n="brand_name">AnnadataAI</span>
+          <span class="brand-subtitle" data-i18n="brand_subtitle_upload">AI Leaf Scanner</span>
         </div>
       </a>
 
       <ul class="nav-menu">
-        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
-        <li><a href="upload.html" class="nav-link active">Scan Leaf / फोटो जांचें</a></li>
-        <li><a href="history.html" class="nav-link">History / इतिहास</a></li>
-        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
-        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+        <li><a href="dashboard.html" class="nav-link"><span data-i18n="nav_dashboard">Dashboard</span></a></li>
+        <li><a href="upload.html" class="nav-link active"><span data-i18n="nav_scan">Fasal Scan</span></a></li>
+        <li><a href="history.html" class="nav-link"><span data-i18n="nav_history">History</span></a></li>
+        <li><a href="treatment.html" class="nav-link"><span data-i18n="nav_agri_hub">Krishi Hub</span></a></li>
+        <li><a href="chatbot.html" class="nav-link"><span data-i18n="nav_chatbot">Kisan Sahayak 🤖</span></a></li>
       </ul>
+
+      <div class="lang-switcher" id="lang-switcher-bar" aria-label="Language switcher">
+        <button type="button" class="ls-btn" id="ls-en" onclick="applyLanguage('en')" title="English">EN</button>
+        <button type="button" class="ls-btn" id="ls-hi" onclick="applyLanguage('hi')" title="हिंदी">हिंदी</button>
+        <button type="button" class="ls-btn" id="ls-hl" onclick="applyLanguage('hl')" title="Hinglish">Hinglish</button>
+      </div>
 
       <div id="nav-auth-section"></div>
       <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
@@ -36,11 +42,11 @@
   <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem; max-width: 760px;">
     <div class="card" style="border-top: 6px solid var(--primary); padding: 2rem;">
       <div style="text-align: center; margin-bottom: 1.75rem;">
-        <h1 style="font-size: 1.85rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.35rem;">
-          AI Crop Disease Scanner
+        <h1 style="font-size: 1.85rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 0.35rem;" data-i18n="upload_title">
+          AI Fasal Rog Scanner
         </h1>
-        <p style="color: var(--text-muted); font-size: 1rem;">
-          रोगग्रस्त पत्ते का स्पष्ट फोटो अपलोड करें • Instant diagnosis in seconds
+        <p style="color: var(--text-muted); font-size: 1rem;" data-i18n="upload_subtitle">
+          Prabhavit patte ki saaf photo upload karein • Seconds mein turant result
         </p>
       </div>
 
@@ -48,43 +54,42 @@
         <!-- Crop Plot Selection -->
         <div class="form-group">
           <label class="form-label" for="select-crop">
-            Select Affected Plot / प्रभावित खेत चुनें <span style="color: var(--danger);">*</span>
+            <span data-i18n="upload_select_plot">Prabhavit Khet Chunein</span> <span style="color: var(--danger);">*</span>
           </label>
           <select id="select-crop" class="form-control" required>
-            <option value="" disabled selected>Loading your registered plots...</option>
+            <option value="" disabled selected data-i18n="upload_loading_plots">Aapke registered plots load ho rahe hain...</option>
           </select>
           <div style="display: flex; justify-content: space-between; margin-top: 0.4rem; font-size: 0.85rem;">
-            <span style="color: var(--text-muted);">Must be associated with an active field plot</span>
-            <a href="dashboard.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">+ Add New Plot</a>
+            <span style="color: var(--text-muted);" data-i18n="upload_plot_hint">Active field plot select karna zaroori hai</span>
+            <a href="dashboard.html" style="color: var(--primary); font-weight: 600; text-decoration: none;" data-i18n="upload_add_plot_link">+ Naya Plot Jodein</a>
           </div>
         </div>
 
         <!-- Camera & Gallery Upload Area -->
         <div class="form-group">
           <label class="form-label">
-            Leaf Photograph / पत्ते का फोटो <span style="color: var(--danger);">*</span>
+            <span data-i18n="upload_photo_label">Patte ka Photo</span> <span style="color: var(--danger);">*</span>
           </label>
 
-          <!-- Hidden File Inputs (Gallery & Direct Camera) -->
           <input type="file" id="file-input-gallery" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="handleFileSelect(this.files)">
           <input type="file" id="file-input-camera" accept="image/jpeg,image/png,image/webp" capture="environment" style="display: none;" onchange="handleFileSelect(this.files)">
 
           <!-- Drag and Drop Box -->
           <div id="dropzone-box" class="dropzone" onclick="triggerFileInput()">
             <div class="dropzone-icon">📸</div>
-            <h3 style="font-size: 1.15rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 0.4rem;">
-              Click to Capture or Select Leaf Photo
+            <h3 style="font-size: 1.15rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 0.4rem;" data-i18n="upload_drop_title">
+              Photo Kheenchne ya Select Karne ke liye Click Karein
             </h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
-              मोबाइल कैमरे से फोटो खींचें या गैलरी से चुनें (JPEG, PNG, WebP $\le$ 5MB)
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;" data-i18n="upload_drop_sub">
+              Mobile camera se photo lein ya gallery se chunein (JPEG, PNG, WebP ≤ 5MB)
             </p>
 
             <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;" onclick="event.stopPropagation()">
-              <button type="button" onclick="triggerCameraInput()" class="btn btn-secondary" style="min-height: 42px; padding: 0.5rem 1rem;">
-                📷 Take Photo With Camera
+              <button type="button" onclick="triggerCameraInput()" class="btn btn-secondary" style="min-height: 42px; padding: 0.5rem 1rem;" data-i18n="upload_btn_camera">
+                📷 Camera se Photo Lein
               </button>
-              <button type="button" onclick="triggerGalleryInput()" class="btn btn-outline" style="min-height: 42px; padding: 0.5rem 1rem;">
-                🖼 Choose from Gallery
+              <button type="button" onclick="triggerGalleryInput()" class="btn btn-outline" style="min-height: 42px; padding: 0.5rem 1rem;" data-i18n="upload_btn_gallery">
+                🖼 Gallery se Chunein
               </button>
             </div>
           </div>
@@ -101,21 +106,21 @@
 
         <!-- Farmer Observation Notes -->
         <div class="form-group">
-          <label class="form-label" for="farmer-notes">
-            Farmer Observations / आपकी टिप्पणियां (Optional)
+          <label class="form-label" for="farmer-notes" data-i18n="upload_notes_label">
+            Aapki Observations / Notes (Optional)
           </label>
-          <textarea id="farmer-notes" class="form-control" placeholder="Describe symptoms: e.g. Yellowing spots noticed 2 days ago after heavy rain / 2 दिन से पत्तों पर काले धब्बे दिख रहे हैं..."></textarea>
+          <textarea id="farmer-notes" class="form-control" data-i18n-placeholder="upload_notes_ph" placeholder="Symptoms batayein: jaise 2 din pehle tez barish ke baad patton par peele-kaale dhabbe dikhe..."></textarea>
         </div>
 
         <!-- Human Agronomist Review Request Checkbox -->
         <div style="background: var(--primary-surface); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: 0.75rem;">
           <input type="checkbox" id="request-expert-checkbox" style="width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary);">
           <div>
-            <label for="request-expert-checkbox" style="font-weight: 700; color: var(--primary-dark); cursor: pointer;">
-              Also Request Agronomist Expert Verification / कृषि वैज्ञानिक की सलाह भी चाहिए
+            <label for="request-expert-checkbox" style="font-weight: 700; color: var(--primary-dark); cursor: pointer;" data-i18n="upload_expert_check">
+              Krishi Expert Verification bhi chahiye
             </label>
-            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem;">
-              If checked (or if AI confidence is below 85%), your case will be queued for manual review by an agricultural scientist.
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem;" data-i18n="upload_expert_sub">
+              Tick karne par (ya AI confidence 85% se kam hone par) aapka case krishi expert ke paas manual check ke liye jayega.
             </div>
           </div>
         </div>
@@ -123,8 +128,8 @@
         <!-- Progress Indicator -->
         <div id="upload-progress-container" style="display: none; margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem; font-weight: 600;">
-            <span id="progress-text">Uploading & analyzing leaf...</span>
-            <span id="progress-pct">Scanning</span>
+            <span id="progress-text" data-i18n="upload_progress_init">Photo upload aur analyze ho rahi hai...</span>
+            <span id="progress-pct" data-i18n="upload_progress_scan">Scanning chalu hai</span>
           </div>
           <div style="width: 100%; height: 10px; background: var(--bg-subtle); border-radius: var(--radius-full); overflow: hidden;">
             <div id="progress-bar" style="width: 30%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); transition: width 0.3s ease;"></div>
@@ -134,21 +139,22 @@
         <!-- Submit Button -->
         <button type="submit" id="submit-scan-btn" class="btn btn-primary btn-block btn-lg">
           <span>🔬</span>
-          <span>Analyze Leaf With AI / एआई जांच शुरू करें</span>
+          <span data-i18n="upload_submit_btn">AI se Patta Analyze Karein</span>
         </button>
       </form>
     </div>
   </main>
 
   <nav class="mobile-bottom-nav">
-    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
-    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
-    <a href="upload.html" class="bottom-nav-item active scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
-    <a href="history.html" class="bottom-nav-item"><span class="icon">📜</span><span>History</span></a>
-    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span data-i18n="mnav_home">Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span data-i18n="mnav_dashboard">Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item active scan-btn"><div class="icon-circle">📷</div><span data-i18n="mnav_scan">Scan</span></a>
+    <a href="history.html" class="bottom-nav-item"><span class="icon">📜</span><span data-i18n="mnav_history">History</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span data-i18n="mnav_sahayak">Sahayak</span></a>
   </nav>
 
   <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/chatbot.js"></script>
@@ -164,13 +170,16 @@
         const select = document.getElementById('select-crop');
 
         if (!res.crops || res.crops.length === 0) {
-          select.innerHTML = '<option value="" disabled selected>No plots found. Please add a crop plot first!</option>';
-          alert('You have no registered plots. Redirecting to dashboard to create your first tomato plot.');
+          select.innerHTML = `<option value="" disabled selected>${i18n.pick({ en: 'No plots found. Please add a crop plot first!', hi: 'कोई खेत नहीं मिला। पहले एक खेत जोड़ें!', hl: 'Koi khet nahi mila. Pehle apna khet jodein!' })}</option>`;
+          alert(i18n.pick({
+            en: 'You have no registered plots. Redirecting to dashboard to create your first tomato plot.',
+            hi: 'आपके पास कोई पंजीकृत खेत नहीं है। पहला खेत बनाने के लिए डैशबोर्ड पर भेजा जा रहा है।',
+            hl: 'Aapka koi registered plot nahi hai. Pehla plot banane ke liye dashboard par bhej rahe hain.'
+          }));
           window.location.href = 'dashboard.html';
           return;
         }
 
-        // Check if query param specifies cropId
         const urlParams = new URLSearchParams(window.location.search);
         const preselectedCropId = urlParams.get('cropId');
 
@@ -185,7 +194,6 @@
     }
 
     function triggerFileInput() {
-      // Default to gallery on desktop, or choose
       document.getElementById('file-input-gallery').click();
     }
 
@@ -201,22 +209,27 @@
       if (!files || files.length === 0) return;
       const file = files[0];
 
-      // Validate format
       const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
       if (!validTypes.includes(file.type)) {
-        ui.showToast('Please upload a valid image (JPEG, PNG, or WebP).', 'error');
+        ui.showToast(i18n.pick({
+          en: 'Please upload a valid image (JPEG, PNG, or WebP).',
+          hi: 'कृपया एक मान्य छवि (JPEG, PNG, या WebP) अपलोड करें।',
+          hl: 'Kripya sahi photo (JPEG, PNG, ya WebP) upload karein.'
+        }), 'error');
         return;
       }
 
-      // Validate size <= 5MB
       if (file.size > 5 * 1024 * 1024) {
-        ui.showToast('File size exceeds 5MB limit. Please choose a smaller photo.', 'error');
+        ui.showToast(i18n.pick({
+          en: 'File size exceeds 5MB limit. Please choose a smaller photo.',
+          hi: 'फाइल का आकार 5MB से अधिक है। कृपया छोटी फोटो चुनें।',
+          hl: 'Photo ki size 5MB se zyada hai. Kripya chhoti photo chunein.'
+        }), 'error');
         return;
       }
 
       selectedFile = file;
 
-      // Show preview
       const reader = new FileReader();
       reader.onload = (e) => {
         document.getElementById('preview-img').src = e.target.result;
@@ -235,7 +248,6 @@
       document.getElementById('dropzone-box').style.display = 'block';
     }
 
-    // Drag and Drop handlers
     const dropzone = document.getElementById('dropzone-box');
     ['dragenter', 'dragover'].forEach(eventName => {
       dropzone.addEventListener(eventName, (e) => {
@@ -262,13 +274,21 @@
       e.preventDefault();
 
       if (!selectedFile) {
-        ui.showToast('Please select or capture a leaf photo first.', 'warning');
+        ui.showToast(i18n.pick({
+          en: 'Please select or capture a leaf photo first.',
+          hi: 'कृपया पहले पत्ते की फोटो चुनें या खींचें।',
+          hl: 'Kripya pehle patte ki photo chunein ya kheenchein.'
+        }), 'warning');
         return;
       }
 
       const cropId = document.getElementById('select-crop').value;
       if (!cropId) {
-        ui.showToast('Please select a registered crop plot.', 'warning');
+        ui.showToast(i18n.pick({
+          en: 'Please select a registered crop plot.',
+          hi: 'कृपया एक पंजीकृत खेत चुनें।',
+          hl: 'Kripya apna registered khet select karein.'
+        }), 'warning');
         return;
       }
 
@@ -280,7 +300,11 @@
       submitBtn.disabled = true;
       progressContainer.style.display = 'block';
       progressBar.style.width = '35%';
-      progressText.textContent = 'Transmitting image to server...';
+      progressText.textContent = i18n.pick({
+        en: 'Transmitting image to server...',
+        hi: 'फोटो सर्वर पर भेजी जा रही है...',
+        hl: 'Photo server par bheji ja rahi hai...'
+      });
 
       try {
         const formData = new FormData();
@@ -291,16 +315,28 @@
 
         setTimeout(() => {
           progressBar.style.width = '75%';
-          progressText.textContent = 'Executing MobileNetV2 neural classification & severity segmentation...';
+          progressText.textContent = i18n.pick({
+            en: 'Executing MobileNetV2 neural classification & severity segmentation...',
+            hi: 'एआई रोग पहचान और गंभीरता विश्लेषण जारी है...',
+            hl: 'AI bimari pehchaan aur severity analysis chal raha hai...'
+          });
         }, 500);
 
         const res = await api.upload('/api/diagnosis/diagnose', formData);
 
         progressBar.style.width = '100%';
-        progressText.textContent = 'Diagnosis complete! Preparing report...';
+        progressText.textContent = i18n.pick({
+          en: 'Diagnosis complete! Preparing report...',
+          hi: 'निदान पूर्ण! रिपोर्ट तैयार हो रही है...',
+          hl: 'Diagnosis complete! Report taiyar ho rahi hai...'
+        });
 
         if (res.success && res.diagnosis) {
-          ui.showToast('Analysis complete! Redirecting to report...', 'success');
+          ui.showToast(i18n.pick({
+            en: 'Analysis complete! Redirecting to report...',
+            hi: 'जांच पूरी हुई! रिपोर्ट खुल रही है...',
+            hl: 'Analysis complete! Report open ho rahi hai...'
+          }), 'success');
           setTimeout(() => {
             window.location.href = `diagnosis.html?id=${res.diagnosis.id}`;
           }, 600);

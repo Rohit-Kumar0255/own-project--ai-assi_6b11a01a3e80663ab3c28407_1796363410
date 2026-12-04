@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agri Knowledge Hub & Treatments | कृषि ज्ञान एवं उपचार — AnnadataAI</title>
+  <title data-i18n="title_treatment">Agri Knowledge Hub & Treatments — AnnadataAI</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -15,19 +15,25 @@
       <a href="index.html" class="brand-logo">
         <div class="brand-icon">🌱</div>
         <div>
-          <span>AnnadataAI</span>
-          <span class="brand-subtitle">कृषि ज्ञान केंद्र • ICAR Agri Hub & Treatments</span>
+          <span data-i18n="brand_name">AnnadataAI</span>
+          <span class="brand-subtitle" data-i18n="brand_subtitle_hub">ICAR Krishi Hub &amp; Upchaar</span>
         </div>
       </a>
 
       <ul class="nav-menu">
-        <li><a href="index.html" class="nav-link">Home / होम</a></li>
-        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
-        <li><a href="upload.html" class="nav-link">Scan Leaf / फोटो जांचें</a></li>
-        <li><a href="treatment.html" class="nav-link active">Agri Hub / उपचार</a></li>
-        <li><a href="disease-details.html" class="nav-link">Disease Atlas</a></li>
-        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
+        <li><a href="index.html" class="nav-link"><span data-i18n="nav_home">Home</span></a></li>
+        <li><a href="dashboard.html" class="nav-link"><span data-i18n="nav_dashboard">Dashboard</span></a></li>
+        <li><a href="upload.html" class="nav-link"><span data-i18n="nav_scan">Fasal Scan</span></a></li>
+        <li><a href="treatment.html" class="nav-link active"><span data-i18n="nav_agri_hub">Krishi Hub</span></a></li>
+        <li><a href="disease-details.html" class="nav-link"><span data-i18n="nav_disease_atlas">Rog Atlas</span></a></li>
+        <li><a href="chatbot.html" class="nav-link"><span data-i18n="nav_chatbot">Kisan Sahayak 🤖</span></a></li>
       </ul>
+
+      <div class="lang-switcher" id="lang-switcher-bar" aria-label="Language switcher">
+        <button type="button" class="ls-btn" id="ls-en" onclick="applyLanguage('en')" title="English">EN</button>
+        <button type="button" class="ls-btn" id="ls-hi" onclick="applyLanguage('hi')" title="हिंदी">हिंदी</button>
+        <button type="button" class="ls-btn" id="ls-hl" onclick="applyLanguage('hl')" title="Hinglish">Hinglish</button>
+      </div>
 
       <div id="nav-auth-section"></div>
       <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
@@ -39,59 +45,60 @@
     <div class="card" style="margin-bottom: 1.75rem; background: linear-gradient(135deg, var(--primary-surface) 0%, #f0fdf4 100%); border: 1.5px solid rgba(34, 197, 94, 0.35);">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem;">
         <div>
-          <span class="badge badge-success" style="margin-bottom: 0.5rem;">ICAR Package of Practices • Expanded Knowledge Base</span>
-          <h1 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800; letter-spacing: -0.02em;">
-            Integrated Crop Care & Agri Knowledge Hub
+          <span class="badge badge-success" style="margin-bottom: 0.5rem;" data-i18n="treat_badge">ICAR Package of Practices • Expanded Knowledge Base</span>
+          <h1 style="font-size: 2rem; color: var(--primary-dark); font-weight: 800; letter-spacing: -0.02em;" data-i18n="treat_title">
+            Fasal Dekhbhal &amp; Krishi Gyan Hub
           </h1>
-          <p style="color: var(--text-secondary); font-size: 1rem;">
-            प्रमाणित रोग उपचार, कीट नियंत्रण, NPK खाद शेड्यूल, उन्नत किस्में व सरकारी योजनाएं
+          <p style="color: var(--text-secondary); font-size: 1rem;" data-i18n="treat_subtitle">
+            Sahi rog upchaar, keet control, NPK khad schedule, unnat kismein aur sarkari yojnaein
           </p>
         </div>
 
         <div style="min-width: 280px; flex: 0 1 340px;">
-          <input type="search" id="hub-search" class="form-control" placeholder="🔍 Search diseases, pests, NPK, Arka Rakshak..." oninput="handleHubSearch(this.value)">
+          <input type="search" id="hub-search" class="form-control" data-i18n-placeholder="treat_search_ph" placeholder="🔍 Rog, keet, NPK, Arka Rakshak search karein..." oninput="handleHubSearch(this.value)">
         </div>
       </div>
 
       <!-- Hub Category Tabs -->
       <div class="pill-tabs" style="margin-top: 1.25rem;">
-        <button type="button" class="pill-tab active" id="tab-btn-treatments" onclick="switchHubTab('treatments')">💊 Core ICAR Treatments</button>
-        <button type="button" class="pill-tab" id="tab-btn-extended" onclick="switchHubTab('extended')">🔬 More Crops & Diseases</button>
-        <button type="button" class="pill-tab" id="tab-btn-pests" onclick="switchHubTab('pests')">🐛 Pest & Vector IPM</button>
-        <button type="button" class="pill-tab" id="tab-btn-fertilizers" onclick="switchHubTab('fertilizers')">🌿 NPK & Fertigation</button>
-        <button type="button" class="pill-tab" id="tab-btn-varieties" onclick="switchHubTab('varieties')">🌱 High-Yield Varieties</button>
-        <button type="button" class="pill-tab" id="tab-btn-schemes" onclick="switchHubTab('schemes')">🏛️ Govt Schemes & Calendar</button>
+        <button type="button" class="pill-tab active" id="tab-btn-treatments" onclick="switchHubTab('treatments')" data-i18n="treat_tab_core">💊 Core ICAR Upchaar</button>
+        <button type="button" class="pill-tab" id="tab-btn-extended" onclick="switchHubTab('extended')" data-i18n="treat_tab_ext">🔬 Aur Faslein &amp; Rog</button>
+        <button type="button" class="pill-tab" id="tab-btn-pests" onclick="switchHubTab('pests')" data-i18n="treat_tab_pests">🐛 Keet Control IPM</button>
+        <button type="button" class="pill-tab" id="tab-btn-fertilizers" onclick="switchHubTab('fertilizers')" data-i18n="treat_tab_fert">🌿 NPK &amp; Khad Schedule</button>
+        <button type="button" class="pill-tab" id="tab-btn-varieties" onclick="switchHubTab('varieties')" data-i18n="treat_tab_var">🌱 Unnat Kismein</button>
+        <button type="button" class="pill-tab" id="tab-btn-schemes" onclick="switchHubTab('schemes')" data-i18n="treat_tab_sch">🏛️ Sarkari Yojnaein &amp; Calendar</button>
       </div>
     </div>
 
     <!-- Filter sub-bar for Core Treatments -->
     <div id="core-filter-bar" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
-      <button onclick="filterTreatments('all')" class="btn btn-primary btn-sm" id="filter-all">All Core Diseases</button>
-      <button onclick="filterTreatments('bacterial')" class="btn btn-outline btn-sm" id="filter-bacterial">Bacterial Spot</button>
-      <button onclick="filterTreatments('early')" class="btn btn-outline btn-sm" id="filter-early">Early Blight</button>
-      <button onclick="filterTreatments('late')" class="btn btn-outline btn-sm" id="filter-late">Late Blight</button>
-      <button onclick="filterTreatments('healthy')" class="btn btn-outline btn-sm" id="filter-healthy">Healthy Crop Care</button>
+      <button onclick="filterTreatments('all')" class="btn btn-primary btn-sm" id="filter-all" data-i18n="treat_flt_all">Saare Core Rog</button>
+      <button onclick="filterTreatments('bacterial')" class="btn btn-outline btn-sm" id="filter-bacterial" data-i18n="treat_flt_bs">Bacterial Spot</button>
+      <button onclick="filterTreatments('early')" class="btn btn-outline btn-sm" id="filter-early" data-i18n="treat_flt_eb">Early Blight</button>
+      <button onclick="filterTreatments('late')" class="btn btn-outline btn-sm" id="filter-late" data-i18n="treat_flt_lb">Late Blight</button>
+      <button onclick="filterTreatments('healthy')" class="btn btn-outline btn-sm" id="filter-healthy" data-i18n="treat_flt_ht">Healthy Fasal Care</button>
     </div>
 
     <!-- Main Dynamic Content Container -->
     <div id="hub-content-container">
       <div style="text-align: center; padding: 3rem 0;">
         <div class="spinner spinner-primary" style="margin: 0 auto 1rem;"></div>
-        <p style="color: var(--text-muted);">Loading ICAR agronomic database...</p>
+        <p style="color: var(--text-muted);" data-i18n="treat_loading">ICAR krishi database load ho raha hai...</p>
       </div>
     </div>
   </main>
 
   <!-- Mobile Bottom Nav -->
   <nav class="mobile-bottom-nav">
-    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span>Home</span></a>
-    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
-    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span>Scan</span></a>
-    <a href="treatment.html" class="bottom-nav-item active"><span class="icon">💊</span><span>Agri Hub</span></a>
-    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span>Sahayak</span></a>
+    <a href="index.html" class="bottom-nav-item"><span class="icon">🏠</span><span data-i18n="mnav_home">Home</span></a>
+    <a href="dashboard.html" class="bottom-nav-item"><span class="icon">📊</span><span data-i18n="mnav_dashboard">Dashboard</span></a>
+    <a href="upload.html" class="bottom-nav-item scan-btn"><div class="icon-circle">📷</div><span data-i18n="mnav_scan">Scan</span></a>
+    <a href="treatment.html" class="bottom-nav-item active"><span class="icon">💊</span><span data-i18n="mnav_agri_hub">Krishi Hub</span></a>
+    <a href="chatbot.html" class="bottom-nav-item"><span class="icon">🤖</span><span data-i18n="mnav_sahayak">Sahayak</span></a>
   </nav>
 
   <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/chatbot.js"></script>
@@ -100,12 +107,12 @@
     let allTreatments = [];
     let agriOverview = null;
     let activeTab = 'treatments';
+    let lastSearchQuery = '';
 
     async function initHub() {
       const urlParams = new URLSearchParams(window.location.search);
       const requestedTab = urlParams.get('tab');
 
-      // Load extended agri-data (public endpoint)
       try {
         const agriRes = await api.get('/api/agri-data/overview');
         agriOverview = agriRes.data;
@@ -113,7 +120,6 @@
         console.warn('Agri data load warning:', err.message);
       }
 
-      // Load core treatments (requires login; graceful message if unauthenticated)
       if (api.getToken()) {
         try {
           const res = await api.get('/api/treatments');
@@ -125,10 +131,7 @@
 
       if (requestedTab && ['treatments', 'extended', 'pests', 'fertilizers', 'varieties', 'schemes'].includes(requestedTab)) {
         switchHubTab(requestedTab);
-      } else if (allTreatments.length > 0) {
-        switchHubTab('treatments');
       } else {
-        // If visitor is not logged in yet, show core login prompt + extended knowledge
         switchHubTab(requestedTab || 'treatments');
       }
     }
@@ -140,10 +143,11 @@
       if (activeBtn) activeBtn.classList.add('active');
 
       document.getElementById('core-filter-bar').style.display = tabName === 'treatments' ? 'flex' : 'none';
-      renderActiveTab();
+      renderActiveTab(lastSearchQuery);
     }
 
     function renderActiveTab(searchQuery = '') {
+      lastSearchQuery = searchQuery;
       const q = searchQuery.trim().toLowerCase();
       const match = (item) => !q || JSON.stringify(item).toLowerCase().includes(q);
 
@@ -153,11 +157,19 @@
           container.innerHTML = `
             <div class="card" style="text-align: center; padding: 2.5rem 1.5rem; margin-bottom: 1.5rem;">
               <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔐</div>
-              <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem;">Sign In to View Full Prescriptive Fungicide Dosages</h3>
-              <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Login with your Farmer or Demo account to unlock full ICAR chemical & organic spray schedules, or explore our open Pest, NPK, Variety, and Govt Scheme tabs above.</p>
+              <h3 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.5rem;">${i18n.pick({
+                en: 'Sign In to View Full Prescriptive Fungicide Dosages',
+                hi: 'दवाओं की सटीक मात्रा देखने के लिए लॉगिन करें',
+                hl: 'Dawa ki Sahi Matra Dekhne ke liye Login Karein'
+              })}</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.25rem;">${i18n.pick({
+                en: 'Login with your Farmer or Demo account to unlock full ICAR chemical & organic spray schedules, or explore our open Pest, NPK, Variety, and Govt Scheme tabs above.',
+                hi: 'आईसीएआर जैविक व रासायनिक छिड़काव तालिका देखने के लिए लॉगिन करें, या ऊपर दिए गए कीट, खाद, किस्में और सरकारी योजना टैब देखें।',
+                hl: 'ICAR spray schedules dekhne ke liye apna account login karein, ya upar diye gaye Keet, NPK Khad, Kismein aur Sarkari Yojnaein tabs dekhein.'
+              })}</p>
               <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-                <a href="login.html?redirect=treatment.html" class="btn btn-primary">Login / लॉगिन करें</a>
-                <button onclick="switchHubTab('extended')" class="btn btn-secondary">Browse Open Disease & Pest Data →</button>
+                <a href="login.html?redirect=treatment.html" class="btn btn-primary">${i18n.pick({ en: 'Login', hi: 'लॉगिन करें', hl: 'Login Karein' })}</a>
+                <button onclick="switchHubTab('extended')" class="btn btn-secondary">${i18n.pick({ en: 'Browse Open Disease & Pest Data →', hi: 'खुला रोग एवं कीट डेटा देखें →', hl: 'Khula Rog & Keet Data Dekhein →' })}</button>
               </div>
             </div>
           `;
@@ -168,7 +180,7 @@
       }
 
       if (!agriOverview) {
-        document.getElementById('hub-content-container').innerHTML = '<div class="card">Knowledge data unavailable.</div>';
+        document.getElementById('hub-content-container').innerHTML = `<div class="card">${i18n.pick({ en: 'Knowledge data unavailable.', hi: 'डेटा उपलब्ध नहीं है।', hl: 'Data abhi uplabdh nahi hai.' })}</div>`;
         return;
       }
 
@@ -195,45 +207,50 @@
     function renderTreatments(list) {
       const container = document.getElementById('hub-content-container');
       if (!list || list.length === 0) {
-        container.innerHTML = '<div class="card" style="text-align: center; padding: 2rem;">No matching treatment records found.</div>';
+        container.innerHTML = `<div class="card" style="text-align: center; padding: 2rem;">${i18n.pick({ en: 'No matching treatment records found.', hi: 'कोई उपचार रिकॉर्ड नहीं मिला।', hl: 'Koi matching treatment record nahi mila.' })}</div>`;
         return;
       }
 
-      container.innerHTML = list.map(t => `
+      const lang = i18n.lang();
+      container.innerHTML = list.map(tr => `
         <div class="card" style="margin-bottom: 1.75rem; border-top: 5px solid var(--primary);">
           <div class="card-header">
             <div>
-              <h2 style="font-size: 1.5rem; color: var(--primary-dark); font-weight: 800;">${ui.escapeHtml(t.commonName)}</h2>
-              <div style="font-size: 0.92rem; font-style: italic; color: var(--primary);">Pathogen: ${ui.escapeHtml(t.pathogen || 'Solanaceae plant pathogen')}</div>
+              <h2 style="font-size: 1.5rem; color: var(--primary-dark); font-weight: 800;">${ui.escapeHtml(tr.commonName)}</h2>
+              <div style="font-size: 0.92rem; font-style: italic; color: var(--primary);">${i18n.pick({ en: 'Pathogen:', hi: 'रोगजनक:', hl: 'Pathogen:' })} ${ui.escapeHtml(tr.pathogen || 'Solanaceae plant pathogen')}</div>
             </div>
             <div style="display: flex; gap: 0.5rem; align-items: center;">
-              <span class="badge badge-warning">⏳ Harvest Interval: ${t.withdrawalDays} Days</span>
-              <a href="disease-details.html?disease=${t.diseaseName}" class="btn btn-outline btn-sm">Atlas ↗</a>
+              <span class="badge badge-warning">⏳ ${i18n.pick({ en: 'Harvest Interval:', hi: 'प्रतीक्षा अवधि:', hl: 'Wait Interval:' })} ${tr.withdrawalDays} ${i18n.pick({ en: 'Days', hi: 'दिन', hl: 'Din' })}</span>
+              <a href="disease-details.html?disease=${tr.diseaseName}" class="btn btn-outline btn-sm">${i18n.pick({ en: 'Atlas ↗', hi: 'एटलस ↗', hl: 'Atlas ↗' })}</a>
             </div>
           </div>
 
           <div class="grid grid-2" style="gap: 1.25rem; margin-top: 1rem;">
             <div style="padding: 1.25rem; background: var(--primary-surface); border-radius: var(--radius-md); border: 1px solid rgba(34, 197, 94, 0.3);">
-              <h3 style="color: var(--primary-dark); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.65rem;">🍃 Organic / Biological Control</h3>
-              <p style="font-size: 0.92rem; margin-bottom: 0.45rem;"><strong>Formulation:</strong> ${ui.escapeHtml(t.organicRemedy.formulation)}</p>
-              <p style="font-size: 0.92rem; margin-bottom: 0.45rem;"><strong>Dosage (मात्रा):</strong> <span style="color: var(--primary); font-weight: 700;">${ui.escapeHtml(t.organicRemedy.dosage)}</span></p>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.4rem;"><strong>Method:</strong> ${ui.escapeHtml(t.organicRemedy.applicationMethod)}</p>
-              <p style="font-size: 0.88rem; color: var(--text-muted);"><strong>Schedule:</strong> ${ui.escapeHtml(t.organicRemedy.frequency)}</p>
+              <h3 style="color: var(--primary-dark); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.65rem;">🍃 ${t('diag_org_title')}</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 0.45rem;"><strong>${t('diag_formulation_lbl')}</strong> ${ui.escapeHtml(tr.organicRemedy.formulation)}</p>
+              <p style="font-size: 0.92rem; margin-bottom: 0.45rem;"><strong>${t('diag_dosage_lbl')}</strong> <span style="color: var(--primary); font-weight: 700;">${ui.escapeHtml(tr.organicRemedy.dosage)}</span></p>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.4rem;"><strong>${i18n.pick({ en: 'Method:', hi: 'तरीका:', hl: 'Tarika:' })}</strong> ${ui.escapeHtml(tr.organicRemedy.applicationMethod)}</p>
+              <p style="font-size: 0.88rem; color: var(--text-muted);"><strong>${i18n.pick({ en: 'Schedule:', hi: 'अंतराल:', hl: 'Schedule:' })}</strong> ${ui.escapeHtml(tr.organicRemedy.frequency)}</p>
             </div>
 
             <div style="padding: 1.25rem; background: var(--bg-subtle); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-              <h3 style="color: var(--text-main); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.65rem;">🧪 Chemical Intervention</h3>
-              <p style="font-size: 0.92rem; margin-bottom: 0.45rem;"><strong>Chemical Name:</strong> <span style="color: var(--danger); font-weight: 700;">${ui.escapeHtml(t.chemicalRemedy.chemicalName)}</span></p>
-              <p style="font-size: 0.92rem; margin-bottom: 0.45rem;"><strong>Dosage (मात्रा):</strong> <span style="font-weight: 700;">${ui.escapeHtml(t.chemicalRemedy.dosage)}</span></p>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.4rem;"><strong>Brands:</strong> ${ui.escapeHtml((t.chemicalRemedy.brandNames || []).join(', '))}</p>
-              <p style="font-size: 0.88rem; color: var(--text-muted);"><strong>Spray Interval:</strong> Every ${t.chemicalRemedy.sprayIntervalDays} days (Max ${t.chemicalRemedy.maxApplications} sprays)</p>
+              <h3 style="color: var(--text-main); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.65rem;">🧪 ${t('diag_chem_title')}</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 0.45rem;"><strong>${t('diag_chem_name_lbl')}</strong> <span style="color: var(--danger); font-weight: 700;">${ui.escapeHtml(tr.chemicalRemedy.chemicalName)}</span></p>
+              <p style="font-size: 0.92rem; margin-bottom: 0.45rem;"><strong>${t('diag_dosage_lbl')}</strong> <span style="font-weight: 700;">${ui.escapeHtml(tr.chemicalRemedy.dosage)}</span></p>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.4rem;"><strong>${t('diag_brands_lbl')}</strong> ${ui.escapeHtml((tr.chemicalRemedy.brandNames || []).join(', '))}</p>
+              <p style="font-size: 0.88rem; color: var(--text-muted);"><strong>${t('diag_interval_lbl')}</strong> ${i18n.pick({
+                en: `Every ${tr.chemicalRemedy.sprayIntervalDays} days (Max ${tr.chemicalRemedy.maxApplications} sprays)`,
+                hi: `हर ${tr.chemicalRemedy.sprayIntervalDays} दिन में (अधिकतम ${tr.chemicalRemedy.maxApplications} छिड़काव)`,
+                hl: `Har ${tr.chemicalRemedy.sprayIntervalDays} din par (Max ${tr.chemicalRemedy.maxApplications} sprays)`
+              })}</p>
             </div>
           </div>
 
           <div style="margin-top: 1.15rem; padding: 1rem; background: var(--bg-page); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
-            <h4 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.45rem;">Cultural & Preventative Practices (रोकथाम)</h4>
+            <h4 style="color: var(--primary-dark); font-weight: 700; margin-bottom: 0.45rem;">${i18n.pick({ en: 'Cultural & Preventative Practices', hi: 'खेती प्रबंधन एवं रोकथाम', hl: 'Bachav ke Upay & Practices' })}</h4>
             <ul style="padding-left: 1.25rem; font-size: 0.9rem; color: var(--text-main); display: flex; flex-direction: column; gap: 0.3rem;">
-              ${(t.culturalPractices || []).map(p => `<li>${ui.escapeHtml(p)}</li>`).join('')}
+              ${(tr.culturalPractices || []).map(p => `<li>${ui.escapeHtml(p)}</li>`).join('')}
             </ul>
           </div>
         </div>
@@ -241,53 +258,59 @@
     }
 
     function renderExtendedDiseases(list) {
+      const lang = i18n.lang();
       const container = document.getElementById('hub-content-container');
       container.innerHTML = `
         <div class="grid grid-2">
-          ${list.map(d => `
+          ${list.map(d => {
+            const title = lang === 'hi' ? d.nameHi : d.name;
+            const cropLabel = lang === 'hi' ? d.cropHi : d.crop;
+            const subLabel = lang === 'hl' ? d.crop : '';
+            return `
             <div class="card card-interactive" style="border-top: 4px solid var(--info);">
               <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.75rem;">
                 <div>
-                  <span class="badge badge-info">${ui.escapeHtml(d.crop)} (${ui.escapeHtml(d.cropHi)})</span>
-                  <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.25rem; margin-top: 0.35rem;">${ui.escapeHtml(d.name)}</h3>
-                  <div style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">${ui.escapeHtml(d.nameHi)}</div>
+                  <span class="badge badge-info">${ui.escapeHtml(cropLabel)}</span>
+                  <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.25rem; margin-top: 0.35rem;">${ui.escapeHtml(title)}</h3>
+                  ${subLabel ? `<div style="color: var(--primary); font-weight: 600; font-size: 0.85rem;">Solanaceous Crop • ICAR IPM</div>` : ''}
                 </div>
               </div>
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;"><strong>Pathogen:</strong> ${ui.escapeHtml(d.pathogen)} • <strong>Impact:</strong> ${ui.escapeHtml(d.severityImpact)}</p>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;"><strong>${i18n.pick({ en: 'Pathogen:', hi: 'रोगजनक:', hl: 'Pathogen:' })}</strong> ${ui.escapeHtml(d.pathogen)} • <strong>${i18n.pick({ en: 'Impact:', hi: 'प्रभाव:', hl: 'Impact:' })}</strong> ${ui.escapeHtml(d.severityImpact)}</p>
               <div style="background: var(--bg-page); padding: 0.75rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem; font-size: 0.88rem;">
-                <strong>Symptoms:</strong>
+                <strong>${i18n.pick({ en: 'Symptoms:', hi: 'लक्षण:', hl: 'Lakshan (Symptoms):' })}</strong>
                 <ul style="padding-left: 1.15rem; margin-top: 0.25rem;">${d.symptoms.map(s => `<li>${ui.escapeHtml(s)}</li>`).join('')}</ul>
               </div>
               <div style="font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.4rem;">
-                <div><strong style="color: var(--primary);">🍃 Organic:</strong> ${ui.escapeHtml(d.organicControl)}</div>
-                <div><strong style="color: var(--danger);">🧪 Chemical:</strong> ${ui.escapeHtml(d.chemicalControl)}</div>
-                <div><strong style="color: var(--info);">🛡️ Prevention:</strong> ${ui.escapeHtml(d.prevention)}</div>
+                <div><strong style="color: var(--primary);">🍃 ${i18n.pick({ en: 'Organic:', hi: 'जैविक:', hl: 'Organic:' })}</strong> ${ui.escapeHtml(d.organicControl)}</div>
+                <div><strong style="color: var(--danger);">🧪 ${i18n.pick({ en: 'Chemical:', hi: 'रासायनिक:', hl: 'Chemical:' })}</strong> ${ui.escapeHtml(d.chemicalControl)}</div>
+                <div><strong style="color: var(--info);">🛡️ ${i18n.pick({ en: 'Prevention:', hi: 'रोकथाम:', hl: 'Bachav:' })}</strong> ${ui.escapeHtml(d.prevention)}</div>
               </div>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       `;
     }
 
     function renderPests(list) {
+      const lang = i18n.lang();
       const container = document.getElementById('hub-content-container');
       container.innerHTML = `
         <div class="grid grid-2">
           ${list.map(p => `
             <div class="card card-interactive" style="border-top: 4px solid var(--warning);">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
-                <span class="badge badge-warning">PHI: ${p.phiDays} Days</span>
+                <span class="badge badge-warning">PHI: ${p.phiDays} ${i18n.pick({ en: 'Days', hi: 'दिन', hl: 'Din' })}</span>
                 <span style="font-size: 0.8rem; font-style: italic; color: var(--text-muted);">${ui.escapeHtml(p.scientificName)}</span>
               </div>
-              <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.25rem;">${ui.escapeHtml(p.name)}</h3>
-              <div style="color: var(--warning); font-weight: 700; font-size: 0.92rem; margin-bottom: 0.75rem;">${ui.escapeHtml(p.nameHi)}</div>
-              <p style="font-size: 0.9rem; margin-bottom: 0.6rem;"><strong>Damage:</strong> ${ui.escapeHtml(p.damageSymptoms)}</p>
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;"><strong>Threshold (ETL):</strong> ${ui.escapeHtml(p.etl)}</p>
+              <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.25rem; margin-bottom: 0.65rem;">${ui.escapeHtml(lang === 'hi' ? p.nameHi : p.name)}</h3>
+              <p style="font-size: 0.9rem; margin-bottom: 0.6rem;"><strong>${i18n.pick({ en: 'Damage:', hi: 'नुकसान:', hl: 'Nuksan:' })}</strong> ${ui.escapeHtml(p.damageSymptoms)}</p>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;"><strong>${i18n.pick({ en: 'Threshold (ETL):', hi: 'आर्थिक क्षति स्तर:', hl: 'Threshold (ETL):' })}</strong> ${ui.escapeHtml(p.etl)}</p>
               <div style="background: var(--primary-surface); padding: 0.75rem; border-radius: var(--radius-sm); font-size: 0.88rem; margin-bottom: 0.5rem;">
-                <strong>🍃 Organic / Traps:</strong> ${ui.escapeHtml(p.organicControl)}
+                <strong>🍃 ${i18n.pick({ en: 'Organic / Traps:', hi: 'जैविक / ट्रैप नियंत्रण:', hl: 'Organic / Trap Control:' })}</strong> ${ui.escapeHtml(p.organicControl)}
               </div>
               <div style="background: var(--bg-subtle); padding: 0.75rem; border-radius: var(--radius-sm); font-size: 0.88rem;">
-                <strong>🧪 Chemical Control:</strong> ${ui.escapeHtml(p.chemicalControl)}
+                <strong>🧪 ${i18n.pick({ en: 'Chemical Control:', hi: 'रासायनिक नियंत्रण:', hl: 'Chemical Dawa:' })}</strong> ${ui.escapeHtml(p.chemicalControl)}
               </div>
             </div>
           `).join('')}
@@ -296,6 +319,7 @@
     }
 
     function renderFertilizers(list) {
+      const lang = i18n.lang();
       const container = document.getElementById('hub-content-container');
       container.innerHTML = `
         <div style="display: flex; flex-direction: column; gap: 1.25rem;">
@@ -303,9 +327,8 @@
             <div class="card" style="border-left: 6px solid var(--primary);">
               <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
                 <div>
-                  <span class="badge badge-success">Stage ${idx + 1}</span>
-                  <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.25rem; margin-top: 0.3rem;">${ui.escapeHtml(st.stage)}</h3>
-                  <div style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">${ui.escapeHtml(st.stageHi)}</div>
+                  <span class="badge badge-success">${i18n.pick({ en: `Stage ${idx + 1}`, hi: `चरण ${idx + 1}`, hl: `Stage ${idx + 1}` })}</span>
+                  <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.25rem; margin-top: 0.3rem;">${ui.escapeHtml(lang === 'hi' ? st.stageHi : st.stage)}</h3>
                 </div>
                 <span class="badge badge-info" style="font-size: 0.82rem;">${ui.escapeHtml(st.npkTarget)}</span>
               </div>
@@ -313,7 +336,7 @@
                 ${st.recommendations.map(r => `<li>${ui.escapeHtml(r)}</li>`).join('')}
               </ul>
               <div style="background: var(--warning-surface); padding: 0.65rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.86rem; color: #92400e;">
-                <strong>💡 Agronomist Tip:</strong> ${ui.escapeHtml(st.foliarTip)}
+                <strong>💡 ${i18n.pick({ en: 'Agronomist Tip:', hi: 'विशेषज्ञ सुझाव:', hl: 'Expert Tip:' })}</strong> ${ui.escapeHtml(st.foliarTip)}
               </div>
             </div>
           `).join('')}
@@ -330,8 +353,8 @@
               <span class="badge badge-success" style="margin-bottom: 0.5rem;">${ui.escapeHtml(v.yieldPerAcre)}</span>
               <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.2rem;">${ui.escapeHtml(v.name)}</h3>
               <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem;">${ui.escapeHtml(v.developer)} • ${ui.escapeHtml(v.durationDays)}</div>
-              <p style="font-size: 0.88rem; margin-bottom: 0.5rem;"><strong>🛡️ Resistance:</strong> ${ui.escapeHtml(v.resistance)}</p>
-              <p style="font-size: 0.85rem; color: var(--text-secondary);"><strong>📍 Best For:</strong> ${ui.escapeHtml(v.bestFor)}</p>
+              <p style="font-size: 0.88rem; margin-bottom: 0.5rem;"><strong>🛡️ ${i18n.pick({ en: 'Resistance:', hi: 'रोग प्रतिरोधकता:', hl: 'Bimari Bachav:' })}</strong> ${ui.escapeHtml(v.resistance)}</p>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);"><strong>📍 ${i18n.pick({ en: 'Best For:', hi: 'उपयुक्त क्षेत्र:', hl: 'Best For:' })}</strong> ${ui.escapeHtml(v.bestFor)}</p>
             </div>
           `).join('')}
         </div>
@@ -339,29 +362,28 @@
     }
 
     function renderSchemesAndCalendar(schemes, calendar) {
+      const lang = i18n.lang();
       const container = document.getElementById('hub-content-container');
       container.innerHTML = `
-        <h2 style="font-size: 1.5rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 1rem;">🏛️ Government Agricultural Schemes & Helplines</h2>
+        <h2 style="font-size: 1.5rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 1rem;">🏛️ ${i18n.pick({ en: 'Government Agricultural Schemes & Helplines', hi: 'सरकारी कृषि योजनाएं व किसान हेल्पलाइन', hl: 'Sarkari Krishi Yojnaein & Helplines' })}</h2>
         <div class="grid grid-2" style="margin-bottom: 2.25rem;">
           ${schemes.map(s => `
             <div class="card card-interactive" style="border-left: 5px solid var(--info);">
-              <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.15rem;">${ui.escapeHtml(s.name)}</h3>
-              <div style="color: var(--info); font-weight: 600; font-size: 0.88rem; margin-bottom: 0.6rem;">${ui.escapeHtml(s.nameHi)}</div>
-              <p style="font-size: 0.9rem; margin-bottom: 0.45rem;"><strong>Benefit:</strong> ${ui.escapeHtml(s.benefit)}</p>
-              <p style="font-size: 0.85rem; color: var(--text-muted);"><strong>Eligibility:</strong> ${ui.escapeHtml(s.eligibility)}</p>
+              <h3 style="color: var(--primary-dark); font-weight: 800; font-size: 1.15rem; margin-bottom: 0.5rem;">${ui.escapeHtml(lang === 'hi' ? s.nameHi : s.name)}</h3>
+              <p style="font-size: 0.9rem; margin-bottom: 0.45rem;"><strong>${i18n.pick({ en: 'Benefit:', hi: 'लाभ:', hl: 'Fayda:' })}</strong> ${ui.escapeHtml(s.benefit)}</p>
+              <p style="font-size: 0.85rem; color: var(--text-muted);"><strong>${i18n.pick({ en: 'Eligibility:', hi: 'पात्रता:', hl: 'Eligibility:' })}</strong> ${ui.escapeHtml(s.eligibility)}</p>
             </div>
           `).join('')}
         </div>
 
-        <h2 style="font-size: 1.5rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 1rem;">📅 Indian Seasonal Tomato Crop Calendar</h2>
+        <h2 style="font-size: 1.5rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 1rem;">📅 ${i18n.pick({ en: 'Indian Seasonal Tomato Crop Calendar', hi: 'भारतीय मौसमी टमाटर फसल कैलेंडर', hl: 'Bhartiya Mausami Fasal Calendar' })}</h2>
         <div class="grid grid-3">
           ${calendar.map(c => `
             <div class="card" style="border-top: 4px solid var(--accent-gold);">
-              <h3 style="color: var(--primary-dark); font-weight: 800;">${ui.escapeHtml(c.season)}</h3>
-              <div style="color: var(--warning); font-weight: 700; font-size: 0.88rem; margin-bottom: 0.6rem;">${ui.escapeHtml(c.seasonHi)}</div>
-              <p style="font-size: 0.88rem; margin-bottom: 0.4rem;"><strong>Sowing:</strong> ${ui.escapeHtml(c.sowingWindow)}</p>
-              <p style="font-size: 0.88rem; margin-bottom: 0.4rem;"><strong>Key Risks:</strong> ${ui.escapeHtml(c.keyRisks)}</p>
-              <p style="font-size: 0.86rem; color: var(--text-secondary);"><strong>Tip:</strong> ${ui.escapeHtml(c.tips)}</p>
+              <h3 style="color: var(--primary-dark); font-weight: 800; margin-bottom: 0.5rem;">${ui.escapeHtml(lang === 'hi' ? c.seasonHi : c.season)}</h3>
+              <p style="font-size: 0.88rem; margin-bottom: 0.4rem;"><strong>${i18n.pick({ en: 'Sowing:', hi: 'बुवाई समय:', hl: 'Buwai Samay:' })}</strong> ${ui.escapeHtml(c.sowingWindow)}</p>
+              <p style="font-size: 0.88rem; margin-bottom: 0.4rem;"><strong>${i18n.pick({ en: 'Key Risks:', hi: 'मुख्य जोखिम:', hl: 'Main Risks:' })}</strong> ${ui.escapeHtml(c.keyRisks)}</p>
+              <p style="font-size: 0.86rem; color: var(--text-secondary);"><strong>${i18n.pick({ en: 'Tip:', hi: 'सुझाव:', hl: 'Salah:' })}</strong> ${ui.escapeHtml(c.tips)}</p>
             </div>
           `).join('')}
         </div>
@@ -378,12 +400,13 @@
       if (filter === 'all') {
         renderTreatments(allTreatments);
       } else {
-        const filtered = allTreatments.filter(t => t.diseaseName.toLowerCase().includes(filter));
+        const filtered = allTreatments.filter(tItem => tItem.diseaseName.toLowerCase().includes(filter));
         renderTreatments(filtered);
       }
     }
 
     document.addEventListener('DOMContentLoaded', initHub);
+    document.addEventListener('anna:langChange', () => renderActiveTab(lastSearchQuery));
   </script>
 </body>
 </html>

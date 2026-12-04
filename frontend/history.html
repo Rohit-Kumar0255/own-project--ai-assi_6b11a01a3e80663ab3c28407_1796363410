@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -21,14 +21,16 @@
       </a>
 
       <ul class="nav-menu">
-        <li><a href="dashboard.html" class="nav-link">Dashboard / डैशबोर्ड</a></li>
-        <li><a href="upload.html" class="nav-link">Scan Crop / नया स्कैन</a></li>
+        <li><a href="dashboard.html" class="nav-link"><span data-i18n="nav_dashboard">Dashboard</span></a></li>
+        <li><a href="upload.html" class="nav-link"><span data-i18n="nav_scan">Scan Crop</span></a></li>
         <li><a href="history.html" class="nav-link active">History / इतिहास</a></li>
-        <li><a href="treatment.html" class="nav-link">Agri Hub / उपचार</a></li>
-        <li><a href="chatbot.html" class="nav-link">Kisan Sahayak 🤖</a></li>
-      </ul>
-
-      <div id="nav-auth-section"></div>
+        <li><a href="treatment.html" class="nav-link"><span data-i18n="nav_agri_hub">Agri Hub</span></a></li>
+        <li><a href="chatbot.html" class="nav-link"><span data-i18n="nav_chatbot">Kisan Sahayak 🤖</span></a></li>
+            <div class="lang-switcher" id="lang-switcher-bar">
+        <button class="ls-btn" id="ls-en" onclick="applyLanguage('en')" title="English">EN</button>
+        <button class="ls-btn" id="ls-hi" onclick="applyLanguage('hi')" title="हिंदी">हिं</button>
+        <button class="ls-btn" id="ls-hl" onclick="applyLanguage('hl')" title="Hinglish">HG</button>
+      </div>      <div id="nav-auth-section"></div>
       <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
     </div>
   </header>
@@ -78,6 +80,7 @@
   <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/chatbot.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/chatbot-widget.js"></script>
   <script>
     if (!auth.requireAuth()) {}

@@ -977,3 +977,70 @@ textarea.form-control {
   flex-wrap: wrap;
   gap: 1.5rem;
 }
+
+
+/* ═══════════════════════════════════════════════════
+   LANGUAGE SWITCHER — 3-mode: EN | हिंदी | Hinglish
+═══════════════════════════════════════════════════ */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+}
+
+.lang-switcher .ls-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  min-width: 40px;
+  height: 32px;
+  padding: 0 0.6rem;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: unset;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lang-switcher .ls-btn:hover {
+  background: var(--primary-surface);
+  color: var(--primary-dark);
+}
+
+.lang-switcher .ls-btn.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(21, 128, 61, 0.22);
+}
+
+/* Hindi mode — use Devanagari font for content */
+body.lang-hi {
+  font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+}
+
+body.lang-hi h1,
+body.lang-hi h2,
+body.lang-hi h3,
+body.lang-hi .btn,
+body.lang-hi .nav-link,
+body.lang-hi .card-title {
+  font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0;
+}
+
+/* Hinglish & English mode — keep Latin font */
+body.lang-hl,
+body.lang-en {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+}
+
